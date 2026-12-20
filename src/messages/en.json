@@ -1,0 +1,144 @@
+{
+  "App": {
+    "name": "4DCall",
+    "description": "Customer communication platform for businesses in Saudi Arabia",
+    "placeholder": "The project is set up. Screens come in the next milestones."
+  },
+  "Locale": {
+    "switchTo": "العربية"
+  },
+  "Shell": {
+    "orgName": "Northstar Services",
+    "breadcrumb": "Breadcrumb",
+    "search": "Search or jump to…",
+    "help": "Help center",
+    "notifications": "Notifications",
+    "darkMode": "Dark mode",
+    "lightMode": "Light mode"
+  },
+  "Nav": {
+    "label": "Main navigation",
+    "home": "Home",
+    "chat": "Chat center",
+    "tickets": "Tickets",
+    "contacts": "Contacts",
+    "live": "Live & Monitor",
+    "agents": "Agents",
+    "quality": "Quality",
+    "analytics": "Analytics",
+    "channels": "Channels",
+    "automation": "AI automation",
+    "campaigns": "Campaigns",
+    "billing": "Billing & usage",
+    "settings": "Settings",
+    "organization": "Organization",
+    "account": "Account"
+  },
+  "Chat": {
+    "page": {
+      "title": "Chat center",
+      "subtitle": "Every conversation from every channel, in one place.",
+      "export": "Export",
+      "upload": "Upload",
+      "newContact": "New Contact"
+    },
+    "list": {
+      "title": "All conversations",
+      "open": "{count} open",
+      "views": "Channel views",
+      "search": "Search conversations…",
+      "channel": "Channel",
+      "status": "Status",
+      "unread": "{count, plural, one {# unread message} other {# unread messages}}",
+      "emptyTitle": "No conversations match",
+      "emptyBody": "Try another channel or status, or clear the search.",
+      "clear": "Clear filters"
+    },
+    "views": {
+      "all": "All",
+      "call": "Calls",
+      "whatsapp": "WhatsApp",
+      "ai": "AI",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    },
+    "badge": {
+      "call": "Call",
+      "whatsapp": "WhatsApp",
+      "ai": "Voice",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    },
+    "filters": {
+      "allChannels": "All channels",
+      "allStatuses": "All statuses"
+    },
+    "status": {
+      "open": "Open",
+      "pending": "Pending",
+      "resolved": "Resolved"
+    },
+    "thread": {
+      "assign": "Assign",
+      "createTicket": "Create ticket",
+      "more": "More actions",
+      "today": "Today",
+      "ticketOpen": "Ticket {id} open",
+      "noneTitle": "Pick a conversation",
+      "noneBody": "Choose a conversation from the list to see the thread.",
+      "yesterday": "Yesterday",
+      "filtered": "Showing {channel} only",
+      "showAll": "Show all",
+      "emptyChannel": "No {channel} messages in this conversation yet."
+    },
+    "call": {
+      "play": "Play recording",
+      "recording": "Call recording",
+      "summary": "Prototype call summary"
+    },
+    "composer": {
+      "placeholder": "Write a reply…",
+      "add": "Add",
+      "attach": "Attach a file",
+      "send": "Send reply"
+    },
+    "contact": {
+      "title": "Contact",
+      "call": "Call",
+      "tickets": "Tickets",
+      "details": "Contact Detail",
+      "requirements": "Requirements",
+      "tags": "Tags",
+      "notes": "Notes",
+      "activity": "Recent activity",
+      "add": "Add to {item}",
+      "company": "Company",
+      "role": "Role",
+      "phone": "Phone",
+      "email": "Email",
+      "address": "Address",
+      "created": "Created",
+      "creator": "Creator",
+      "access": "Access",
+      "segment": "Segment",
+      "createdDate": "Created Date",
+      "budget": "Budget",
+      "priority": {
+        "high": "High",
+        "normal": "Normal"
+      },
+      "channels": "Channels",
+      "addConnection": "Add Connection",
+      "internalChat": "Internal Chat",
+      "resolved": "Resolved",
+      "unread": "{count} unread",
+      "channel": {
+        "call": "Phone",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "messenger": "Messenger"
+      },
+      "filterChannel": "Show only {channel} messages"
+    }
+  }
+}

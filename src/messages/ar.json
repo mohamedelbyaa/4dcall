@@ -1,0 +1,144 @@
+{
+  "App": {
+    "name": "4DCall",
+    "description": "منصة تواصل العملاء للشركات في السعودية",
+    "placeholder": "المشروع جاهز. الشاشات هتتبني في المراحل الجاية."
+  },
+  "Locale": {
+    "switchTo": "English"
+  },
+  "Shell": {
+    "orgName": "نورث ستار للخدمات",
+    "breadcrumb": "مسار التنقل",
+    "search": "ابحث أو انتقل إلى…",
+    "help": "مركز المساعدة",
+    "notifications": "الإشعارات",
+    "darkMode": "الوضع الداكن",
+    "lightMode": "الوضع الفاتح"
+  },
+  "Nav": {
+    "label": "التنقل الرئيسي",
+    "home": "الرئيسية",
+    "chat": "مركز المحادثات",
+    "tickets": "التذاكر",
+    "contacts": "جهات الاتصال",
+    "live": "المباشر والمراقبة",
+    "agents": "الموظفون",
+    "quality": "الجودة",
+    "analytics": "التحليلات",
+    "channels": "القنوات",
+    "automation": "الأتمتة بالذكاء الاصطناعي",
+    "campaigns": "الحملات",
+    "billing": "الفوترة والاستخدام",
+    "settings": "الإعدادات",
+    "organization": "المؤسسة",
+    "account": "الحساب"
+  },
+  "Chat": {
+    "page": {
+      "title": "مركز المحادثات",
+      "subtitle": "كل المحادثات من كل القنوات في مكان واحد.",
+      "export": "تصدير",
+      "upload": "رفع",
+      "newContact": "جهة اتصال جديدة"
+    },
+    "list": {
+      "title": "كل المحادثات",
+      "open": "{count} مفتوحة",
+      "views": "عرض حسب القناة",
+      "search": "ابحث في المحادثات…",
+      "channel": "القناة",
+      "status": "الحالة",
+      "unread": "{count, plural, zero {لا توجد رسائل غير مقروءة} one {رسالة واحدة غير مقروءة} two {رسالتان غير مقروءتين} few {# رسائل غير مقروءة} many {# رسالة غير مقروءة} other {# رسالة غير مقروءة}}",
+      "emptyTitle": "لا توجد محادثات مطابقة",
+      "emptyBody": "جرّب قناة أو حالة أخرى، أو امسح البحث.",
+      "clear": "مسح الفلاتر"
+    },
+    "views": {
+      "all": "الكل",
+      "call": "المكالمات",
+      "whatsapp": "واتساب",
+      "ai": "الذكاء الاصطناعي",
+      "instagram": "إنستغرام",
+      "messenger": "ماسنجر"
+    },
+    "badge": {
+      "call": "مكالمة",
+      "whatsapp": "واتساب",
+      "ai": "صوت",
+      "instagram": "إنستغرام",
+      "messenger": "ماسنجر"
+    },
+    "filters": {
+      "allChannels": "كل القنوات",
+      "allStatuses": "كل الحالات"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "pending": "معلّقة",
+      "resolved": "محلولة"
+    },
+    "thread": {
+      "assign": "إسناد",
+      "createTicket": "إنشاء تذكرة",
+      "more": "إجراءات أخرى",
+      "today": "اليوم",
+      "ticketOpen": "التذكرة {id} مفتوحة",
+      "noneTitle": "اختر محادثة",
+      "noneBody": "اختر محادثة من القائمة لعرضها.",
+      "yesterday": "أمس",
+      "filtered": "عرض {channel} فقط",
+      "showAll": "عرض الكل",
+      "emptyChannel": "لا توجد رسائل {channel} في هذه المحادثة بعد."
+    },
+    "call": {
+      "play": "تشغيل التسجيل",
+      "recording": "تسجيل المكالمة",
+      "summary": "ملخص المكالمة التجريبي"
+    },
+    "composer": {
+      "placeholder": "اكتب ردًا…",
+      "add": "إضافة",
+      "attach": "إرفاق ملف",
+      "send": "إرسال الرد"
+    },
+    "contact": {
+      "title": "جهة الاتصال",
+      "call": "اتصال",
+      "tickets": "التذاكر",
+      "details": "تفاصيل جهة الاتصال",
+      "requirements": "المتطلبات",
+      "tags": "الوسوم",
+      "notes": "الملاحظات",
+      "activity": "النشاط الأخير",
+      "add": "إضافة إلى {item}",
+      "company": "الشركة",
+      "role": "المنصب",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "address": "العنوان",
+      "created": "تاريخ الإنشاء",
+      "creator": "أنشأها",
+      "access": "الصلاحية",
+      "segment": "الشريحة",
+      "createdDate": "تاريخ الإنشاء",
+      "budget": "الميزانية",
+      "priority": {
+        "high": "عالية",
+        "normal": "عادية"
+      },
+      "channels": "القنوات",
+      "addConnection": "إضافة ربط",
+      "internalChat": "محادثة داخلية",
+      "resolved": "تم الحل",
+      "unread": "{count} غير مقروءة",
+      "channel": {
+        "call": "الهاتف",
+        "whatsapp": "واتساب",
+        "instagram": "إنستغرام",
+        "messenger": "ماسنجر"
+      },
+      "filterChannel": "عرض رسائل {channel} فقط"
+    }
+  }
+}

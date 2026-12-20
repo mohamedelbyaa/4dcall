@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * 4DCall design tokens.
+ * Source: CLAUDE.md section 6 and the Figma Demo file (lAl0Ah2zrw7DIvrMjVfjmU),
+ * Foundations page. Where the two differ, the Demo file wins.
+ * Brand primary = the "prim" paint style in the Demo file (owner, 19 Dec 2026):
+ * linear gradient #36B24A → #21468B, left to right.
+ * Where one solid colour is needed (focus ring, chart, text), use the
+ * gradient's dark end #21468B, which passes contrast on white.
+ */
+:root {
+  /* Light theme. Values from the Demo file, Chat center 4.1–4.3 (light). */
+  --page-bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --line: #e2e8f0;
+  --line-strong: #d4d4d4;
+
+  --text-strong: #0f172a;
+  --text-default: #0f172a;
+  --text-muted: #64748b;
+  --text-subtle: #94a3b8;
+  --accent-text: #0f766e; /* ticket ids, initials in header */
+  --avatar-text: #2b502f;
+
+  /* Brand primary = Demo paint style "prim" (owner, 19 Dec 2026). */
+  --brand-gradient-from: #36b24a;
+  --brand-gradient-to: #21468b;
+  --brand-gradient: linear-gradient(90deg, var(--brand-gradient-from), var(--brand-gradient-to));
+  --brand-primary: #21468b; /* solid fallback: rings, charts */
+  --brand-link: #1447e6;
+
+  /* "Strong" button: New Contact. Dark slate in light, brand gradient in dark. */
+  --strong-bg: #0f172a;
+  --strong-fg: #ffffff;
+  --strong-image: none;
+
+  --positive: #047857;
+  --positive-bg: #ecfdf5;
+  --warning: #b45309;
+  --warning-bg: #fffbeb;
+  --negative: #dc2626;
+  --negative-bg: #fef2f2;
+  --negative-line: #ef4444;
+  --online: #25d366;
+  --unread: #e33836;
+  --ai: #8e51ff;
+
+  --sidebar-rail: 64px;
+  --sidebar-full: 256px;
+  --header-height: 64px;
+
+  --radius: 0.75rem;
+
+  /* shadcn/ui theme, mapped onto the tokens above */
+  --background: var(--page-bg);
+  --foreground: var(--text-strong);
+  --card: var(--surface);
+  --card-foreground: var(--text-strong);
+  --popover: var(--surface);
+  --popover-foreground: var(--text-strong);
+  --primary: var(--brand-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--surface-muted);
+  --secondary-foreground: var(--text-strong);
+  --muted: var(--surface-muted);
+  --muted-foreground: var(--text-muted);
+  --accent: var(--surface-muted);
+  --accent-foreground: var(--text-strong);
+  --destructive: var(--negative);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--brand-primary);
+  --chart-1: #21468b;
+  --chart-2: #36b24a;
+  --chart-3: #f59e0b;
+  --chart-4: #8e51ff;
+  --chart-5: #64748b;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--text-muted);
+  --sidebar-primary: var(--brand-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--surface);
+  --sidebar-accent-foreground: var(--text-strong);
+  --sidebar-border: var(--line);
+  --sidebar-ring: var(--brand-primary);
+}
+
+/* Dark theme. Values from the Demo file, Chat center 4.1–4.3 (dark). */
+.dark {
+  --page-bg: #1f2128;
+  --surface: #242731;
+  --surface-muted: #383b45;
+  --line: #31343e;
+  --line-strong: #383b45;
+
+  --text-strong: #ffffff;
+  --text-default: #ffffff;
+  --text-muted: #808191;
+  --text-subtle: #94a3b8;
+  --accent-text: #2dd4bf;
+  --avatar-text: #3c7042;
+
+  --strong-bg: transparent;
+  --strong-fg: #fafafa;
+  --strong-image: var(--brand-gradient);
+
+  --negative: #f87171;
+  --negative-bg: #450a0a;
+
+  --primary-foreground: #ffffff;
+  --ring: #2dd4bf;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-urbanist), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-page: var(--page-bg);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent-text: var(--accent-text);
+  --color-avatar-text: var(--avatar-text);
+  --color-negative-line: var(--negative-line);
+  --color-online: var(--online);
+  --color-unread: var(--unread);
+  --color-ai: var(--ai);
+  --color-text-strong: var(--text-strong);
+  --color-text-default: var(--text-default);
+  --color-text-muted: var(--text-muted);
+  --color-text-subtle: var(--text-subtle);
+  --color-link: var(--brand-link);
+  --color-positive: var(--positive);
+  --color-positive-bg: var(--positive-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-negative: var(--negative);
+  --color-negative-bg: var(--negative-bg);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --spacing-rail: var(--sidebar-rail);
+  --spacing-sidebar: var(--sidebar-full);
+  --spacing-header: var(--header-height);
+
+  /* Type scale: Foundations page (Urbanist headings, Poppins body). */
+  --text-h2: 2.5rem; /* 40 */
+  --text-h3: 2.25rem; /* 36 */
+  --text-h4: 2rem; /* 32 */
+  --text-h5: 1.75rem; /* 28 */
+  --text-h6: 1.5rem; /* 24 */
+  --text-h7: 1.25rem; /* 20 */
+  --text-h8: 1.125rem; /* 18 */
+  --text-h9: 1rem; /* 16 */
+  --text-body-lg: 1.125rem; /* 18 / 27 */
+  --text-body-lg--line-height: 1.6875rem;
+  --text-body-sm: 0.9375rem; /* 15 / 20 */
+  --text-body-sm--line-height: 1.25rem;
+  --text-body-xs: 0.875rem; /* 14 / 16 */
+  --text-body-xs--line-height: 1rem;
+  --text-body-xxs: 0.8125rem; /* 13 */
+  --text-mini: 0.75rem; /* 12 / 16 */
+  --text-mini--line-height: 1rem;
+  --text-micro: 0.6875rem; /* 11 / 14 */
+  --text-micro--line-height: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply min-h-dvh font-sans text-text-default antialiased;
+    background: var(--page-bg);
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-text-strong;
+  }
+  /* Arabic: Cairo everywhere, with more line height at the same size. */
+  :lang(ar) body,
+  :lang(ar) h1, :lang(ar) h2, :lang(ar) h3,
+  :lang(ar) h4, :lang(ar) h5, :lang(ar) h6 {
+    font-family: var(--font-arabic);
+  }
+  :lang(ar) body {
+    line-height: 1.7;
+  }
+}
+
+@utility bg-brand {
+  background-image: var(--brand-gradient);
+}
+
+/* Iconsax draws 1.5px strokes on a 24px grid. Scaled down to 16px they become
+   ~1px grey hairlines that look broken. Keep strokes 1.5 screen px at any size. */
+.app-icon [stroke-width] {
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1.5px;
+}

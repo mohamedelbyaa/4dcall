@@ -1,0 +1,34 @@
+import { cn } from "@/lib/utils";
+import type { AvatarTone, TeamAvatar as Member } from "../../lib/types";
+
+const toneClass: Record<AvatarTone, string> = {
+  blue: "bg-[#1556ff]",
+  sky: "bg-sky-500",
+  violet: "bg-violet-500",
+  amber: "bg-amber-500",
+};
+
+/** Small coloured initials circle for a team member. */
+export function TeamAvatar({ member, size }: { member: Member; size: "sm" | "md" }) {
+  return (
+    <span
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-1 ring-line",
+        size === "md" ? "size-7 text-[11px]" : "size-[22px] text-[9px]",
+        toneClass[member.tone],
+      )}
+    >
+      {member.initials}
+    </span>
+  );
+}
+
+export function TeamAvatarStack({ members, size }: { members: Member[]; size: "sm" | "md" }) {
+  return (
+    <span className="flex shrink-0 -space-x-2 rtl:space-x-reverse">
+      {members.map((m, i) => (
+        <TeamAvatar key={i} member={m} size={size} />
+      ))}
+    </span>
+  );
+}

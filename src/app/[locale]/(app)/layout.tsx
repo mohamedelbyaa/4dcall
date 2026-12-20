@@ -1,5 +1,5 @@
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { AppSidebar } from "@/components/panels/app-sidebar";
+import { AppSidebar } from "@/components/layout/app-sidebar";
 
 // App shell: floating sidebar rail + main column. Each page renders its own
 // header so the breadcrumb can name the section. The shell is viewport-high;

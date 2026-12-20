@@ -3,27 +3,25 @@
 import { Messages2 } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { ContactPanel } from "@/components/panels/contact-panel";
-import { ConversationList } from "@/components/panels/conversation-list";
-import { ConversationThread } from "./conversation-thread";
-import { filterConversations, type ListFilters } from "@/features/conversations/filter";
-import type { Channel } from "@/features/conversations/types";
 import {
   contactActivity,
   contactNotes,
   contactTickets,
   conversations as all,
   internalChats,
-} from "./mock-data";
+} from "../data/mock-data";
+import { emptyFilters, filterConversations } from "../lib/filter";
+import type { Channel } from "../lib/types";
+import { ContactSidebar } from "./contact-sidebar";
+import { ConversationList } from "./conversation-list";
+import { ConversationThread } from "./conversation-thread";
 
-const initial: ListFilters = { view: "all", query: "", channel: "all", status: "all" };
-
-/** Chat center 4.1–4.3: conversation list, unified thread, contact panel. */
+/** Chat center 4.1–4.3: conversation list (left), unified thread (middle), customer sidebar (right). */
 export function ChatCenter() {
   const t = useTranslations("Chat");
-  const [filters, setFilters] = useState(initial);
+  const [filters, setFilters] = useState(emptyFilters);
   const [selectedId, setSelectedId] = useState<string | null>(all[0]?.id ?? null);
-  // Channel picked in the customer panel; the thread shows only that channel.
+  // Channel picked in the customer sidebar; the thread shows only that channel.
   const [channelFilter, setChannelFilter] = useState<Channel | null>(null);
   const selectConversation = (id: string) => {
     setSelectedId(id);
@@ -51,7 +49,7 @@ export function ChatCenter() {
             channelFilter={channelFilter}
             onClearFilter={() => setChannelFilter(null)}
           />
-          <ContactPanel
+          <ContactSidebar
             key={selected.id}
             contact={selected.contact}
             tickets={contactTickets}

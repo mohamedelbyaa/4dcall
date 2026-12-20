@@ -1,13 +1,32 @@
 # Feature folders
 
 One folder per module (D-032: each module owns its screens, settings and metrics).
-Screens, hooks and mock data for a module live in its folder. Routes in
-`src/app/[locale]/(app)/` stay thin and import from here.
+Routes in `src/app/[locale]/(app)/` stay thin and import from the module's `index.ts`.
+
+## Inside a module
+
+```
+features/<module>/
+  index.ts              public entry: what pages and other modules may import
+  components/
+    <module>.tsx        the screen, puts the parts together
+    <part>/             one folder per big part (each sidebar, the thread, ...)
+      <part>.tsx        the part itself
+      <piece>.tsx       its smaller pieces (row, bubble, section, ...)
+      index.ts
+  data/                 mock data (replaced by the API later)
+  lib/                  types, filters and other logic + their tests
+```
+
+Rules:
+1. Each big part (a sidebar, the thread, a panel) gets its own folder under `components/`.
+2. Big parts are split into small pieces so they can be reused.
+3. A component used by more than one module moves up to `src/components/shared/`.
+4. Shared app layout (main nav rail, header) is in `src/components/layout/`; shadcn is in `src/components/ui/`.
 
 | Folder | Module | Route |
 |---|---|---|
 | chat-center | MOD-01 Chat center | /chat (4.x) |
-| conversations | Shared conversation filters + types (list UI is in components/panels) | used by /chat, later Live / Tickets |
 | channels-identity | MOD-02 Channels & identity | /settings channels tab (11.x) |
 | voice-telephony | MOD-03 Voice & telephony | softphone dock, /settings voice (5.x, 11.x) |
 | tickets | MOD-04 Tickets | /tickets (6.x) |

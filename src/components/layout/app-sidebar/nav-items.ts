@@ -1,4 +1,20 @@
-import { Activity, type AppIcon, Brodcast, Buildings2, Card, Chart2, Cpu, Headphone, Home2, Messages2, Profile2User, Setting4, Ticket, User, VolumeHigh } from "@/components/icons";
+import {
+  Activity,
+  type AppIcon,
+  Brodcast,
+  Buildings2,
+  Card,
+  Chart2,
+  Cpu,
+  Headphone,
+  Home2,
+  Messages2,
+  Profile2User,
+  Setting4,
+  Ticket,
+  User,
+  VolumeHigh,
+} from "@/components/icons";
 
 export interface NavItem {
   key: string; // message key under "Nav"

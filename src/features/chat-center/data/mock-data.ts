@@ -6,7 +6,7 @@ import type {
   Conversation,
   InternalChat,
   Message,
-} from "./types";
+} from "../lib/types";
 
 // Mock data copied from the Demo file (Chat center 4.1–4.3). Replaced by the
 // API client later; screens only depend on the types.

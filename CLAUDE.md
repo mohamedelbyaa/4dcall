@@ -77,7 +77,7 @@ If the Figma MCP server is connected in Claude Code, read the Demo file's Founda
 ## 8. Suggested build order (confirm first)
 1. App shell: sidebar per role (Admin / Supervisor / Agent), header (breadcrumb, ⌘K search, notifications, avatar), page background, RTL switch.
 2. Design tokens + base components mapped from the 4d shadcn library.
-3. Chat center (4.1–4.3): conversation list, thread with call card, contact panel; then 4.2a create ticket from messages, 4.2b transcript drawer, 4.2c 24 h closed.
+3. Chat center (4.1–4.3): conversation list, thread with call card, customer sidebar; then 4.2a create ticket from messages, 4.2b transcript drawer, 4.2c 24 h closed.
 4. Softphone dock (8 states).
 5. Role homes (2.1 Admin, 2.2 Supervisor, 2.3 Agent).
 6. Live & Monitor (8.1–8.5), Tickets (6.x), Contacts (7.x), Analytics shell (10.x), Organization (15.x incl. SLA policies), Settings (14.x), AI automation (12.x).

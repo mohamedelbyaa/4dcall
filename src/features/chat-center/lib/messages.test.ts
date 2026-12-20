@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { filterMessages, type Message } from "./types";
+import { filterMessages } from "./filter";
+import type { Message } from "./types";
 
 const thread: Message[] = [
   { id: "d1", kind: "day", label: "Yesterday" },

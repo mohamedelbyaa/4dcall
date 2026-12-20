@@ -1,8 +1,8 @@
 import { useTranslations } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { use } from "react";
-import { AppHeader } from "@/components/shell/app-header";
-import { ChatCenter } from "@/features/chat-center/chat-center";
+import { AppHeader } from "@/components/layout/app-header";
+import { ChatCenter } from "@/features/chat-center";
 
 export default function ChatPage({ params }: PageProps<"/[locale]/chat">) {
   const { locale } = use(params);

@@ -1,4 +1,4 @@
-// Customer (contact) types shared by Chat center, Contacts and other screens.
+// Chat center types: contacts (customer) and conversations.
 export type Channel = "call" | "whatsapp" | "instagram" | "messenger";
 
 export interface Contact {
@@ -58,4 +58,40 @@ export interface ContactActivity {
   text: string;
   meta: string;
   tone: "brand" | "ai";
+}
+
+export type ConversationStatus = "open" | "pending" | "resolved";
+
+/** View chips at the top of the list. "ai" = conversations with an AI summary or bot step. */
+export type ChannelView = "all" | Channel | "ai";
+
+export type Message =
+  | { id: string; kind: "in" | "out"; text: string; channel: Channel; time?: string }
+  | {
+      id: string;
+      kind: "call";
+      direction: "in" | "out";
+      duration: string; // mm:ss
+      progress: number; // 0..1 played
+      summary: string;
+      time?: string;
+    }
+  | { id: string; kind: "day"; label: string; labelKey?: "today" | "yesterday" };
+
+export interface Conversation {
+  id: string;
+  name: string;
+  initials: string;
+  company: string;
+  preview: string;
+  time: string;
+  channels: Channel[];
+  /** Shown as the first badge when set (e.g. "Voice" for AI voice conversations). */
+  ai?: boolean;
+  unread: number;
+  status: ConversationStatus;
+  phone: string;
+  ticket?: { id: string; status: string };
+  contact: Contact;
+  messages: Message[];
 }

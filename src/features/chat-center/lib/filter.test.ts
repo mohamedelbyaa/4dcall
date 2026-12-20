@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { filterConversations, type ListFilters } from "@/features/conversations/filter";
-import { conversations } from "./mock-data";
+import { filterConversations, type ListFilters } from "./filter";
+import { conversations } from "../data/mock-data";
 
 const none: ListFilters = { view: "all", query: "", channel: "all", status: "all" };
 

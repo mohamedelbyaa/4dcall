@@ -1,6 +1,6 @@
 import type { IconProps } from "iconsax-reactjs";
 import { Call, Instagram, MagicStar, Messenger, Whatsapp } from "./index";
-import type { Channel } from "@/features/contacts/types";
+import type { Channel } from "@/features/chat-center/lib/types";
 
 export function ChannelIcon({ view, ...props }: { view: Channel | "ai" | "all" } & IconProps) {
   switch (view) {

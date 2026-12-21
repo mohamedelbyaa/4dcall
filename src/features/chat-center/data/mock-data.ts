@@ -6,6 +6,7 @@ import type {
   Conversation,
   InternalChat,
   Message,
+  Teammate,
 } from "../lib/types";
 
 // Mock data copied from the Demo file (Chat center 4.1–4.3). Replaced by the
@@ -118,6 +119,23 @@ const thread: Message[] = [
     text: "Hello, I need help confirming the status of my recent request.",
   },
   {
+    id: "n1",
+    kind: "note",
+    authorId: "sara",
+    time: "10:42",
+    text: "Customer is asking about refund 4418. @Omar Khalid can you check the call recording before we approve?",
+    editableUntil: Date.now() + 15 * 60_000,
+    replies: [
+      {
+        id: "n1r1",
+        authorId: "omar-k",
+        time: "10:51",
+        text: "Checked it. Approved \u2014 @Sara go ahead and confirm with the customer.",
+      },
+    ],
+  },
+  { id: "ic1", kind: "internal-chat", chatId: "ic-refund" },
+  {
     id: "m2",
     kind: "out",
     channel: "whatsapp",
@@ -171,6 +189,59 @@ function contactFor(name: string, initials: string, company: string, phone: stri
     handles: { call: phone, whatsapp: phone, instagram: handle },
   };
 }
+
+/** The team (Flow 05 mention picker). The signed-in agent is Sara, like in the Demo file. */
+export const teammates: Teammate[] = [
+  {
+    id: "sara",
+    name: "Sara Al-Qahtani",
+    initials: "SA",
+    tone: "blue",
+    status: "available",
+    team: "Support & Operations",
+    role: "Agent",
+  },
+  {
+    id: "omar-k",
+    name: "Omar Khalid",
+    initials: "OK",
+    tone: "sky",
+    status: "available",
+    team: "Billing",
+    role: "Agent",
+  },
+  {
+    id: "omar-a",
+    name: "Omar Alqahtani",
+    initials: "OA",
+    tone: "emerald",
+    status: "on-call",
+    team: "Customer Care",
+    role: "Agent",
+  },
+  {
+    id: "mona",
+    name: "Mona Osman",
+    initials: "MO",
+    tone: "violet",
+    status: "break",
+    team: "VIP",
+    role: "Supervisor",
+  },
+  {
+    id: "huda",
+    name: "Huda Zahrani",
+    initials: "HZ",
+    tone: "amber",
+    status: "offline",
+    team: "Finance",
+    role: "Agent",
+  },
+];
+
+export const currentUserId = "sara";
+
+export const teammateById = (id: string) => teammates.find((m) => m.id === id);
 
 export const conversations: Conversation[] = [
   {
@@ -275,28 +346,63 @@ export const contactTickets: ContactTicket[] = [
 
 export const internalChats: InternalChat[] = [
   {
+    id: "ic-refund",
     title: "Refund 4418 approval",
-    members: [
-      { initials: "SA", tone: "blue" },
-      { initials: "OK", tone: "sky" },
-      { initials: "MO", tone: "violet" },
-    ],
+    memberIds: ["sara", "omar-k", "mona"],
     unread: 1,
-    lastAuthor: "Mona",
-    lastText: "Approved. Go ahead.",
-    time: "10:55",
+    messages: [
+      {
+        id: "icm1",
+        kind: "text",
+        authorId: "sara",
+        time: "10:51",
+        quote: {
+          label: "Customer · 10:21",
+          text: "\u201cI want to follow up on refund 4418\u201d",
+        },
+        text: "@Omar Khalid can you check the call recording before we approve?",
+      },
+      {
+        id: "icm2",
+        kind: "text",
+        authorId: "omar-k",
+        time: "10:51",
+        text: "Checked it. Approved \u2713",
+      },
+      { id: "icm3", kind: "system", text: "Sara added Mona Osman (Supervisor)" },
+      {
+        id: "icm4",
+        kind: "text",
+        authorId: "sara",
+        time: "10:51",
+        text: "@Mona Osman over 1,000 SAR \u2014 need your OK too.",
+      },
+      { id: "icm5", kind: "text", authorId: "mona", time: "10:55", text: "Approved. Go ahead." },
+    ],
   },
   {
-    title: "Escalation · wrong charge",
-    members: [
-      { initials: "SA", tone: "blue" },
-      { initials: "HZ", tone: "amber" },
-    ],
+    id: "ic-escalation",
+    title: "Escalation \u00b7 wrong charge",
+    memberIds: ["sara", "huda"],
     unread: 0,
-    lastAuthor: "Huda",
-    lastText: "Logged with finance.",
     time: "Yesterday",
     resolved: true,
+    messages: [
+      {
+        id: "ice1",
+        kind: "text",
+        authorId: "sara",
+        time: "Yesterday",
+        text: "@Huda customer was charged twice.",
+      },
+      {
+        id: "ice2",
+        kind: "text",
+        authorId: "huda",
+        time: "Yesterday",
+        text: "Logged with finance.",
+      },
+    ],
   },
 ];
 

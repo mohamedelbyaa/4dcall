@@ -5,20 +5,23 @@ import { Add } from "@/components/icons";
 export function SidebarSection({
   title,
   addLabel,
+  onAdd,
   children,
 }: {
   title: string;
   addLabel?: string;
+  onAdd?: () => void;
   children: ReactNode;
 }) {
   return (
     <section className="mt-5 border-t border-line pt-4">
       <div className="flex min-h-[34px] items-center justify-between">
-        <h3 className="font-sans text-[15px] font-medium">{title}</h3>
+        <h3 className="font-sans text-sm font-medium">{title}</h3>
         {addLabel && (
           <button
             type="button"
             aria-label={addLabel}
+            onClick={onAdd}
             className="flex size-[34px] items-center justify-center rounded-full border border-line text-text-strong hover:bg-surface-muted"
           >
             <Add className="size-4" />

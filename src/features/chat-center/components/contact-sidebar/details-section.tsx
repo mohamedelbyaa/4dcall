@@ -39,8 +39,10 @@ export function DetailsSection({ contact }: { contact: Contact }) {
             className="grid grid-cols-[16px_72px_1fr] items-center gap-x-3 ps-2.5 pt-4"
           >
             <Icon className="size-4 text-text-muted" />
-            <dt className="truncate text-sm text-text-muted">{label}</dt>
-            <dd className="truncate text-sm text-text-strong">{value}</dd>
+            <dt className="truncate text-[13px] leading-[1.6] text-text-muted">{label}</dt>
+            <dd className="truncate text-[13px] leading-[1.6] font-medium text-text-strong">
+              {value}
+            </dd>
           </div>
         ))}
       </dl>

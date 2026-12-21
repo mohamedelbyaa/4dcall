@@ -14,7 +14,7 @@ export default function ChatPage({ params }: PageProps<"/[locale]/chat">) {
     <>
       <AppHeader section={nav("chat")} />
       {/* Figma "4.1–4.3 Chat center 1": no page title block; the three columns fill the screen. */}
-      <main className="flex min-h-0 flex-1 flex-col pt-3 pe-6 pb-3 ps-4">
+      <main className="flex min-h-0 flex-1 flex-col ps-4 pe-6 pt-2 pb-2">
         <h1 className="sr-only">{t("page.title")}</h1>
         <ChatCenter />
       </main>

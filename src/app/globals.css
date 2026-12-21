@@ -17,6 +17,7 @@
   --page-bg: #f8fafc;
   --surface: #ffffff;
   --surface-muted: #f8fafc;
+  --surface-raised: var(--surface); /* bubbles, composer, inputs inside a panel */
   --line: #e2e8f0;
   --line-strong: #d4d4d4;
 
@@ -49,6 +50,19 @@
   --online: #25d366;
   --unread: #e33836;
   --ai: #8e51ff;
+
+  /* Softphone (Figma "Softphone v2" 665:3294). Tailwind palette = library raw colors. */
+  --call-accept: var(--color-green-500); /* answer, call again, done */
+  --call-accept-fg: var(--color-slate-950);
+  --call-end: var(--color-red-600); /* hang up, decline */
+  --call-hold: var(--color-amber-500); /* hold, warnings, VIP */
+  --call-info: var(--color-blue-500); /* calling, info notes */
+  --call-link: var(--brand-link); /* "Open thread →" */
+  --call-live: var(--negative); /* recording dot + label */
+  --status-available: var(--color-green-500);
+  --status-busy: var(--color-amber-500); /* Busy, Away, Break */
+  --status-offline: var(--color-neutral-400);
+  --status-acw: var(--ai);
 
   --sidebar-rail: 64px;
   --sidebar-full: 256px;
@@ -90,18 +104,19 @@
   --sidebar-ring: var(--brand-primary);
 }
 
-/* Dark theme. Values from the Demo file, Chat center 4.1–4.3 (dark). */
+/* Dark theme. Backgrounds from the Demo file, Chat center 4.1–4.3 (dark), owner edit 20 Dec 2026: page #0d0d0d, panels #101010, raised items #151617. Lines and text follow Chatwoot's dark palette. */
 .dark {
-  --page-bg: #1f2128;
-  --surface: #242731;
-  --surface-muted: #383b45;
-  --line: #31343e;
-  --line-strong: #383b45;
+  --page-bg: #0a0a0a; /* brand-neutrals/950 */
+  --surface: #101010;
+  --surface-muted: #151617;
+  --surface-raised: #151617;
+  --line: #2e2d32;
+  --line-strong: #43484e;
 
-  --text-strong: #ffffff;
-  --text-default: #ffffff;
-  --text-muted: #808191;
-  --text-subtle: #94a3b8;
+  --text-strong: #d4d4d4; /* brand-neutrals/300 */
+  --text-default: #d4d4d4; /* brand-neutrals/300 */
+  --text-muted: #a3a3a3; /* brand-neutrals/400 */
+  --text-subtle: #737373; /* brand-neutrals/500 */
   --accent-text: #2dd4bf;
   --avatar-text: #3c7042;
 
@@ -114,6 +129,10 @@
 
   --primary-foreground: #ffffff;
   --ring: #2dd4bf;
+
+  --call-info: var(--color-blue-400);
+  --call-link: var(--color-blue-300);
+  --call-live: var(--color-red-300);
 }
 
 @theme inline {
@@ -156,6 +175,7 @@
   --color-page: var(--page-bg);
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
+  --color-surface-raised: var(--surface-raised);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-accent-text: var(--accent-text);
@@ -175,6 +195,17 @@
   --color-warning-bg: var(--warning-bg);
   --color-negative: var(--negative);
   --color-negative-bg: var(--negative-bg);
+  --color-call-accept: var(--call-accept);
+  --color-call-accept-fg: var(--call-accept-fg);
+  --color-call-end: var(--call-end);
+  --color-call-hold: var(--call-hold);
+  --color-call-info: var(--call-info);
+  --color-call-link: var(--call-link);
+  --color-call-live: var(--call-live);
+  --color-status-available: var(--status-available);
+  --color-status-busy: var(--status-busy);
+  --color-status-offline: var(--status-offline);
+  --color-status-acw: var(--status-acw);
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);

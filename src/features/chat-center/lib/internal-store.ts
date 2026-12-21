@@ -1,0 +1,252 @@
+"use client";
+
+import { format } from "date-fns";
+import { create } from "zustand";
+import { conversations, currentUserId, internalChats, teammates } from "../data/mock-data";
+import { mentionedTeammates, splitMentions } from "./mentions";
+import type { InternalChat, InternalChatMessage, Message } from "./types";
+
+/** Composer tabs (Flow 05, EO1): same composer, three destinations. */
+export type ComposerMode = "reply" | "note" | "chat";
+
+/** What the panel over the customer sidebar shows. */
+export type InternalPanel = { view: "list" } | { view: "chat"; chatId: string } | null;
+
+/** A teammate's answer arriving in an internal chat while its panel is closed (IC5). */
+export interface ChatReplyEvent {
+  key: number;
+  chatId: string;
+  authorId: string;
+  conversationId: string;
+}
+
+interface InternalState {
+  /** Thread items per conversation, seeded from mock data (customer messages + notes + chat cards). */
+  threads: Record<string, Message[]>;
+  chats: InternalChat[];
+  panel: InternalPanel;
+  composerMode: ComposerMode;
+  /** Note the agent is replying to (shows "Replying to …" in the composer). */
+  replyTo: { conversationId: string; noteId: string } | null;
+  lastReply: ChatReplyEvent | null;
+
+  setComposerMode: (mode: ComposerMode) => void;
+  openPanel: (panel: InternalPanel) => void;
+  startReply: (conversationId: string, noteId: string) => void;
+  cancelReply: () => void;
+  addNote: (conversationId: string, text: string) => void;
+  editNote: (conversationId: string, noteId: string, text: string) => void;
+  startChat: (conversationId: string, text: string) => void;
+  sendChatMessage: (conversationId: string, chatId: string, text: string) => void;
+  pinMessage: (conversationId: string, chatId: string, messageId: string) => void;
+}
+
+const now = () => format(new Date(), "HH:mm");
+let seq = 0;
+const uid = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${++seq}`;
+const NOTE_EDIT_WINDOW = 15 * 60_000;
+
+/** Mock teammates answer a moment later, so the reply toast can be seen. Replaced by realtime events. */
+const REPLY_DELAY = 2500;
+const cannedReplies = ["On it, I'll update you here.", "Sure, checking now.", "Done \u2713"];
+
+function personLabel(id: string) {
+  const m = teammates.find((t) => t.id === id);
+  return m ? `${m.name}${m.role ? ` (${m.role})` : ""}` : id;
+}
+
+/** New chat title: the first message without its @mentions, cut to 40 characters. */
+function chatTitle(text: string) {
+  const plain = splitMentions(text, teammates)
+    .filter((s) => s.type === "text")
+    .map((s) => s.value)
+    .join("")
+    .replace(/\s+/g, " ")
+    .trim();
+  return plain.length > 40 ? `${plain.slice(0, 39)}\u2026` : plain;
+}
+
+function firstName(id: string) {
+  return teammates.find((t) => t.id === id)?.name.split(" ")[0] ?? id;
+}
+
+export const useInternal = create<InternalState>((set, get) => {
+  const thread = (id: string) =>
+    get().threads[id] ?? conversations.find((c) => c.id === id)?.messages ?? [];
+
+  /** Simulate a reply from someone else in the chat. */
+  const scheduleReply = (conversationId: string, chatId: string) => {
+    setTimeout(() => {
+      const chat = get().chats.find((c) => c.id === chatId);
+      const authorId = chat?.memberIds.find((id) => id !== currentUserId);
+      if (!chat || !authorId) return;
+      const reply: InternalChatMessage = {
+        id: uid("icm"),
+        kind: "text",
+        authorId,
+        time: now(),
+        text: cannedReplies[seq % cannedReplies.length],
+      };
+      const panel = get().panel;
+      const seen = panel?.view === "chat" && panel.chatId === chatId;
+      set((s) => ({
+        chats: s.chats.map((c) =>
+          c.id === chatId
+            ? { ...c, messages: [...c.messages, reply], unread: seen ? 0 : c.unread + 1 }
+            : c,
+        ),
+        lastReply: seen ? s.lastReply : { key: Date.now(), chatId, authorId, conversationId },
+      }));
+    }, REPLY_DELAY);
+  };
+
+  return {
+    threads: {},
+    chats: internalChats,
+    panel: null,
+    composerMode: "reply",
+    replyTo: null,
+    lastReply: null,
+
+    setComposerMode: (composerMode) =>
+      set((s) => ({ composerMode, replyTo: composerMode === "note" ? s.replyTo : null })),
+
+    openPanel: (panel) =>
+      set((s) => ({
+        panel,
+        // Opening a chat marks it read.
+        chats:
+          panel?.view === "chat"
+            ? s.chats.map((c) => (c.id === panel.chatId ? { ...c, unread: 0 } : c))
+            : s.chats,
+      })),
+
+    startReply: (conversationId, noteId) =>
+      set({ replyTo: { conversationId, noteId }, composerMode: "note" }),
+    cancelReply: () => set({ replyTo: null }),
+
+    addNote: (conversationId, text) => {
+      const replyTo = get().replyTo;
+      const items = thread(conversationId);
+      const next: Message[] =
+        replyTo?.conversationId === conversationId
+          ? items.map((m) =>
+              m.kind === "note" && m.id === replyTo.noteId
+                ? {
+                    ...m,
+                    replies: [
+                      ...(m.replies ?? []),
+                      { id: uid("nr"), authorId: currentUserId, text, time: now() },
+                    ],
+                  }
+                : m,
+            )
+          : [
+              ...items,
+              {
+                id: uid("note"),
+                kind: "note",
+                authorId: currentUserId,
+                text,
+                time: now(),
+                editableUntil: Date.now() + NOTE_EDIT_WINDOW,
+              },
+            ];
+      set((s) => ({ threads: { ...s.threads, [conversationId]: next }, replyTo: null }));
+    },
+
+    editNote: (conversationId, noteId, text) =>
+      set((s) => ({
+        threads: {
+          ...s.threads,
+          [conversationId]: thread(conversationId).map((m) =>
+            m.kind === "note" && m.id === noteId ? { ...m, text } : m,
+          ),
+        },
+      })),
+
+    startChat: (conversationId, text) => {
+      const invited = mentionedTeammates(text, teammates).filter((m) => m.id !== currentUserId);
+      if (invited.length === 0) return;
+      const chatId = uid("ic");
+      const chat: InternalChat = {
+        id: chatId,
+        title: chatTitle(text) || invited[0].name,
+        memberIds: [currentUserId, ...invited.map((m) => m.id)],
+        unread: 0,
+        messages: [{ id: uid("icm"), kind: "text", authorId: currentUserId, time: now(), text }],
+      };
+      set((s) => ({
+        chats: [chat, ...s.chats],
+        threads: {
+          ...s.threads,
+          [conversationId]: [
+            ...thread(conversationId),
+            { id: uid("icc"), kind: "internal-chat", chatId },
+          ],
+        },
+        panel: { view: "chat", chatId },
+        composerMode: "reply",
+      }));
+      scheduleReply(conversationId, chatId);
+    },
+
+    sendChatMessage: (conversationId, chatId, text) => {
+      const chat = get().chats.find((c) => c.id === chatId);
+      if (!chat) return;
+      // Mentioning someone who is not in the chat adds them (IC3 "add a teammate").
+      const added = mentionedTeammates(text, teammates).filter(
+        (m) => !chat.memberIds.includes(m.id),
+      );
+      const system: InternalChatMessage[] = added.map((m) => ({
+        id: uid("icm"),
+        kind: "system",
+        text: `${firstName(currentUserId)} added ${personLabel(m.id)}`,
+      }));
+      const message: InternalChatMessage = {
+        id: uid("icm"),
+        kind: "text",
+        authorId: currentUserId,
+        time: now(),
+        text,
+      };
+      set((s) => ({
+        chats: s.chats.map((c) =>
+          c.id === chatId
+            ? {
+                ...c,
+                memberIds: [...c.memberIds, ...added.map((m) => m.id)],
+                messages: [...c.messages, ...system, message],
+              }
+            : c,
+        ),
+      }));
+      scheduleReply(conversationId, chatId);
+    },
+
+    pinMessage: (conversationId, chatId, messageId) => {
+      const message = get()
+        .chats.find((c) => c.id === chatId)
+        ?.messages.find((m) => m.id === messageId);
+      if (!message || message.kind !== "text") return;
+      const items = thread(conversationId);
+      if (items.some((m) => m.kind === "pinned-note" && m.id === `pin-${messageId}`)) return;
+      const pinned: Message = {
+        id: `pin-${messageId}`,
+        kind: "pinned-note",
+        authorId: message.authorId,
+        text: message.text,
+      };
+      // The pinned note sits just above the chat card it came from.
+      const at = items.findIndex((m) => m.kind === "internal-chat" && m.chatId === chatId);
+      const next =
+        at === -1 ? [...items, pinned] : [...items.slice(0, at), pinned, ...items.slice(at)];
+      set((s) => ({ threads: { ...s.threads, [conversationId]: next } }));
+    },
+  };
+});
+
+/** Thread items for a conversation, with any notes and chat cards added in this session. */
+export function useThread(conversationId: string, fallback: Message[]): Message[] {
+  return useInternal((s) => s.threads[conversationId] ?? fallback);
+}

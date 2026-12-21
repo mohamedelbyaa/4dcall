@@ -20,8 +20,10 @@ export function RequirementsSection({ contact }: { contact: Contact }) {
         {rows.map(([Icon, label, value], i) => (
           <div key={i} className="grid grid-cols-[16px_136px_1fr] items-center gap-x-2 ps-2 pt-4">
             <Icon className="size-4 text-text-subtle" />
-            <dt className="truncate text-sm text-text-muted">{label}</dt>
-            <dd className="truncate text-sm text-text-strong">{value}</dd>
+            <dt className="truncate text-[13px] leading-[1.6] text-text-muted">{label}</dt>
+            <dd className="truncate text-[13px] leading-[1.6] font-medium text-text-strong">
+              {value}
+            </dd>
           </div>
         ))}
       </dl>

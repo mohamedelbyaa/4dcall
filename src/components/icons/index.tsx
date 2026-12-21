@@ -67,6 +67,22 @@ export const Paperclip2 = icon(Iconsax.Paperclip2, "Paperclip2");
 // Channels + communication
 export const Call = icon(Iconsax.Call, "Call");
 export const CallReceived = icon(Iconsax.CallReceived, "CallReceived");
+export const CallIncoming = icon(Iconsax.CallIncoming, "CallIncoming");
+export const CallOutgoing = icon(Iconsax.CallOutgoing, "CallOutgoing");
+export const CallRemove = icon(Iconsax.CallRemove, "CallRemove");
+export const VoiceSquare = icon(Iconsax.VoiceSquare, "VoiceSquare");
+
+// Softphone controls
+export const Microphone2 = icon(Iconsax.Microphone2, "Microphone2");
+export const MicrophoneSlash1 = icon(Iconsax.MicrophoneSlash1, "MicrophoneSlash1");
+export const Pause = icon(Iconsax.Pause, "Pause");
+export const Play = icon(Iconsax.Play, "Play");
+export const Grid2 = icon(Iconsax.Grid2, "Grid2");
+export const ArrowSwapHorizontal = icon(Iconsax.ArrowSwapHorizontal, "ArrowSwapHorizontal");
+export const DocumentText = icon(Iconsax.DocumentText, "DocumentText");
+export const Warning2 = icon(Iconsax.Warning2, "Warning2");
+export const WifiSquare = icon(Iconsax.WifiSquare, "WifiSquare");
+export const ArrowLeft2 = icon(Iconsax.ArrowLeft2, "ArrowLeft2");
 export const Whatsapp = icon(Iconsax.Whatsapp, "Whatsapp");
 export const Instagram = icon(Iconsax.Instagram, "Instagram");
 export const Messenger = icon(Iconsax.Messenger, "Messenger");
@@ -80,3 +96,11 @@ export const UserAdd = icon(Iconsax.UserAdd, "UserAdd");
 export const ShieldTick = icon(Iconsax.ShieldTick, "ShieldTick");
 export const Text = icon(Iconsax.Text, "Text");
 export const DollarCircle = icon(Iconsax.DollarCircle, "DollarCircle");
+
+// Internal notes + internal chat (Chat center, Flow 05)
+export const EyeSlash = icon(Iconsax.EyeSlash, "EyeSlash");
+export const Send2 = icon(Iconsax.Send2, "Send2");
+export const ArrowLeft = icon(Iconsax.ArrowLeft, "ArrowLeft");
+export const Back = icon(Iconsax.Back, "Back");
+export const Stickynote = icon(Iconsax.Stickynote, "Stickynote");
+export const MessageText = icon(Iconsax.MessageText, "MessageText");

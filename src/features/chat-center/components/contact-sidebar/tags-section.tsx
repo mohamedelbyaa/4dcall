@@ -11,7 +11,7 @@ export function TagsSection({ tags }: { tags: string[] }) {
         {tags.map((tag) => (
           <span
             key={tag}
-            className="rounded-full bg-surface-muted px-2.5 py-1 text-[13px] text-avatar-text"
+            className="rounded-full bg-surface-muted px-2.5 py-1 text-xs text-text-strong"
           >
             {tag}
           </span>

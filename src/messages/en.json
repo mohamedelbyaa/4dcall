@@ -139,6 +139,241 @@
         "messenger": "Messenger"
       },
       "filterChannel": "Show only {channel} messages"
+    },
+    "internal": {
+      "button": "Internal",
+      "unread": "{count, plural, one {# unread internal message} other {# unread internal messages}}",
+      "composerTabs": "Where the message goes",
+      "tab": {
+        "reply": "Reply",
+        "note": "Internal note",
+        "chat": "Internal chat"
+      },
+      "noteHint": "Only your team can see this note",
+      "chatHint": "Starts a private chat with your teammate",
+      "notePlaceholder": "Write a note for your team… @ to mention someone",
+      "chatPlaceholder": "@ a teammate and write your question…",
+      "mention": "Mention a teammate",
+      "mentionTitle": "Mention a teammate",
+      "mentionEmpty": "No teammate with that name.",
+      "presence": {
+        "available": "Available",
+        "on-call": "On a call",
+        "break": "Break",
+        "offline": "Offline"
+      },
+      "addNote": "Add note",
+      "addReply": "Add reply",
+      "startChat": "Start chat",
+      "startChatWith": "Start chat with {name}",
+      "replyingTo": "Replying to {name}",
+      "cancel": "Cancel",
+      "save": "Save",
+      "noteLabel": "Internal note",
+      "internalLabel": "Internal",
+      "reply": "Reply",
+      "edit": "Edit",
+      "editNote": "Edit note",
+      "minutes": "{count} min",
+      "pinnedFrom": "Note · pinned from internal chat · {name}",
+      "pinAsNote": "Pin as note",
+      "pinned": "Pinned",
+      "chat": "Internal chat",
+      "chats": "Internal chats",
+      "chatPanel": "Internal chat: {title}",
+      "messagesOpen": "{count, plural, one {# message} other {# messages}} · Open →",
+      "backToList": "Back to internal chats",
+      "close": "Close",
+      "newChat": "New internal chat",
+      "chatInput": "Write to the team… @ to add someone",
+      "send": "Send",
+      "replied": "<b>{name}</b> replied in internal chat",
+      "open": "Open"
+    }
+  },
+  "Softphone": {
+    "vip": "VIP",
+    "queueVoice": "{queue} · voice",
+    "close": "Close",
+    "cancel": "Cancel",
+    "sendWhatsapp": "Send WhatsApp",
+    "status": {
+      "available": "Available",
+      "busy": "Busy",
+      "away": "Away",
+      "break": "Break",
+      "offline": "Offline",
+      "acw": "After-call work"
+    },
+    "button": {
+      "label": "Phone · {status}",
+      "missed": "{count, plural, one {# missed call} other {# missed calls}}"
+    },
+    "incoming": {
+      "label": "Incoming call from {name}",
+      "waited": "Waited {time}",
+      "last": "Last: {what}",
+      "decline": "Decline",
+      "answer": "Answer",
+      "openTicket": "Open ticket {id} →",
+      "ringing": "Incoming · ringing {time}"
+    },
+    "calling": {
+      "label": "Calling {name}",
+      "title": "Calling…",
+      "from": "From {line}",
+      "cancel": "Cancel call",
+      "ringing": "Ringing · {time}"
+    },
+    "noAnswer": {
+      "title": "No answer",
+      "rang": "Rang {sec} s · no answer",
+      "hint": "Send a WhatsApp message so they can reply when they’re free.",
+      "callAgain": "Call again"
+    },
+    "failed": {
+      "title": "Call failed",
+      "reason": "The carrier didn’t connect the call ({code})",
+      "hint": "Nothing was charged. Try again, or message the customer on WhatsApp.",
+      "tryAgain": "Try again"
+    },
+    "voicemail": {
+      "title": "Missed call · voicemail {time}",
+      "transcript": "Transcript: “{text}”",
+      "play": "Play",
+      "pause": "Pause",
+      "callBack": "Call back"
+    },
+    "active": {
+      "label": "Call with {name}",
+      "onHold": "On hold {time}",
+      "call": "Call {time}",
+      "recording": "Recording",
+      "outbound": "Outbound · voice",
+      "hangUp": "End call",
+      "holdHint": "Customer hears hold music. Over 2 min turns this amber for your supervisor.",
+      "openThread": "Open thread →",
+      "openThreadPlain": "Open thread",
+      "transcript": "Live transcript · {language}",
+      "mute": "Mute",
+      "unmute": "Unmute",
+      "hold": "Hold",
+      "resume": "Resume",
+      "keypad": "Keypad",
+      "transfer": "Transfer",
+      "notes": "Notes",
+      "more": "More",
+      "dtmfHint": "Type digits for the caller’s menu",
+      "hideKeypad": "Back to call"
+    },
+    "transfer": {
+      "title": "Transfer call",
+      "customerOnHold": "Customer on hold {time}",
+      "search": "Search people, teams or a number",
+      "empty": "No one found",
+      "warm": "Warm · talk first",
+      "cold": "Cold · transfer now",
+      "callTarget": "Call {name}",
+      "transferTo": "Transfer to {name}",
+      "pick": "Pick someone",
+      "teamAvailable": "{count} available",
+      "agentAvailable": "Available · {count} open",
+      "busy": "Busy · on a call"
+    },
+    "consulting": {
+      "label": "Talking to {name}",
+      "talking": "Talking · {time}",
+      "onHold": "{name} · on hold {time}",
+      "complete": "Complete transfer"
+    },
+    "transferFailed": {
+      "label": "Transfer failed",
+      "back": "{time} · back with customer",
+      "reason": "{name} didn’t answer. The customer is with you again.",
+      "trySomeoneElse": "Try someone else",
+      "resume": "Resume call"
+    },
+    "acw": {
+      "title": "After-call work",
+      "left": "{time} left",
+      "outcome": "Outcome",
+      "note": "Add a note (optional)",
+      "done": "Done · go Available",
+      "outcomes": {
+        "resolved": "Resolved",
+        "callback": "Callback needed",
+        "escalated": "Escalated",
+        "wrongNumber": "Wrong number",
+        "sale": "Sale"
+      }
+    },
+    "newCall": {
+      "title": "New call",
+      "search": "Name or number",
+      "tabs": {
+        "recent": "Recent",
+        "contacts": "Contacts",
+        "keypad": "Keypad"
+      },
+      "kind": {
+        "outgoing": "Outgoing",
+        "incoming": "Incoming",
+        "missed": "Missed",
+        "voicemail": "Voicemail {time}",
+        "internal": "Internal"
+      },
+      "ext": "ext {ext}",
+      "contactFound": "{name} · contact found",
+      "callingFrom": "Calling from",
+      "call": "Call",
+      "callName": "Call {name}",
+      "callNumber": "Press Call to dial {number}",
+      "noMatch": "No contacts found",
+      "offline": "You’re Offline. Change your status to make calls."
+    },
+    "reconnecting": {
+      "title": "Reconnecting…",
+      "attempt": "Attempt {attempt} of {of} · trying again in {sec} s",
+      "hint": "New calls go to your team until you’re back. Your status stays Available.",
+      "retry": "Retry now"
+    },
+    "leave": {
+      "title": "Leave 4DCall?",
+      "onCall": "You’re on a call with {name}",
+      "hint": "Leaving this page ends the call. The recording so far is kept.",
+      "leave": "Leave and end call",
+      "stay": "Stay on call"
+    },
+    "audio": {
+      "title": "Audio settings",
+      "microphone": "Microphone",
+      "level": "Input level · speak to test",
+      "speaker": "Speaker",
+      "ringtone": "Ringtone plays on",
+      "test": "Play test sound",
+      "done": "Done"
+    },
+    "missed": {
+      "title": "You missed a call from {queue}",
+      "detail": "No answer in {sec} s · status set to Away",
+      "setAvailable": "Set Available"
+    },
+    "demo": {
+      "button": "Demo",
+      "events": "Simulate",
+      "incoming": "Incoming call",
+      "voicemail": "Missed call with voicemail",
+      "connectionLost": "Connection lost",
+      "leave": "Leave the page during a call",
+      "audio": "Audio settings",
+      "nextOutbound": "Next outbound call",
+      "answer": "Answers",
+      "noAnswer": "No answer",
+      "failed": "Fails (503)",
+      "warmTransfer": "Warm transfer",
+      "targetAnswers": "Target answers",
+      "targetNoAnswer": "Target doesn’t answer",
+      "status": "My status"
     }
   }
 }

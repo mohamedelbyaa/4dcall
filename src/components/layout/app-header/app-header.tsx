@@ -8,7 +8,7 @@ export function AppHeader({ section }: { section: string }) {
 
   return (
     <header className="sticky top-0 z-20 bg-page/80 px-6 backdrop-blur-md">
-      <div className="flex h-header items-center gap-4 border-b border-line">
+      <div className="flex h-header items-center gap-4">
         <nav aria-label={t("breadcrumb")} className="flex min-w-0 items-center gap-2 text-sm">
           <span className="truncate text-text-muted">{t("orgName")}</span>
           <ArrowRight2 className="size-3.5 text-text-subtle rtl:rotate-180" />

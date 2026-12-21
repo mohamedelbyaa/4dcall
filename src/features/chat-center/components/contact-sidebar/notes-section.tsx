@@ -27,7 +27,9 @@ export function NotesSection({ notes }: { notes: ContactNote[] }) {
               n.pinned && selected === i && "border-amber-300 dark:border-amber-700",
             )}
           >
-            <p className="truncate text-sm text-text-strong">{n.text}</p>
+            <p className="truncate text-[13px] leading-[1.6] font-medium text-text-strong">
+              {n.text}
+            </p>
             <div className="flex items-center gap-1.5">
               <TeamAvatar member={n.author} size="sm" />
               <span className="min-w-0 flex-1 truncate text-xs text-text-muted">

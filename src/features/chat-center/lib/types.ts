@@ -21,7 +21,7 @@ export interface Contact {
   handles: Partial<Record<Channel, string>>;
 }
 
-export type AvatarTone = "blue" | "sky" | "violet" | "amber";
+export type AvatarTone = "blue" | "sky" | "violet" | "amber" | "emerald";
 
 export interface TeamAvatar {
   initials: string;
@@ -36,13 +36,41 @@ export interface ContactTicket {
   current?: boolean;
 }
 
+/** Where a teammate is right now (dot in the mention picker). */
+export type PresenceStatus = "available" | "on-call" | "break" | "offline";
+
+/** A member of the team who can be @mentioned or added to an internal chat. */
+export interface Teammate extends TeamAvatar {
+  id: string;
+  name: string;
+  status: PresenceStatus;
+  /** Team or queue, e.g. "Billing". */
+  team: string;
+  /** Shown in "Sara added Mona Osman (Supervisor)". */
+  role?: string;
+}
+
+export type InternalChatMessage =
+  | {
+      id: string;
+      kind: "text";
+      authorId: string;
+      text: string;
+      time: string;
+      /** Customer message quoted at the start of the chat. */
+      quote?: { label: string; text: string };
+    }
+  | { id: string; kind: "system"; text: string };
+
+/** Private team chat about one customer (Flow 05, IC1–IC5). Never sent to the customer. */
 export interface InternalChat {
+  id: string;
   title: string;
-  members: TeamAvatar[];
+  memberIds: string[];
   unread: number;
-  lastAuthor: string;
-  lastText: string;
-  time: string;
+  messages: InternalChatMessage[];
+  /** Shown instead of the last message time when the chat has no messages yet. */
+  time?: string;
   resolved?: boolean;
 }
 
@@ -76,7 +104,29 @@ export type Message =
       summary: string;
       time?: string;
     }
-  | { id: string; kind: "day"; label: string; labelKey?: "today" | "yesterday" };
+  | { id: string; kind: "day"; label: string; labelKey?: "today" | "yesterday" }
+  /** Internal note: only the team sees it (Flow 05, IN3). */
+  | {
+      id: string;
+      kind: "note";
+      authorId: string;
+      text: string;
+      time: string;
+      replies?: NoteReply[];
+      /** Epoch ms until the author can still edit it. */
+      editableUntil?: number;
+    }
+  /** Message pinned from an internal chat into the thread (IC3). */
+  | { id: string; kind: "pinned-note"; authorId: string; text: string }
+  /** Card that opens an internal chat (IC1). */
+  | { id: string; kind: "internal-chat"; chatId: string };
+
+export interface NoteReply {
+  id: string;
+  authorId: string;
+  text: string;
+  time: string;
+}
 
 export interface Conversation {
   id: string;

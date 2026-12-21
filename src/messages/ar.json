@@ -139,6 +139,241 @@
         "messenger": "ماسنجر"
       },
       "filterChannel": "عرض رسائل {channel} فقط"
+    },
+    "internal": {
+      "button": "داخلي",
+      "unread": "{count, plural, zero {لا رسائل داخلية غير مقروءة} one {رسالة داخلية واحدة غير مقروءة} two {رسالتان داخليتان غير مقروءتين} few {# رسائل داخلية غير مقروءة} many {# رسالة داخلية غير مقروءة} other {# رسالة داخلية غير مقروءة}}",
+      "composerTabs": "وجهة الرسالة",
+      "tab": {
+        "reply": "رد",
+        "note": "ملاحظة داخلية",
+        "chat": "محادثة داخلية"
+      },
+      "noteHint": "لا يرى هذه الملاحظة إلا فريقك",
+      "chatHint": "تبدأ محادثة خاصة مع زميلك",
+      "notePlaceholder": "اكتب ملاحظة لفريقك… استخدم @ للإشارة إلى زميل",
+      "chatPlaceholder": "أشر إلى زميل بـ @ واكتب سؤالك…",
+      "mention": "الإشارة إلى زميل",
+      "mentionTitle": "الإشارة إلى زميل",
+      "mentionEmpty": "لا يوجد زميل بهذا الاسم.",
+      "presence": {
+        "available": "متاح",
+        "on-call": "في مكالمة",
+        "break": "استراحة",
+        "offline": "غير متصل"
+      },
+      "addNote": "إضافة ملاحظة",
+      "addReply": "إضافة رد",
+      "startChat": "بدء المحادثة",
+      "startChatWith": "بدء محادثة مع {name}",
+      "replyingTo": "رد على {name}",
+      "cancel": "إلغاء",
+      "save": "حفظ",
+      "noteLabel": "ملاحظة داخلية",
+      "internalLabel": "داخلي",
+      "reply": "رد",
+      "edit": "تعديل",
+      "editNote": "تعديل الملاحظة",
+      "minutes": "{count} د",
+      "pinnedFrom": "ملاحظة · مثبتة من محادثة داخلية · {name}",
+      "pinAsNote": "تثبيت كملاحظة",
+      "pinned": "مثبتة",
+      "chat": "محادثة داخلية",
+      "chats": "المحادثات الداخلية",
+      "chatPanel": "محادثة داخلية: {title}",
+      "messagesOpen": "{count, plural, zero {لا رسائل} one {رسالة واحدة} two {رسالتان} few {# رسائل} many {# رسالة} other {# رسالة}} · فتح ←",
+      "backToList": "العودة إلى المحادثات الداخلية",
+      "close": "إغلاق",
+      "newChat": "محادثة داخلية جديدة",
+      "chatInput": "اكتب للفريق… استخدم @ لإضافة زميل",
+      "send": "إرسال",
+      "replied": "ردّ <b>{name}</b> في المحادثة الداخلية",
+      "open": "فتح"
+    }
+  },
+  "Softphone": {
+    "vip": "VIP",
+    "queueVoice": "{queue} · صوت",
+    "close": "إغلاق",
+    "cancel": "إلغاء",
+    "sendWhatsapp": "إرسال واتساب",
+    "status": {
+      "available": "متاح",
+      "busy": "مشغول",
+      "away": "بعيد",
+      "break": "استراحة",
+      "offline": "غير متصل",
+      "acw": "عمل ما بعد المكالمة"
+    },
+    "button": {
+      "label": "الهاتف · {status}",
+      "missed": "{count, plural, zero {لا مكالمات فائتة} one {مكالمة فائتة واحدة} two {مكالمتان فائتتان} few {# مكالمات فائتة} many {# مكالمة فائتة} other {# مكالمة فائتة}}"
+    },
+    "incoming": {
+      "label": "مكالمة واردة من {name}",
+      "waited": "انتظر {time}",
+      "last": "آخر تواصل: {what}",
+      "decline": "رفض",
+      "answer": "رد",
+      "openTicket": "فتح التذكرة {id} ←",
+      "ringing": "واردة · يرن منذ {time}"
+    },
+    "calling": {
+      "label": "جارٍ الاتصال بـ {name}",
+      "title": "جارٍ الاتصال…",
+      "from": "من {line}",
+      "cancel": "إلغاء المكالمة",
+      "ringing": "يرن · {time}"
+    },
+    "noAnswer": {
+      "title": "لا يوجد رد",
+      "rang": "رن {sec} ث · لا يوجد رد",
+      "hint": "أرسل رسالة واتساب ليرد العميل عندما يكون متاحًا.",
+      "callAgain": "اتصل مجددًا"
+    },
+    "failed": {
+      "title": "فشلت المكالمة",
+      "reason": "لم يوصل مزوّد الخدمة المكالمة ({code})",
+      "hint": "لم يتم احتساب أي رسوم. حاول مجددًا أو راسل العميل على واتساب.",
+      "tryAgain": "حاول مجددًا"
+    },
+    "voicemail": {
+      "title": "مكالمة فائتة · بريد صوتي {time}",
+      "transcript": "النص: «{text}»",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت",
+      "callBack": "معاودة الاتصال"
+    },
+    "active": {
+      "label": "مكالمة مع {name}",
+      "onHold": "قيد الانتظار {time}",
+      "call": "المكالمة {time}",
+      "recording": "تسجيل",
+      "outbound": "صادرة · صوت",
+      "hangUp": "إنهاء المكالمة",
+      "holdHint": "يسمع العميل موسيقى الانتظار. بعد دقيقتين يظهر تنبيه لمشرفك.",
+      "openThread": "فتح المحادثة ←",
+      "openThreadPlain": "فتح المحادثة",
+      "transcript": "نص مباشر · {language}",
+      "mute": "كتم",
+      "unmute": "إلغاء الكتم",
+      "hold": "انتظار",
+      "resume": "استئناف",
+      "keypad": "لوحة الأرقام",
+      "transfer": "تحويل",
+      "notes": "ملاحظات",
+      "more": "المزيد",
+      "dtmfHint": "اكتب الأرقام لقائمة المتصل",
+      "hideKeypad": "العودة للمكالمة"
+    },
+    "transfer": {
+      "title": "تحويل المكالمة",
+      "customerOnHold": "العميل في الانتظار {time}",
+      "search": "ابحث عن شخص أو فريق أو رقم",
+      "empty": "لا توجد نتائج",
+      "warm": "تحويل مع تمهيد",
+      "cold": "تحويل مباشر",
+      "callTarget": "اتصل بـ {name}",
+      "transferTo": "حوّل إلى {name}",
+      "pick": "اختر شخصًا",
+      "teamAvailable": "{count} متاح",
+      "agentAvailable": "متاح · {count} مفتوحة",
+      "busy": "مشغول · في مكالمة"
+    },
+    "consulting": {
+      "label": "تتحدث مع {name}",
+      "talking": "يتحدث · {time}",
+      "onHold": "{name} · في الانتظار {time}",
+      "complete": "إتمام التحويل"
+    },
+    "transferFailed": {
+      "label": "فشل التحويل",
+      "back": "{time} · عدت إلى العميل",
+      "reason": "لم يرد {name}. العميل معك مجددًا.",
+      "trySomeoneElse": "جرّب شخصًا آخر",
+      "resume": "استئناف المكالمة"
+    },
+    "acw": {
+      "title": "عمل ما بعد المكالمة",
+      "left": "متبقٍ {time}",
+      "outcome": "النتيجة",
+      "note": "أضف ملاحظة (اختياري)",
+      "done": "تم · العودة إلى متاح",
+      "outcomes": {
+        "resolved": "تم الحل",
+        "callback": "تحتاج معاودة اتصال",
+        "escalated": "تم التصعيد",
+        "wrongNumber": "رقم خاطئ",
+        "sale": "بيع"
+      }
+    },
+    "newCall": {
+      "title": "مكالمة جديدة",
+      "search": "الاسم أو الرقم",
+      "tabs": {
+        "recent": "الأخيرة",
+        "contacts": "جهات الاتصال",
+        "keypad": "لوحة الأرقام"
+      },
+      "kind": {
+        "outgoing": "صادرة",
+        "incoming": "واردة",
+        "missed": "فائتة",
+        "voicemail": "بريد صوتي {time}",
+        "internal": "داخلية"
+      },
+      "ext": "تحويلة {ext}",
+      "contactFound": "{name} · تم العثور على جهة الاتصال",
+      "callingFrom": "الاتصال من",
+      "call": "اتصال",
+      "callName": "اتصل بـ {name}",
+      "callNumber": "اضغط اتصال للاتصال بـ {number}",
+      "noMatch": "لا توجد جهات اتصال",
+      "offline": "أنت غير متصل. غيّر حالتك لإجراء المكالمات."
+    },
+    "reconnecting": {
+      "title": "جارٍ إعادة الاتصال…",
+      "attempt": "المحاولة {attempt} من {of} · إعادة المحاولة خلال {sec} ث",
+      "hint": "تذهب المكالمات الجديدة إلى فريقك حتى تعود. تبقى حالتك متاح.",
+      "retry": "أعد المحاولة الآن"
+    },
+    "leave": {
+      "title": "مغادرة 4DCall؟",
+      "onCall": "أنت في مكالمة مع {name}",
+      "hint": "مغادرة هذه الصفحة تنهي المكالمة. يتم الاحتفاظ بالتسجيل حتى الآن.",
+      "leave": "مغادرة وإنهاء المكالمة",
+      "stay": "البقاء في المكالمة"
+    },
+    "audio": {
+      "title": "إعدادات الصوت",
+      "microphone": "الميكروفون",
+      "level": "مستوى الإدخال · تحدّث للاختبار",
+      "speaker": "السماعة",
+      "ringtone": "تشغيل نغمة الرنين على",
+      "test": "تشغيل صوت تجريبي",
+      "done": "تم"
+    },
+    "missed": {
+      "title": "فاتتك مكالمة من {queue}",
+      "detail": "لا رد خلال {sec} ث · تم تغيير حالتك إلى بعيد",
+      "setAvailable": "اجعلني متاحًا"
+    },
+    "demo": {
+      "button": "تجربة",
+      "events": "محاكاة",
+      "incoming": "مكالمة واردة",
+      "voicemail": "مكالمة فائتة مع بريد صوتي",
+      "connectionLost": "انقطاع الاتصال",
+      "leave": "مغادرة الصفحة أثناء مكالمة",
+      "audio": "إعدادات الصوت",
+      "nextOutbound": "المكالمة الصادرة التالية",
+      "answer": "يرد",
+      "noAnswer": "لا يرد",
+      "failed": "تفشل (503)",
+      "warmTransfer": "التحويل مع تمهيد",
+      "targetAnswers": "يرد الطرف الآخر",
+      "targetNoAnswer": "لا يرد الطرف الآخر",
+      "status": "حالتي"
     }
   }
 }

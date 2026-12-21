@@ -3,6 +3,9 @@
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
 import { filterMessages } from "../../lib/filter";
+import { useThread } from "../../lib/internal-store";
+import { ChatCard } from "../internal-chat";
+import { NoteCard, PinnedNoteCard } from "../internal-notes";
 import type { Channel, Conversation } from "../../lib/types";
 import { CallCard } from "./call-card";
 import { ChannelFilterBar } from "./channel-filter-bar";
@@ -25,19 +28,20 @@ export function ConversationThread({
   onClearFilter,
 }: ConversationThreadProps) {
   const t = useTranslations("Chat");
-  const messages = filterMessages(c.messages, channelFilter);
+  const items = useThread(c.id, c.messages);
+  const messages = filterMessages(items, channelFilter);
   const listRef = useRef<HTMLOListElement>(null);
 
   // Open each conversation (and each channel view) at its newest message.
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [c.id, channelFilter]);
+  }, [c.id, channelFilter, items.length]);
 
   return (
     <section
       aria-label={c.name}
-      className="flex min-h-0 flex-col overflow-hidden rounded-[32px] bg-surface"
+      className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >
       <ThreadHeader conversation={c} />
       {channelFilter && <ChannelFilterBar channel={channelFilter} onClear={onClearFilter} />}
@@ -53,6 +57,12 @@ export function ConversationThread({
               <DaySeparator key={m.id} message={m} first={i === 0} />
             ) : m.kind === "call" ? (
               <CallCard key={m.id} message={m} />
+            ) : m.kind === "note" ? (
+              <NoteCard key={m.id} conversationId={c.id} note={m} />
+            ) : m.kind === "pinned-note" ? (
+              <PinnedNoteCard key={m.id} note={m} />
+            ) : m.kind === "internal-chat" ? (
+              <ChatCard key={m.id} chatId={m.chatId} />
             ) : (
               <MessageBubble key={m.id} message={m} />
             ),
@@ -60,7 +70,7 @@ export function ConversationThread({
         )}
       </ol>
 
-      <Composer />
+      <Composer conversationId={c.id} />
     </section>
   );
 }

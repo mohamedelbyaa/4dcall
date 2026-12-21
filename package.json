@@ -39,6 +39,7 @@
     "react-hook-form": "^7.94.0",
     "recharts": "^3.11.3",
     "sonner": "^2.0.8",
+    "start": "^5.1.0",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
     "wavesurfer.js": "^8.1.2",

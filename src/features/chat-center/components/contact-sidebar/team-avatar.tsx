@@ -6,15 +6,20 @@ const toneClass: Record<AvatarTone, string> = {
   sky: "bg-sky-500",
   violet: "bg-violet-500",
   amber: "bg-amber-500",
+  emerald: "bg-emerald-500",
 };
 
 /** Small coloured initials circle for a team member. */
-export function TeamAvatar({ member, size }: { member: Member; size: "sm" | "md" }) {
+export function TeamAvatar({ member, size }: { member: Member; size: "xs" | "sm" | "md" }) {
   return (
     <span
       className={cn(
         "flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-1 ring-line",
-        size === "md" ? "size-7 text-[11px]" : "size-[22px] text-[9px]",
+        size === "md"
+          ? "size-7 text-[11px]"
+          : size === "xs"
+            ? "size-6 text-[11px]"
+            : "size-[22px] text-[9px]",
         toneClass[member.tone],
       )}
     >

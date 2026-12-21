@@ -41,7 +41,7 @@ export function ChannelsSection({
                   )}
                 />
               </span>
-              <span className="w-[78px] shrink-0 text-sm text-text-muted">
+              <span className="w-[78px] shrink-0 text-[13px] leading-[1.6] text-text-muted">
                 {t(`channel.${ch}`)}
               </span>
             </>
@@ -61,7 +61,7 @@ export function ChannelsSection({
             );
           }
           const value = (
-            <bdi className="min-w-0 truncate text-sm text-text-strong">
+            <bdi className="min-w-0 truncate text-[13px] leading-[1.6] font-medium text-text-strong">
               {ch === "call" || ch === "whatsapp" ? formatPhone(handle) : handle}
             </bdi>
           );

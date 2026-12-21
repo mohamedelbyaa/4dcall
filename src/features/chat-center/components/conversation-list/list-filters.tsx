@@ -32,7 +32,7 @@ export function ListFilters({
           value={filters.query}
           onChange={(e) => onChange({ query: e.target.value })}
           placeholder={t("list.search")}
-          className="h-10 w-full rounded-xl border border-line bg-surface ps-8 pe-3 text-sm text-text-strong outline-none placeholder:text-text-muted focus-visible:ring-2 focus-visible:ring-ring/40"
+          className="h-10 w-full rounded-xl border border-line bg-surface-raised ps-8 pe-3 text-sm text-text-strong outline-none placeholder:text-text-muted focus-visible:ring-2 focus-visible:ring-ring/40"
         />
       </label>
 
@@ -44,7 +44,7 @@ export function ListFilters({
         >
           <SelectTrigger
             aria-label={t("list.status")}
-            className="h-10! w-full gap-1 rounded-xl border-line bg-surface ps-4 pe-3 text-text-strong *:data-[slot=select-value]:line-clamp-none"
+            className="h-10! w-full gap-1 rounded-xl border-line bg-surface-raised ps-4 pe-3 text-text-strong *:data-[slot=select-value]:line-clamp-none"
           >
             <SelectValue />
           </SelectTrigger>

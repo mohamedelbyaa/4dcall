@@ -5,7 +5,7 @@ import { MessageMeta } from "./message-meta";
 
 type TextMessage = Extract<Message, { kind: "in" | "out" }>;
 
-/** Text message. Incoming = bordered with the channel icon, outgoing = brand gradient. */
+/** Text message. Incoming = bordered with the channel icon, outgoing = neutral surface (owner, 21 Dec 2026: no brand colour on bubbles). */
 export function MessageBubble({ message: m }: { message: TextMessage }) {
   const out = m.kind === "out";
   return (
@@ -20,8 +20,8 @@ export function MessageBubble({ message: m }: { message: TextMessage }) {
           className={cn(
             "p-4 text-sm",
             out
-              ? "rounded-2xl rounded-se-sm bg-brand text-white"
-              : "rounded-2xl rounded-ss-sm border border-line bg-surface text-text-strong",
+              ? "rounded-2xl rounded-se-sm border border-line bg-surface-muted text-text-strong"
+              : "rounded-2xl rounded-ss-sm border border-line bg-surface-raised text-text-strong dark:border-transparent",
           )}
         >
           {m.text}

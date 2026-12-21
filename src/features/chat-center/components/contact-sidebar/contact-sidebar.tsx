@@ -14,6 +14,7 @@ import { ChannelsSection } from "./channels-section";
 import { ContactHeader } from "./contact-header";
 import { DetailsSection } from "./details-section";
 import { InternalChatSection } from "./internal-chat-section";
+import type { ReactNode } from "react";
 import { NotesSection } from "./notes-section";
 import { RequirementsSection } from "./requirements-section";
 import { TagsSection } from "./tags-section";
@@ -29,6 +30,8 @@ export interface ContactSidebarProps {
   selectedChannel?: Channel | null;
   /** Click on a connected channel; leave out to make the rows static. */
   onChannelSelect?: (channel: Channel) => void;
+  /** Replaces the static internal chat section (the Chat center passes a live one). */
+  internalChatSlot?: ReactNode;
 }
 
 /**
@@ -43,12 +46,13 @@ export function ContactSidebar({
   activity,
   selectedChannel = null,
   onChannelSelect,
+  internalChatSlot,
 }: ContactSidebarProps) {
   const t = useTranslations("Chat.contact");
   return (
     <aside
       aria-label={t("title")}
-      className="flex min-h-0 flex-col overflow-y-auto rounded-[32px] bg-surface"
+      className="flex min-h-0 flex-col overflow-y-auto rounded-[20px] bg-surface"
     >
       <ContactHeader contact={contact} />
       <div className="flex flex-col px-5 pb-6">
@@ -56,7 +60,7 @@ export function ContactSidebar({
         <TicketsSection tickets={tickets} />
         <DetailsSection contact={contact} />
         <RequirementsSection contact={contact} />
-        <InternalChatSection chats={internalChats} />
+        {internalChatSlot ?? <InternalChatSection chats={internalChats} />}
         <NotesSection notes={notes} />
         <TagsSection tags={contact.tags} />
         <ActivitySection activity={activity} />

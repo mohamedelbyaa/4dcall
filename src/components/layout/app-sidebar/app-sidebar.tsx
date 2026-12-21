@@ -14,10 +14,7 @@ export function AppSidebar() {
 
   return (
     <div className="sticky top-0 flex h-dvh w-rail shrink-0 py-4 ps-0">
-      <nav
-        aria-label={t("label")}
-        className="flex w-16 flex-col gap-4 rounded-3xl bg-surface px-3 py-4"
-      >
+      <nav aria-label={t("label")} className="flex w-16 flex-col gap-4 rounded-3xl px-3 py-4">
         <div className="flex h-8 items-center justify-center">
           <span className="flex size-8 items-center justify-center rounded-lg bg-text-strong text-xs font-medium text-surface">
             4D
@@ -46,7 +43,7 @@ export function AppSidebar() {
                       >
                         <Icon className="size-4" />
                         {item.dot && (
-                          <span className="absolute end-2 top-1.5 size-1.5 rounded-full bg-unread ring-2 ring-surface" />
+                          <span className="absolute end-2 top-1.5 size-1.5 rounded-full bg-unread ring-2 ring-page" />
                         )}
                       </Link>
                     </TooltipTrigger>

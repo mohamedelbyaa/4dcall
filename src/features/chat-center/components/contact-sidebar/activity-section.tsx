@@ -19,7 +19,9 @@ export function ActivitySection({ activity }: { activity: ContactActivity[] }) {
               )}
             />
             <span>
-              <span className="block text-sm text-text-strong">{a.text}</span>
+              <span className="block text-[13px] leading-[1.6] font-medium text-text-strong">
+                {a.text}
+              </span>
               <span className="block pt-1 text-xs text-text-muted">{a.meta}</span>
             </span>
           </li>

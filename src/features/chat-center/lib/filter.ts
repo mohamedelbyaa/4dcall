@@ -28,8 +28,9 @@ export function filterConversations(list: Conversation[], f: ListFilters): Conve
 /** The channel a message came through (calls are always "call"). Day separators have none. */
 export function messageChannel(m: Message): Channel | null {
   if (m.kind === "call") return "call";
-  if (m.kind === "day") return null;
-  return m.channel;
+  if (m.kind === "in" || m.kind === "out") return m.channel;
+  // Day separators and team-only items (notes, internal chats) have no channel.
+  return null;
 }
 
 /** Keep only one channel's messages, and the day separators that still head a message. */

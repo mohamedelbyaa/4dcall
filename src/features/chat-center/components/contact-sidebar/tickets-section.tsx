@@ -20,10 +20,10 @@ export function TicketsSection({ tickets }: { tickets: ContactTicket[] }) {
               <span className="text-[13px] font-semibold text-accent-text">{tk.id}</span>
               <span
                 className={cn(
-                  "rounded-full border px-1.5 text-xs leading-4 font-medium",
+                  "rounded-full px-1.5 text-xs leading-4 font-medium",
                   tk.priority === "high"
-                    ? "border-negative-line bg-negative-bg text-negative"
-                    : "border-line bg-surface-muted text-text-muted",
+                    ? "bg-negative-bg text-negative"
+                    : "bg-surface-muted text-text-muted",
                 )}
               >
                 {t(`priority.${tk.priority}`)}

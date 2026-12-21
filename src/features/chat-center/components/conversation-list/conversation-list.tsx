@@ -35,7 +35,7 @@ export function ConversationList({
   return (
     <section
       aria-label={t("list.title")}
-      className="flex min-h-0 flex-col overflow-hidden rounded-[32px] bg-surface"
+      className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >
       <div className="px-4 py-4">
         <div className="flex items-center justify-between">

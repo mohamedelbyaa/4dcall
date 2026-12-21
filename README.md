@@ -50,6 +50,7 @@ Runs on Cloudflare Workers through OpenNext (`wrangler.jsonc`, `open-next.config
 
 - Build command: `npx opennextjs-cloudflare build`
 - Deploy command: `npx opennextjs-cloudflare deploy`
+- Non-production branch deploy command: `npx opennextjs-cloudflare upload` (PR previews)
 
 The Worker's name in Cloudflare must match `name` in `wrangler.jsonc` (`4dcall`). `cacheComponents` and `partialPrefetching` must stay off until OpenNext supports them.
 

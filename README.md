@@ -38,10 +38,20 @@ npm run dev        # http://localhost:3000 → redirects to /ar
 |---|---|
 | `npm run dev` | Dev server |
 | `npm run build` | Production build |
+| `npm run preview` | Builds for Cloudflare and runs it locally in the Workers runtime |
+| `npm run deploy` | Builds and deploys to Cloudflare Workers (needs `npx wrangler login` once) |
 | `npm run lint` | ESLint, incl. the RTL rule that bans physical classes (ml-, pr-, left-, text-right …) |
 | `npm run typecheck` | Route types + TypeScript |
 | `npm test` | Vitest |
 | `npm run format` | Prettier |
+
+## Deploy to Cloudflare
+Runs on Cloudflare Workers through OpenNext (`wrangler.jsonc`, `open-next.config.ts`). For automatic deploys from GitHub, set these in the Worker's build settings:
+
+- Build command: `npx opennextjs-cloudflare build`
+- Deploy command: `npx opennextjs-cloudflare deploy`
+
+The Worker's name in Cloudflare must match `name` in `wrangler.jsonc` (`4dcall`). `cacheComponents` and `partialPrefetching` must stay off until OpenNext supports them.
 
 ## Folders
 ```

@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils";
 export function SectionCard({
   title,
   subtitle,
+  start,
   action,
   bare,
   className,
@@ -15,6 +16,8 @@ export function SectionCard({
 }: {
   title: string;
   subtitle?: string;
+  /** Before the title, e.g. a back button. */
+  start?: ReactNode;
   action?: ReactNode;
   bare?: boolean;
   className?: string;
@@ -29,7 +32,8 @@ export function SectionCard({
       )}
     >
       <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-col gap-0.5">
+        {start}
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <h2 className="truncate text-h9 font-semibold">{title}</h2>
           {subtitle && <p className="truncate text-micro text-text-muted">{subtitle}</p>}
         </div>

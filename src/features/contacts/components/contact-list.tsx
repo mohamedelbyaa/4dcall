@@ -18,11 +18,12 @@ import { valuesOf } from "../lib/filter";
 import { stages, type ContactRecord, type ContactsAccess } from "../lib/types";
 import type { ContactDialog } from "./contact-dialogs";
 import { ContactMenu } from "./contact-menu";
+import { ListMenu } from "./list-menu";
 import { MoreFilters } from "./more-filters";
 
 const option = (value: string) => ({ value, label: value });
 
-/** "All contacts" tab: filters, one line per customer, pages (Figma 714:700). */
+/** All contacts: filters, one line per customer, pages (Figma 2241:134089). */
 export function ContactList({
   list,
   access,
@@ -110,8 +111,9 @@ export function ContactList({
   return (
     <section aria-label={t("label")} className="overflow-hidden rounded-[40px] bg-surface">
       <FilterBar
+        variant="outline"
         className="border-b border-line p-4"
-        search={{ label: tf("search"), value: query.q, onChange: (q) => setFilters({ q }) }}
+        search={{ label: t("search"), value: query.q, onChange: (q) => setFilters({ q }) }}
         selects={[
           {
             key: "creator",
@@ -157,6 +159,7 @@ export function ContactList({
           ]}
           onClear={() => setFilters({ stage: null, channel: null, tag: null })}
         />
+        <ListMenu blocked={blocks.length} onBlocked={() => list.setTab("blocked")} />
       </FilterBar>
 
       {found.length > 0 ? (

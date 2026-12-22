@@ -5,8 +5,6 @@ import { useState } from "react";
 import { Add, ExportIcon, Import } from "@/components/icons";
 import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
-import { useDirection } from "@/components/ui/direction";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatNumber } from "@/lib/format";
 import { useContactList } from "../hooks/use-contact-list";
 import type { ContactsData } from "../lib/types";
@@ -19,10 +17,9 @@ import { NoAccess } from "./no-access";
 
 const action = "h-10 rounded-xl px-4";
 
-/** Contacts (7.1): all contacts and blocked ones, with import and export. */
+/** Contacts (7.1): all contacts, or the blocked ones, with import and export. */
 export function ContactsPage({ data }: { data: ContactsData }) {
   const t = useTranslations("Contacts");
-  const dir = useDirection();
   const { access } = data;
   const list = useContactList(data);
   const { query, contacts, blocks, foundContacts } = list;
@@ -35,24 +32,15 @@ export function ContactsPage({ data }: { data: ContactsData }) {
   if (!access.view) return <NoAccess />;
 
   const blockedTab = query.tab === "blocked";
-  const count = {
-    contacts: formatNumber(contacts.length),
-    blocked: formatNumber(blocks.length),
-  };
 
   return (
     <>
-      <Tabs
-        dir={dir}
-        value={query.tab}
-        onValueChange={(tab) => list.setTab(tab === "blocked" ? "blocked" : "all")}
-        className="gap-5"
-      >
+      <div className="flex flex-col gap-5">
         <PageHeader
           title={t("title")}
           subtitle={
             blockedTab
-              ? t("counts", { contacts: contacts.length, blocked: count.blocked })
+              ? t("counts", { contacts: contacts.length, blocked: formatNumber(blocks.length) })
               : t("subtitle")
           }
           actions={
@@ -100,18 +88,9 @@ export function ContactsPage({ data }: { data: ContactsData }) {
             )
           }
         />
-        <TabsList aria-label={t("tabs.label")} className="h-10! bg-transparent p-0">
-          {(["all", "blocked"] as const).map((tab) => (
-            <TabsTrigger
-              key={tab}
-              value={tab}
-              className="h-10 rounded-xl px-4 font-normal data-[state=active]:bg-surface dark:data-[state=active]:border-transparent dark:data-[state=active]:bg-surface-muted"
-            >
-              {t(`tabs.${tab}`, { count: tab === "all" ? count.contacts : count.blocked })}
-            </TabsTrigger>
-          ))}
-        </TabsList>
-        <TabsContent value="all">
+        {blockedTab ? (
+          <BlockedList list={list} access={access} timeZone={data.timeZone} onOpen={setDialog} />
+        ) : (
           <ContactList
             list={list}
             access={access}
@@ -119,11 +98,8 @@ export function ContactsPage({ data }: { data: ContactsData }) {
             onSelectedChange={setPicked}
             onOpen={setDialog}
           />
-        </TabsContent>
-        <TabsContent value="blocked">
-          <BlockedList list={list} access={access} timeZone={data.timeZone} onOpen={setDialog} />
-        </TabsContent>
-      </Tabs>
+        )}
+      </div>
 
       <ContactDialogs dialog={dialog} onClose={() => setDialog(null)} />
       {transfer === "export" && (

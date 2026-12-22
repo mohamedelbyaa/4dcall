@@ -1,13 +1,14 @@
 # Contacts & CRM (MOD-05)
 
-Routes: `/contacts` (7.1 list and Blocked tab, 7.3 import and export), `/contacts/[id]` (7.2 profile). Figma Demo file, page "MOD-05".
+Routes: `/contacts` (7.1 list, and blocked contacts at `?tab=blocked`, 7.3 import and export), `/contacts/[id]` (7.2 profile). Figma Demo file, page "MOD-05".
 
 | Folder | What |
 |---|---|
-| components/contacts-page.tsx | The page: title, actions, All / Blocked tabs, and which dialog is open |
+| components/contacts-page.tsx | The page: title, actions, the list or the blocked contacts, and which dialog is open |
 | components/contact-list.tsx, blocked-list.tsx | The two tables. Built on `DataTable` and `FilterBar` from `components/shared` |
 | components/contact-dialogs.tsx | Add, edit, block, unblock and delete, with their toasts. Shared by the list and the profile |
 | components/import-dialog.tsx, import-review.tsx | One dialog: pick a CSV, match columns, see errors, import, result |
+| components/more-filters.tsx, list-menu.tsx | End of the filter bar: extra filters, and "…" with a way to the blocked contacts |
 | components/export-dialog.tsx | Export all, filtered or selected contacts |
 | components/contact-profile.tsx | The Chat center's thread and customer sidebar (`StandaloneConversation`), plus block and edit |
 | components/contact-page-header.tsx | App header of the profile. Its breadcrumb goes back to the list with its search, filters and page |

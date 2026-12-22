@@ -77,7 +77,7 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe("contacts page", () => {
-  it("renders both tabs in both languages with no missing message", () => {
+  it("renders both views in both languages with no missing message", () => {
     for (const locale of ["ar", "en"])
       for (const search of ["", "?tab=blocked", "?q=zzz", "?tab=blocked&q=zzz"]) {
         show(<ContactsPage data={data} />, { locale, search });
@@ -93,7 +93,7 @@ describe("contacts page", () => {
     expect(screen.getByText(/Showing/)).toHaveTextContent("Showing 1–10 of 26");
     await user.click(button("Next"));
     await waitFor(() => expect(screen.getByText(/Showing/)).toHaveTextContent("11–20 of 26"));
-    fireEvent.change(screen.getByPlaceholderText(/Search by name/), { target: { value: "zzz" } });
+    fireEvent.change(screen.getByPlaceholderText(/Search contacts/), { target: { value: "zzz" } });
     expect(await screen.findByText("No contacts match")).toBeInTheDocument();
     await user.click(button("Clear filters"));
     await waitFor(() => expect(screen.getByText(/Showing/)).toHaveTextContent("1–10 of 26"));
@@ -138,18 +138,20 @@ describe("add, block and delete", () => {
     expect(Object.values(useContactsStore.getState().saved)[0].phone).toBe("+966551112223");
   });
 
-  it("blocks a contact from its menu and unblocks it from the Blocked tab", async () => {
+  it("blocks a contact from its menu and unblocks it from the blocked list", async () => {
     show(<ContactsPage data={data} />);
     await openMenu("Noura Alqahtani", "Block contact");
     await user.click(await screen.findByRole("button", { name: "Block contact" }));
     expect(await screen.findByText(/is blocked/, {}, { timeout: 2000 })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: "Blocked · 6" }));
+    await user.click(button("More options"));
+    await user.click(await screen.findByRole("menuitem", { name: "Blocked contacts · 6" }));
     await user.click(await screen.findByRole("button", { name: "Unblock Noura Alqahtani" }));
     await user.click(await screen.findByRole("button", { name: "Unblock" }));
-    expect(
-      await screen.findByRole("tab", { name: "Blocked · 5" }, { timeout: 2000 }),
-    ).toBeVisible();
+    expect(await screen.findByText(/· 5 blocked/, {}, { timeout: 2000 })).toBeVisible();
+
+    await user.click(button("Back to all contacts"));
+    expect(await screen.findByText(/Showing/)).toHaveTextContent("Showing 1–10 of 26");
   });
 
   it("deletes only after the confirmation", async () => {
@@ -157,9 +159,9 @@ describe("add, block and delete", () => {
     await openMenu("Khalid Yasser", "Delete contact");
     expect(useContactsStore.getState().deleted).toEqual([]);
     await user.click(await screen.findByRole("button", { name: "Delete contact" }));
-    expect(
-      await screen.findByRole("tab", { name: "All contacts · 25" }, { timeout: 2000 }),
-    ).toBeVisible();
+    await waitFor(() => expect(screen.getByText(/Showing/)).toHaveTextContent("of 25"), {
+      timeout: 2000,
+    });
   });
 });
 

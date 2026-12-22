@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { SearchZoomOut1, Slash } from "@/components/icons";
+import { ArrowLeft, SearchZoomOut1, Slash } from "@/components/icons";
 import { DataTable, TableFooter, type Column } from "@/components/shared/data-table";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FilterBar } from "@/components/shared/filter-bar";
@@ -25,7 +25,7 @@ const tone = {
   other: "warning",
 } as const satisfies Record<BlockReason, string>;
 
-/** "Blocked" tab (Figma 725:10506). */
+/** Blocked contacts, opened from the list's "…" menu (Figma 725:10506). */
 export function BlockedList({
   list,
   access,
@@ -120,6 +120,17 @@ export function BlockedList({
 
   return (
     <SectionCard
+      start={
+        <Button
+          variant="quiet"
+          size="icon"
+          className="-ms-1 shrink-0"
+          aria-label={t("back")}
+          onClick={() => list.setTab("all")}
+        >
+          <ArrowLeft className="size-[18px] rtl:rotate-180" />
+        </Button>
+      }
       title={t("title")}
       subtitle={t("subtitle", { count: formatNumber(blocks.length) })}
       className="rounded-[40px]"
@@ -134,6 +145,7 @@ export function BlockedList({
       ) : (
         <>
           <FilterBar
+            variant="outline"
             search={{ label: tf("search"), value: query.q, onChange: (q) => setFilters({ q }) }}
             selects={[
               {

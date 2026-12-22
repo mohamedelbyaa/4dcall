@@ -15,10 +15,9 @@ export function ContactsSkeleton() {
           <Skeleton className="h-10 w-36 rounded-xl" />
         </div>
       </div>
-      <Skeleton className="h-10 w-72 rounded-xl" />
       <div className="rounded-[40px] bg-surface">
         <div className="flex gap-1.5 p-4">
-          <Skeleton className="h-10 flex-1 rounded-xl" />
+          <Skeleton className="h-10 flex-1 rounded-xl lg:me-40" />
           <Skeleton className="h-10 w-32 rounded-xl" />
           <Skeleton className="h-10 w-36 rounded-xl" />
           <Skeleton className="size-10 rounded-xl" />

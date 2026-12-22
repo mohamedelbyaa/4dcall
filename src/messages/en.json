@@ -704,11 +704,6 @@
       "close": "Close",
       "retry": "Try again"
     },
-    "tabs": {
-      "label": "Contact lists",
-      "all": "All contacts · {count}",
-      "blocked": "Blocked · {count}"
-    },
     "stages": {
       "new": "New",
       "salesLead": "Sales lead",
@@ -753,6 +748,9 @@
     },
     "list": {
       "label": "Contacts",
+      "search": "Search contacts, companies…",
+      "more": "More options",
+      "openBlocked": "Blocked contacts · {count}",
       "select": "Select",
       "selectRow": "Select {name}",
       "menu": "Actions",
@@ -801,6 +799,7 @@
     },
     "blocked": {
       "title": "Blocked contacts",
+      "back": "Back to all contacts",
       "subtitle": "{count} blocked · calls rejected, messages saved but not routed",
       "label": "Blocked contacts",
       "contact": "Contact",

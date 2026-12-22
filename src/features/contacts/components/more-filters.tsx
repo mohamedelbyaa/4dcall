@@ -37,7 +37,7 @@ export function MoreFilters({ filters, onClear }: { filters: MenuFilter[]; onCle
         <button
           type="button"
           aria-label={active ? t("moreActive", { count: active }) : t("more")}
-          className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-page text-text-strong outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="relative flex size-10 shrink-0 items-center justify-center rounded-xl border border-line bg-surface text-text-strong outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring/50 dark:bg-page"
         >
           <Setting4 className="size-4" />
           {active > 0 && (

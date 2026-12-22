@@ -1,14 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type {
-  Channel,
-  Contact,
-  ContactActivity,
-  ContactNote,
-  ContactTicket,
-  InternalChat,
-} from "../../lib/types";
+import type { Channel, Contact, ContactActivity, ContactNote, InternalChat } from "../../lib/types";
 import { ActivitySection } from "./activity-section";
 import { ChannelsSection } from "./channels-section";
 import { ContactHeader } from "./contact-header";
@@ -18,11 +11,11 @@ import type { ReactNode } from "react";
 import { NotesSection } from "./notes-section";
 import { RequirementsSection } from "./requirements-section";
 import { TagsSection } from "./tags-section";
-import { TicketsSection } from "./tickets-section";
 
 export interface ContactSidebarProps {
   contact: Contact;
-  tickets: ContactTicket[];
+  /** The customer's tickets, from the Tickets module. */
+  ticketsSlot?: ReactNode;
   /** For the static internal chat section; not needed with internalChatSlot. */
   internalChats?: InternalChat[];
   notes: ContactNote[];
@@ -45,7 +38,7 @@ export interface ContactSidebarProps {
  */
 export function ContactSidebar({
   contact,
-  tickets,
+  ticketsSlot,
   internalChats = [],
   notes,
   activity,
@@ -69,7 +62,7 @@ export function ContactSidebar({
           onSelect={onChannelSelect}
           onAddConnection={onAddConnection}
         />
-        <TicketsSection tickets={tickets} />
+        {ticketsSlot}
         <DetailsSection contact={contact} />
         <RequirementsSection contact={contact} />
         {internalChatSlot ?? <InternalChatSection chats={internalChats} />}

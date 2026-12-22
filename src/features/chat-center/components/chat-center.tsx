@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { conversations } from "../data/mock-data";
 import { emptyFilters, filterConversations } from "../lib/filter";
+import type { TicketSlots } from "../lib/current-conversation";
 import { useInternal } from "../lib/internal-store";
 import { withLinks } from "../lib/linked-accounts";
 import { ConversationList } from "./conversation-list";
@@ -13,7 +14,7 @@ import { CustomerConversation } from "./customer-conversation";
 import { useReplyToast } from "./internal-chat";
 
 /** Chat center 4.1–4.3: conversation list (left), unified thread (middle), customer sidebar (right). */
-export function ChatCenter() {
+export function ChatCenter({ tickets }: { tickets?: TicketSlots }) {
   const t = useTranslations("Chat");
   const links = useInternal((s) => s.links);
   const all = useMemo(() => conversations.map((c) => withLinks(c, links[c.id])), [links]);
@@ -41,7 +42,7 @@ export function ChatCenter() {
         onSelect={setSelectedId}
       />
       {selected ? (
-        <CustomerConversation key={selected.id} conversation={selected} />
+        <CustomerConversation key={selected.id} conversation={selected} tickets={tickets} />
       ) : (
         <EmptyState
           icon={Messages2}

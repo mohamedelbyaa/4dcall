@@ -3,7 +3,7 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { ContactActivity } from "../../lib/types";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 export function ActivitySection({ activity }: { activity: ContactActivity[] }) {
   const t = useTranslations("Chat.contact");

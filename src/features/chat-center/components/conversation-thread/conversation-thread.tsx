@@ -14,23 +14,26 @@ import { ChannelFilterBar } from "./channel-filter-bar";
 import { Composer } from "./composer";
 import { DaySeparator } from "./day-separator";
 import { MessageBubble } from "./message-bubble";
-import { ThreadHeader } from "./thread-header";
 
 export interface ConversationThreadProps {
-  conversation: Conversation;
+  conversation: Pick<Conversation, "id" | "name" | "messages">;
+  header: ReactNode;
   /** Show only this channel's messages (picked in the customer sidebar). */
   channelFilter?: Channel | null;
   onClearFilter?: () => void;
-  /** Back button at the start of the header. */
-  back?: ReactNode;
+  /** Shown instead of the composer when this user can't answer here. */
+  readOnlyNote?: string;
+  onReplySent?: () => void;
 }
 
 /** Middle column: header, unified message thread, composer pinned at the bottom. */
 export function ConversationThread({
   conversation: c,
+  header,
   channelFilter = null,
   onClearFilter,
-  back,
+  readOnlyNote,
+  onReplySent,
 }: ConversationThreadProps) {
   const t = useTranslations("Chat");
   const items = useThread(c.id, c.messages);
@@ -41,7 +44,18 @@ export function ConversationThread({
   // Open each conversation (and each channel view) at its newest message.
   useEffect(() => {
     const el = listRef.current;
-    if (el) el.scrollTop = el.scrollHeight;
+    if (!el) return;
+    const toEnd = () => (el.scrollTop = el.scrollHeight);
+    toEnd();
+    if (el.clientHeight) return;
+    // A route with a loading state hydrates before it is shown: scroll once it has a size.
+    const shown = new ResizeObserver(() => {
+      if (!el.clientHeight) return;
+      toEnd();
+      shown.disconnect();
+    });
+    shown.observe(el);
+    return () => shown.disconnect();
   }, [c.id, channelFilter, items.length]);
 
   return (
@@ -49,7 +63,7 @@ export function ConversationThread({
       aria-label={c.name}
       className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >
-      <ThreadHeader conversation={c} back={back} />
+      {header}
       {channelFilter && <ChannelFilterBar channel={channelFilter} onClear={onClearFilter} />}
 
       <ol ref={listRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto p-5">
@@ -84,16 +98,23 @@ export function ConversationThread({
         )}
       </ol>
 
-      {/* key: an unsent text never carries over to another customer. */}
-      <Composer
-        key={c.id}
-        conversationId={c.id}
-        replyChannel={replyTo}
-        onReplySent={() => {
-          // Sent on another channel than the one shown: show the whole thread so it's visible.
-          if (channelFilter && channelFilter !== replyTo) onClearFilter?.();
-        }}
-      />
+      {readOnlyNote ? (
+        <p className="border-t border-line px-5 py-4 text-center text-mini text-text-muted">
+          {readOnlyNote}
+        </p>
+      ) : (
+        // key: an unsent text never carries over to another customer.
+        <Composer
+          key={c.id}
+          conversationId={c.id}
+          replyChannel={replyTo}
+          onReplySent={() => {
+            // Sent on another channel than the one shown: show the whole thread so it's visible.
+            if (channelFilter && channelFilter !== replyTo) onClearFilter?.();
+            onReplySent?.();
+          }}
+        />
+      )}
     </section>
   );
 }

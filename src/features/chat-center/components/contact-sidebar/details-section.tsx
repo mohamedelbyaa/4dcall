@@ -15,8 +15,8 @@ import {
 } from "@/components/icons";
 import { formatPhone } from "@/lib/phone";
 import type { Contact } from "../../lib/types";
-import { DetailRow } from "./detail-row";
-import { SidebarSection } from "./sidebar-section";
+import { DetailRow } from "@/components/shared/detail-row";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 /** Contact detail rows: company, role, phone, email, address, created, creator, access. */
 export function DetailsSection({ contact }: { contact: Contact }) {

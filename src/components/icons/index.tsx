@@ -121,3 +121,29 @@ export const Import = icon(Iconsax.Import, "Import");
 export const ExportIcon = icon(Iconsax.Export, "Export");
 export const ArrowUp = icon(Iconsax.ArrowUp, "ArrowUp");
 export const Slash = icon(Iconsax.Slash, "Slash");
+
+// Tickets (6.x)
+export const Copy = icon(Iconsax.Copy, "Copy");
+export const Kanban = icon(Iconsax.Kanban, "Kanban");
+export const RowVertical = icon(Iconsax.RowVertical, "RowVertical");
+/** The Figma cloud with an arrow (627:45770); Iconsax has no such icon. */
+export function CloudUpload({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48.2315 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M20.0965 41.2174V29.2174M24.1158 33.2174L20.0965 29.2174L16.0772 33.2174" />
+      <path d="M28.1351 39.9997C34.164 40.9997 38.6651 39.0196 40.6546 37.2196C47.2262 31.4996 43.7093 20.0196 35.0477 18.9396C31.9529 0.259643 4.8829 7.33964 11.2937 25.1196" />
+      <path d="M14.6309 25.9403C13.5658 25.4003 12.3801 25.1203 11.1944 25.1403C1.82949 25.8003 1.84958 39.3603 11.1944 40.0203" />
+      <path d="M31.7932 19.7799C32.8383 19.2599 33.9637 18.9799 35.1293 18.9599" />
+    </svg>
+  );
+}

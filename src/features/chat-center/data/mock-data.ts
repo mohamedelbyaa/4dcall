@@ -2,7 +2,6 @@ import type {
   Contact,
   ContactActivity,
   ContactNote,
-  ContactTicket,
   Conversation,
   InternalChat,
   Message,
@@ -256,7 +255,6 @@ export const conversations: Conversation[] = [
     unread: 2,
     status: "open",
     phone: "+966559876543",
-    ticket: { id: "INC-1042", status: "open" },
     contact: {
       ...contactFor("Ali Abdul Ghaffar", "AA", "Nafeth Safqa", "+966559876543"),
       onlineChannels: ["call", "whatsapp", "instagram", "messenger"],
@@ -341,19 +339,6 @@ export const conversations: Conversation[] = [
 
 // Customer sidebar data by conversation id (one contact = one conversation).
 // A customer who isn't listed has none yet.
-export const contactTickets: Record<string, ContactTicket[]> = {
-  "c-ali": [
-    {
-      id: "INC-1042",
-      priority: "high",
-      title: "Review Ticket Support & Operations",
-      current: true,
-    },
-    { id: "INC-1042", priority: "normal", title: "Review Ticket Support & Operations" },
-  ],
-  "c-noura": [{ id: "INC-1051", priority: "normal", title: "Refund Status Billing" }],
-};
-
 export const internalChats: InternalChat[] = [
   {
     id: "ic-refund",

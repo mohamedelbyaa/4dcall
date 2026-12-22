@@ -12,11 +12,13 @@ import {
 } from "@/components/icons";
 import type { Column } from "@/components/shared/data-table";
 import { NoAccess } from "@/components/shared/no-access";
+import { bulkButton, ListCard } from "@/components/shared/list-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { SoonButton } from "@/components/shared/soon-button";
 import { StatCard } from "@/components/shared/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useListLabels } from "@/hooks/use-list-labels";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatNumber } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
@@ -31,7 +33,6 @@ import {
   type NumberStatus,
   type PhoneNumber,
 } from "../../lib/numbers";
-import { bulkButton, ListCard } from "../list-card";
 import { Notice } from "../notice";
 import { AddNumberDialog } from "./add-number-dialog";
 import { NumberDialogs, type NumberDialog } from "./number-dialogs";
@@ -57,6 +58,7 @@ export function NumbersPage({ data }: { data: NumbersData }) {
 function Numbers({ data }: { data: Exclude<NumbersData, { access: "none" }> }) {
   const t = useTranslations("Numbers");
   const common = useTranslations("Common");
+  const listLabels = useListLabels();
   const locale = useLocale();
   const typeLabel = useTypeLabel();
   const { flows, timeZone } = data;
@@ -194,6 +196,7 @@ function Numbers({ data }: { data: Exclude<NumbersData, { access: "none" }> }) {
         />
       </ul>
       <ListCard
+        labels={listLabels}
         title={t("list.title")}
         subtitle={t("list.subtitle", { count: found.length })}
         search={{ label: t("list.search"), value: query.q, onChange: (q) => setFilters({ q }) }}

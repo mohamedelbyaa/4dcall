@@ -3,8 +3,8 @@
 import { useTranslations } from "next-intl";
 import { type AppIcon, Calendar, DollarCircle, Text } from "@/components/icons";
 import type { Contact } from "../../lib/types";
-import { DetailRow } from "./detail-row";
-import { SidebarSection } from "./sidebar-section";
+import { DetailRow } from "@/components/shared/detail-row";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 /** Requirement rows: segment, company, date, budget. */
 export function RequirementsSection({ contact }: { contact: Contact }) {

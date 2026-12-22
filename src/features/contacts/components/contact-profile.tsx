@@ -11,6 +11,7 @@ import {
   StandaloneConversation,
   type Contact,
   type Conversation,
+  type TicketSlots,
 } from "@/features/chat-center";
 import { Link, useRouter } from "@/i18n/navigation";
 import { formatDate } from "@/lib/format";
@@ -27,7 +28,14 @@ import { ContactMenu } from "./contact-menu";
 import { NoAccess } from "@/components/shared/no-access";
 
 /** One customer (7.2): the Chat center's thread and customer sidebar, plus block and edit. */
-export function ContactProfile({ data }: { data: ContactProfileData }) {
+export function ContactProfile({
+  data,
+  tickets,
+}: {
+  data: ContactProfileData;
+  /** The Tickets module's parts, passed in by the route. */
+  tickets?: TicketSlots;
+}) {
   const t = useTranslations("Contacts");
   const locale = useLocale();
   const router = useRouter();
@@ -66,6 +74,7 @@ export function ContactProfile({ data }: { data: ContactProfileData }) {
       <StandaloneConversation
         key={contact.id}
         conversation={conversation}
+        tickets={tickets}
         back={<BackButton href={listHref} label={t("profile.back")} />}
         contactActions={
           <>

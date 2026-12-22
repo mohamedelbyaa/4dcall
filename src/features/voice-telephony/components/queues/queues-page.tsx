@@ -5,11 +5,13 @@ import { useState, type ReactNode } from "react";
 import { Activity, Add, Chart2, Headphone, Profile2User, Warning2 } from "@/components/icons";
 import type { Column } from "@/components/shared/data-table";
 import { NoAccess } from "@/components/shared/no-access";
+import { bulkButton, ListCard } from "@/components/shared/list-card";
 import { PageHeader } from "@/components/shared/page-header";
 import { SoonButton } from "@/components/shared/soon-button";
 import { StatCard } from "@/components/shared/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { useListLabels } from "@/hooks/use-list-labels";
 import { Link } from "@/i18n/navigation";
 import { formatDuration, formatNumber, formatPercent } from "@/lib/format";
 import { useQueueList, useQueues } from "../../hooks/use-queue-list";
@@ -23,7 +25,6 @@ import {
   type Queue,
   type QueueStatus,
 } from "../../lib/queues";
-import { bulkButton, ListCard } from "../list-card";
 import { Notice } from "../notice";
 import { AddQueueDialog } from "./add-queue-dialog";
 import { QueueDialogs, type QueueDialogKind } from "./queue-dialogs";
@@ -55,6 +56,7 @@ function Queues({
 }) {
   const t = useTranslations("Queues");
   const common = useTranslations("Common");
+  const listLabels = useListLabels();
   const { query, queues, found, setFilters, clearFilters, setPage } = useQueueList(data.queues);
   const names = useQueues(data.names);
   const destination = useDestinationName(names);
@@ -211,6 +213,7 @@ function Queues({
         />
       </ul>
       <ListCard
+        labels={listLabels}
         title={t("list.title")}
         subtitle={t("list.subtitle", { count: found.length })}
         search={{ label: t("list.search"), value: query.q, onChange: (q) => setFilters({ q }) }}

@@ -8,15 +8,18 @@ import { CountBadge } from "@/components/ui/count-badge";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { formatPhone } from "@/lib/phone";
 import { useConversationChats, useInternal } from "../../lib/internal-store";
+import type { TicketSlots } from "../../lib/current-conversation";
 import type { Conversation } from "../../lib/types";
 
-/** Customer name, channel, phone and ticket, plus Assign / Create ticket. */
+/** Customer name, channel, phone and ticket, plus Assign. The ticket parts come from the Tickets module. */
 export function ThreadHeader({
   conversation: c,
   back,
+  tickets,
 }: {
   conversation: Conversation;
   back?: ReactNode;
+  tickets?: TicketSlots;
 }) {
   const t = useTranslations("Chat");
   const channel = c.channels.includes("whatsapp") ? "whatsapp" : c.channels[0];
@@ -39,7 +42,7 @@ export function ThreadHeader({
                 · <bdi>{formatPhone(c.phone)}</bdi>
               </>
             )}
-            {c.ticket && <> · {t("thread.ticketOpen", { id: c.ticket.id })}</>}
+            {tickets?.status}
           </span>
         </p>
       </div>
@@ -61,9 +64,7 @@ export function ThreadHeader({
         >
           {t("thread.assign")}
         </Button>
-        <Button className="h-[33px] rounded-xl px-3 text-[13px] font-normal">
-          {t("thread.createTicket")}
-        </Button>
+        {tickets?.create}
       </div>
       <button
         type="button"

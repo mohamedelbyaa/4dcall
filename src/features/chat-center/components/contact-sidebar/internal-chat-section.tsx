@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useConversationChats, useInternal } from "../../lib/internal-store";
 import type { InternalChat } from "../../lib/types";
 import { InternalChatRow } from "../internal-chat";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 /**
  * Team chats about this customer (Figma "internal chat cart", 2408:78416).

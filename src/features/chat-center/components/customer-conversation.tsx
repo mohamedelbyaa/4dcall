@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useState, type ComponentProps, type ReactNode } from "react";
-import { contactActivity, contactNotes, contactTickets } from "../data/mock-data";
+import { contactActivity, contactNotes } from "../data/mock-data";
+import { CurrentConversation, type TicketSlots } from "../lib/current-conversation";
 import { useInternal } from "../lib/internal-store";
 import { withLinks } from "../lib/linked-accounts";
 import type { Channel, Conversation } from "../lib/types";
 import { ContactSidebar } from "./contact-sidebar";
 import { LiveInternalChatSection } from "./contact-sidebar/internal-chat-section";
-import { ConversationThread } from "./conversation-thread";
+import { ConversationThread, ThreadHeader } from "./conversation-thread";
 import { InternalPanel, useReplyToast } from "./internal-chat";
 import { LinkChannel } from "./link-channel";
 
@@ -19,12 +20,14 @@ export function CustomerConversation({
   conversation: base,
   contactActions,
   back,
+  tickets,
 }: {
   conversation: Conversation;
   /** Replaces the sidebar's "More" button. */
   contactActions?: ReactNode;
   /** Back button at the start of the thread header, when the page came from a list. */
   back?: ReactNode;
+  tickets?: TicketSlots;
 }) {
   const links = useInternal((s) => s.links[base.id]);
   const conversation = withLinks(base, links);
@@ -40,19 +43,19 @@ export function CustomerConversation({
   }, [openPanel, cancelReply]);
 
   return (
-    <>
+    <CurrentConversation value={conversation}>
       <ConversationThread
         conversation={conversation}
         channelFilter={channelFilter}
         onClearFilter={() => setChannelFilter(null)}
-        back={back}
+        header={<ThreadHeader conversation={conversation} back={back} tickets={tickets} />}
       />
       {/* Internal chat panels float over the customer sidebar (Flow 05). */}
       <div className="relative grid min-h-0 grid-rows-[minmax(0,1fr)]">
         <ContactSidebar
           contact={conversation.contact}
           contactActions={contactActions}
-          tickets={contactTickets[base.id] ?? []}
+          ticketsSlot={tickets?.list}
           internalChatSlot={<LiveInternalChatSection conversationId={base.id} />}
           notes={contactNotes[base.id] ?? []}
           activity={contactActivity[base.id] ?? []}
@@ -71,7 +74,7 @@ export function CustomerConversation({
           onUndo={(channel) => setChannelFilter((cur) => (cur === channel ? null : cur))}
         />
       )}
-    </>
+    </CurrentConversation>
   );
 }
 

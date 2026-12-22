@@ -80,10 +80,8 @@
     },
     "thread": {
       "assign": "إسناد",
-      "createTicket": "إنشاء تذكرة",
       "more": "إجراءات أخرى",
       "today": "اليوم",
-      "ticketOpen": "التذكرة {id} مفتوحة",
       "noneTitle": "اختر محادثة",
       "noneBody": "اختر محادثة من القائمة لعرضها.",
       "yesterday": "أمس",
@@ -112,7 +110,6 @@
     "contact": {
       "title": "جهة الاتصال",
       "call": "اتصال",
-      "tickets": "التذاكر",
       "details": "تفاصيل جهة الاتصال",
       "requirements": "المتطلبات",
       "tags": "الوسوم",
@@ -130,10 +127,6 @@
       "segment": "الشريحة",
       "createdDate": "تاريخ الإنشاء",
       "budget": "الميزانية",
-      "priority": {
-        "high": "عالية",
-        "normal": "عادية"
-      },
       "channels": "القنوات",
       "addConnection": "إضافة ربط",
       "internalChat": "محادثة داخلية",
@@ -147,7 +140,6 @@
       },
       "filterChannel": "عرض رسائل {channel} فقط",
       "empty": {
-        "tickets": "لا توجد تذاكر بعد",
         "internalChat": "لا توجد محادثات داخلية بعد",
         "notes": "لا توجد ملاحظات بعد",
         "activity": "لا يوجد نشاط بعد"
@@ -1304,6 +1296,170 @@
       "maxWait": "أقصى انتظار قبل التحويل",
       "overflow": "التحويل إلى",
       "ifNobodyOnline": "إذا لم يكن أحد متصلًا"
+    }
+  },
+  "Tickets": {
+    "title": "التذاكر",
+    "subtitle": "تابع طلبات العملاء حتى حلها",
+    "loadError": "تعذّر تحميل التذاكر",
+    "unassigned": "غير مسندة",
+    "separator": "، ",
+    "noAccess": {
+      "title": "ليس لديك صلاحية الوصول إلى التذاكر",
+      "body": "اطلبها من مدير الحساب."
+    },
+    "fields": {
+      "ticket": "التذكرة",
+      "description": "الوصف",
+      "customer": "العميل",
+      "name": "الاسم",
+      "company": "الشركة",
+      "phone": "الهاتف",
+      "email": "البريد",
+      "channel": "القناة",
+      "status": "الحالة",
+      "priority": "الأولوية",
+      "category": "التصنيف",
+      "assignee": "المسؤول",
+      "team": "الفريق",
+      "sla": "مهلة الخدمة",
+      "created": "أُنشئت",
+      "updated": "آخر تحديث"
+    },
+    "status": {
+      "new": "جديدة",
+      "open": "مفتوحة",
+      "inProgress": "قيد التنفيذ",
+      "waiting": "بانتظار العميل",
+      "resolved": "محلولة",
+      "closed": "مغلقة"
+    },
+    "priority": {
+      "urgent": "عاجلة",
+      "high": "عالية",
+      "normal": "عادية",
+      "low": "منخفضة"
+    },
+    "channel": {
+      "call": "الهاتف",
+      "whatsapp": "واتساب",
+      "instagram": "إنستغرام",
+      "messenger": "ماسنجر"
+    },
+    "sla": {
+      "onTrack": "متبقٍ {time}",
+      "atRisk": "متبقٍ {time}",
+      "overdue": "تأخرت {time}",
+      "paused": "متوقفة مؤقتًا",
+      "met": "ضمن المهلة",
+      "missed": "تجاوزت المهلة",
+      "minutes": "{count, plural, one {دقيقة} two {دقيقتان} few {# دقائق} many {# دقيقة} other {# دقيقة}}",
+      "hours": "{count, plural, one {ساعة} two {ساعتان} few {# ساعات} many {# ساعة} other {# ساعة}}",
+      "days": "{count, plural, one {يوم} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "target": {
+        "firstResponse": "أول رد",
+        "resolution": "الحل"
+      },
+      "due": "الموعد {date}، {time}"
+    },
+    "list": {
+      "title": "كل التذاكر",
+      "subtitle": "{count, plural, =0 {لا توجد تذاكر} one {تذكرة واحدة} two {تذكرتان} few {# تذاكر} many {# تذكرة} other {# تذكرة}}",
+      "search": "ابحث بالرقم أو الموضوع أو العميل",
+      "allStatuses": "كل الحالات",
+      "allPriorities": "كل الأولويات",
+      "allCategories": "كل التصنيفات",
+      "allAssignees": "كل المسؤولين",
+      "empty": "لا توجد تذاكر بعد",
+      "emptyBody": "أنشئ تذكرة من هنا، أو من محادثة في مركز المحادثات.",
+      "allSla": "كل المهل",
+      "overdue": "متأخرة",
+      "atRisk": "قاربت المهلة",
+      "mine": "المسندة إليّ",
+      "myTeam": "فريقي"
+    },
+    "create": {
+      "open": "إنشاء تذكرة",
+      "title": "إنشاء تذكرة",
+      "body": "تبقى محادثة العميل مرتبطة بالتذكرة.",
+      "bodyLinked": "تبقى التذكرة مرتبطة بهذه المحادثة.",
+      "searchCustomer": "ابحث بالاسم أو الشركة أو الهاتف",
+      "noCustomer": "لا توجد جهة اتصال مطابقة. أضف العميل في جهات الاتصال أولًا.",
+      "changeCustomer": "تغيير",
+      "pickCategory": "اختر تصنيفًا",
+      "required": "هذا الحقل مطلوب",
+      "attach": "ارفع مستندًا",
+      "submit": "إنشاء التذكرة",
+      "done": "أُنشئت التذكرة <bdi>{id}</bdi>",
+      "doneBody": "وصلت إلى فريق {team}.",
+      "openTicket": "فتح",
+      "source": "المصدر · {channel} · <bdi>{name}</bdi>",
+      "subject": "التذكرة",
+      "description": "وصف التذكرة",
+      "contactName": "اسم جهة الاتصال",
+      "accountName": "اسم الحساب",
+      "assignTo": "إسناد إلى",
+      "descriptionHint": "ماذا يحتاج العميل؟"
+    },
+    "customer": {
+      "empty": "لا توجد تذاكر بعد"
+    },
+    "detail": {
+      "sidebar": "تفاصيل التذكرة",
+      "number": "رقم التذكرة",
+      "copy": "نسخ رقم التذكرة",
+      "copied": "تم النسخ",
+      "properties": "تفاصيل التذكرة",
+      "noDescription": "لا يوجد وصف",
+      "activity": "النشاط",
+      "assignTo": "إسناد إلى",
+      "resolve": "حل التذكرة",
+      "reopen": "إعادة فتح",
+      "call": "اتصال بـ {name}",
+      "back": "العودة إلى التذاكر",
+      "readOnly": "يمكنك قراءة التذكرة وإضافة ملاحظات، دون الرد عليها أو تعديلها.",
+      "closed": "هذه التذكرة مغلقة. أعد فتحها للرد.",
+      "notFoundTitle": "التذكرة غير موجودة",
+      "notFoundBody": "قد تكون غير موجودة، أو ليس لديك صلاحية الوصول إليها."
+    },
+    "notes": {
+      "title": "ملاحظات داخلية",
+      "add": "إضافة ملاحظة",
+      "label": "الملاحظة",
+      "empty": "لا توجد ملاحظات بعد",
+      "save": "حفظ الملاحظة"
+    },
+    "events": {
+      "created": "أُنشئت التذكرة",
+      "replied": "تم الرد على العميل",
+      "status": "تغيّرت الحالة إلى {to}",
+      "priority": "تغيّرت الأولوية إلى {to}",
+      "category": "تغيّر التصنيف إلى <bdi>{to}</bdi>",
+      "assigned": "أُسندت إلى <bdi>{to}</bdi>",
+      "unassigned": "أُلغي الإسناد"
+    },
+    "layout": {
+      "label": "طريقة عرض التذاكر",
+      "list": "قائمة",
+      "board": "لوحة"
+    },
+    "board": {
+      "subtitle": "كل التذاكر في نطاقك · {count, plural, =0 {لا توجد تذاكر متأخرة} one {تذكرة واحدة تجاوزت المهلة} two {تذكرتان تجاوزتا المهلة} few {# تذاكر تجاوزت المهلة} many {# تذكرة تجاوزت المهلة} other {# تذكرة تجاوزت المهلة}}",
+      "columns": {
+        "new": "جديدة",
+        "open": "مفتوحة",
+        "inProgress": "قيد التنفيذ",
+        "waiting": "بانتظار العميل",
+        "done": "منتهية"
+      },
+      "sort": "الترتيب حسب",
+      "sortActivity": "آخر نشاط",
+      "sortSla": "موعد مهلة الخدمة",
+      "morePeople": "أشخاص آخرون",
+      "createIn": "إنشاء تذكرة في {column}",
+      "move": "نقل {id}",
+      "moveTo": "نقل إلى",
+      "moved": "نُقلت {id} إلى {column}"
     }
   }
 }

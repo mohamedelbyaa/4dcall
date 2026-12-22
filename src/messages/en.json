@@ -80,10 +80,8 @@
     },
     "thread": {
       "assign": "Assign",
-      "createTicket": "Create ticket",
       "more": "More actions",
       "today": "Today",
-      "ticketOpen": "Ticket {id} open",
       "noneTitle": "Pick a conversation",
       "noneBody": "Choose a conversation from the list to see the thread.",
       "yesterday": "Yesterday",
@@ -112,7 +110,6 @@
     "contact": {
       "title": "Contact",
       "call": "Call",
-      "tickets": "Tickets",
       "details": "Contact Detail",
       "requirements": "Requirements",
       "tags": "Tags",
@@ -130,10 +127,6 @@
       "segment": "Segment",
       "createdDate": "Created Date",
       "budget": "Budget",
-      "priority": {
-        "high": "High",
-        "normal": "Normal"
-      },
       "channels": "Channels",
       "addConnection": "Add Connection",
       "internalChat": "Internal Chat",
@@ -147,7 +140,6 @@
       },
       "filterChannel": "Show only {channel} messages",
       "empty": {
-        "tickets": "No tickets yet",
         "internalChat": "No internal chats yet",
         "notes": "No notes yet",
         "activity": "No activity yet"
@@ -1304,6 +1296,170 @@
       "maxWait": "Max wait before overflow",
       "overflow": "Overflow to",
       "ifNobodyOnline": "If nobody is online"
+    }
+  },
+  "Tickets": {
+    "title": "Tickets",
+    "subtitle": "Follow up on customer requests until they are solved",
+    "loadError": "We couldn't load tickets",
+    "unassigned": "Unassigned",
+    "separator": ", ",
+    "noAccess": {
+      "title": "You don't have access to tickets",
+      "body": "Ask an admin to change your role."
+    },
+    "fields": {
+      "ticket": "Ticket",
+      "description": "Description",
+      "customer": "Customer",
+      "name": "Name",
+      "company": "Company",
+      "phone": "Phone",
+      "email": "Email",
+      "channel": "Channel",
+      "status": "Status",
+      "priority": "Priority",
+      "category": "Category",
+      "assignee": "Assignee",
+      "team": "Team",
+      "sla": "SLA",
+      "created": "Created",
+      "updated": "Updated"
+    },
+    "status": {
+      "new": "New",
+      "open": "Open",
+      "inProgress": "In progress",
+      "waiting": "Waiting on customer",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "channel": {
+      "call": "Phone",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    },
+    "sla": {
+      "onTrack": "{time} left",
+      "atRisk": "{time} left",
+      "overdue": "{time} late",
+      "paused": "Paused",
+      "met": "Met",
+      "missed": "Missed",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "target": {
+        "firstResponse": "First response",
+        "resolution": "Resolution"
+      },
+      "due": "Due {date}, {time}"
+    },
+    "list": {
+      "title": "All tickets",
+      "subtitle": "{count, plural, =0 {No tickets} one {# ticket} other {# tickets}}",
+      "search": "Search by number, subject or customer",
+      "allStatuses": "All statuses",
+      "allPriorities": "All priorities",
+      "allCategories": "All categories",
+      "allAssignees": "All assignees",
+      "empty": "No tickets yet",
+      "emptyBody": "Create a ticket here, or from a conversation in the Chat center.",
+      "allSla": "Any SLA",
+      "overdue": "Overdue",
+      "atRisk": "Due soon",
+      "mine": "Assigned to me",
+      "myTeam": "My team"
+    },
+    "create": {
+      "open": "Create ticket",
+      "title": "Create ticket",
+      "body": "The customer's conversation stays linked to the ticket.",
+      "bodyLinked": "The ticket stays linked to this conversation.",
+      "searchCustomer": "Search by name, company or phone",
+      "noCustomer": "No contact matches. Add the customer in Contacts first.",
+      "changeCustomer": "Change",
+      "pickCategory": "Pick a category",
+      "required": "This field is required",
+      "attach": "Upload a document",
+      "submit": "Create ticket",
+      "done": "Ticket <bdi>{id}</bdi> created",
+      "doneBody": "It is with the {team} team.",
+      "openTicket": "Open",
+      "source": "Source · {channel} · <bdi>{name}</bdi>",
+      "subject": "Ticket",
+      "description": "Ticket description",
+      "contactName": "Contact name",
+      "accountName": "Account name",
+      "assignTo": "Assign to",
+      "descriptionHint": "What does the customer need?"
+    },
+    "customer": {
+      "empty": "No tickets yet"
+    },
+    "detail": {
+      "sidebar": "Ticket details",
+      "number": "Ticket number",
+      "copy": "Copy the ticket number",
+      "copied": "Copied",
+      "properties": "Ticket details",
+      "noDescription": "No description",
+      "activity": "Activity",
+      "assignTo": "Assign to",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "call": "Call {name}",
+      "back": "Back to tickets",
+      "readOnly": "You can read this ticket and add notes, but not reply or change it.",
+      "closed": "This ticket is closed. Reopen it to reply.",
+      "notFoundTitle": "Ticket not found",
+      "notFoundBody": "It doesn't exist, or you don't have access to it."
+    },
+    "notes": {
+      "title": "Internal notes",
+      "add": "Add a note",
+      "label": "Note",
+      "empty": "No notes yet",
+      "save": "Save note"
+    },
+    "events": {
+      "created": "Ticket created",
+      "replied": "Replied to the customer",
+      "status": "Status changed to {to}",
+      "priority": "Priority changed to {to}",
+      "category": "Category changed to <bdi>{to}</bdi>",
+      "assigned": "Assigned to <bdi>{to}</bdi>",
+      "unassigned": "Assignee removed"
+    },
+    "layout": {
+      "label": "Show tickets as",
+      "list": "List",
+      "board": "Board"
+    },
+    "board": {
+      "subtitle": "All tickets in your scope · {count, plural, =0 {none past their SLA} one {# is past its SLA} other {# are past their SLA}}",
+      "columns": {
+        "new": "New",
+        "open": "Open",
+        "inProgress": "In progress",
+        "waiting": "Waiting on customer",
+        "done": "Done"
+      },
+      "sort": "Sort by",
+      "sortActivity": "Last activity",
+      "sortSla": "SLA due time",
+      "morePeople": "More people",
+      "createIn": "Create a ticket in {column}",
+      "move": "Move {id}",
+      "moveTo": "Move to",
+      "moved": "{id} moved to {column}"
     }
   }
 }

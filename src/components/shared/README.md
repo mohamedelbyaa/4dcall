@@ -12,8 +12,10 @@ Product-level pieces used by more than one feature. Primitives (button, badge, a
 | `stat-card.tsx` | One headline number with an icon chip and a note |
 | `data-table.tsx` → `DataTable`, `TableFooter` | Every table: columns, row selection, "Showing 1–10 of 26" with Previous / Next |
 | `filter-bar.tsx` → `FilterBar`, `FilterSelect` | Search field and filter menus above a table |
+| `list-card.tsx` → `ListCard`, `bulkButton` | A list page's card: filters, table, pages, actions on ticked rows. `labels` from `useListLabels` in `@/hooks` |
+| `sidebar-section.tsx`, `detail-row.tsx` | Titled block, and icon + label + value line, of a detail sidebar |
 | `back-button.tsx` → `BackButton` | Round back arrow at the start of a header |
-| `form-field.tsx` → `FormField` | Label, input, hint and error of a form field |
+| `form-field.tsx` → `FormField`, `TextareaField` | Label, input, hint and error of a form field |
 | `action-toast.tsx` → `ActionToast`, `ToastButton` | Dark toast with a title, a line and buttons. Show it with `toast.custom` |
 | `dialog-parts.tsx` → `DialogActions`, `DialogButton`, `DialogError` | Buttons row and error line of a dialog |
 | `confirm-dialog.tsx` | "Are you sure?" dialog, with optional fields as children. Stays open when saving fails |

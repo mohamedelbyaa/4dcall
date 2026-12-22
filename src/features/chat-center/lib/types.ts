@@ -28,14 +28,6 @@ export interface TeamAvatar {
   tone: AvatarTone;
 }
 
-export interface ContactTicket {
-  id: string;
-  priority: "high" | "normal";
-  title: string;
-  /** The ticket linked to the open conversation (highlighted). */
-  current?: boolean;
-}
-
 /** Where a teammate is right now (dot in the mention picker). */
 export type PresenceStatus = "available" | "on-call" | "break" | "offline";
 
@@ -144,7 +136,6 @@ export interface Conversation {
   unread: number;
   status: ConversationStatus;
   phone: string;
-  ticket?: { id: string; status: string };
   contact: Contact;
   messages: Message[];
 }

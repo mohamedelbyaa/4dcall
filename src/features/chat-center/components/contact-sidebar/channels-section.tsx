@@ -6,7 +6,7 @@ import { ChannelIcon } from "@/components/icons/channel-icon";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import type { Channel, Contact } from "../../lib/types";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 const channels: Channel[] = ["call", "whatsapp", "instagram", "messenger"];
 

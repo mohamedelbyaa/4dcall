@@ -1,0 +1,58 @@
+// Western digits (0–9) in both languages (docs/13_ux_writing_rtl_guide.md §7),
+// so numbers are formatted with "en" even on the Arabic screen.
+const numberFormat = new Intl.NumberFormat("en-US");
+
+/** 2340 → "2,340". */
+export function formatNumber(n: number): string {
+  return numberFormat.format(n);
+}
+
+/** 38 → "00:38", 75 → "01:15". */
+export function formatDuration(totalSec: number): string {
+  const m = Math.floor(totalSec / 60);
+  const s = Math.floor(totalSec % 60);
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+/**
+ * Intl locale for dates: Arabic month names with Western digits, and
+ * day-month-year order in English ("1 Dec 2026").
+ */
+export function intlLocale(locale: string): string {
+  return locale === "ar" ? "ar-u-nu-latn" : "en-GB";
+}
+
+/** "1 Dec 2026" / "1 ديسمبر 2026". */
+export function formatDate(iso: string, locale: string, timeZone: string): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone,
+  }).format(new Date(iso));
+}
+
+/** "09:42" in the organization's time zone. */
+export function formatTime(iso: string, timeZone: string): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+    timeZone,
+  }).format(new Date(iso));
+}
+
+/** Calendar days between two instants in a time zone: 0 = same day, 1 = yesterday. */
+export function daysAgo(iso: string, now: Date, timeZone: string): number {
+  const day = (d: Date) =>
+    Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone }).format(d)); // YYYY-MM-DD
+  return Math.round((day(now) - day(new Date(iso))) / 86_400_000);
+}
+
+/**
+ * 87 → "87%", wrapped in a left-to-right isolate. Inside Arabic text the
+ * bidi algorithm would otherwise move the sign to the left ("%87").
+ */
+export function formatPercent(n: number): string {
+  return `\u2066${numberFormat.format(n)}%\u2069`;
+}

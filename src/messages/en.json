@@ -382,5 +382,164 @@
       "targetNoAnswer": "Target doesn’t answer",
       "status": "My status"
     }
+  },
+  "Home": {
+    "page": {
+      "title": "Home",
+      "subtitle": "Admin · Organization overview · {timeZone}",
+      "invite": "Invite people",
+      "addChannel": "Add channel"
+    },
+    "kpi": {
+      "openConversations": {
+        "label": "Open conversations",
+        "note": "{count} unassigned"
+      },
+      "callsToday": {
+        "label": "Calls today",
+        "note": "answer rate {rate}"
+      },
+      "slaBreach": {
+        "label": "SLA breach rate",
+        "note": "target under {target}"
+      },
+      "agentsOnline": {
+        "label": "Agents online",
+        "note": "{count} on break"
+      },
+      "openTickets": {
+        "label": "Open tickets",
+        "note": "{count} overdue"
+      }
+    },
+    "plan": {
+      "title": "Plan & usage",
+      "renews": "Renews {date}",
+      "billing": "Billing",
+      "active": "Active",
+      "usage": "{used} of {limit}",
+      "meters": {
+        "agentSeats": "Agent seats",
+        "supervisorSeats": "Supervisor seats",
+        "callMinutes": "Call minutes",
+        "whatsappConversations": "WhatsApp conversations"
+      }
+    },
+    "setup": {
+      "title": "Organization setup",
+      "progress": "{done} of {total} essential steps complete",
+      "configure": "Configure",
+      "done": "Done",
+      "notDone": "Not done yet",
+      "steps": {
+        "profile": {
+          "title": "Organization profile",
+          "detail": "Business details and regional settings"
+        },
+        "number": {
+          "title": "Configure a phone number",
+          "detail": "One number requires a destination"
+        },
+        "callFlow": {
+          "title": "Publish a call flow",
+          "detail": "{flow} is published"
+        },
+        "team": {
+          "title": "Create a team",
+          "detail": "{count, plural, one {{countText} team is active} other {{countText} teams are active}}"
+        },
+        "inviteAgent": {
+          "title": "Invite an agent",
+          "detail": "Your first agent has joined"
+        },
+        "whatsapp": {
+          "title": "Connect WhatsApp",
+          "detail": "Complete connection verification"
+        }
+      }
+    },
+    "channels": {
+      "title": "Channel health",
+      "subtitle": "Connection and delivery",
+      "link": "Channels",
+      "names": {
+        "voice": "Voice",
+        "whatsapp": "WhatsApp Business",
+        "webchat": "Web chat",
+        "instagram": "Instagram",
+        "email": "Email"
+      },
+      "details": {
+        "uptime": "Connected · {uptime} uptime",
+        "quality": "Quality rating: High",
+        "sites": "Connected · {count, plural, one {{countText} site} other {{countText} sites}}",
+        "tokenExpired": "{days, plural, one {Token expired yesterday} other {Token expired {daysText} days ago}}",
+        "notConnected": "Not connected"
+      },
+      "state": {
+        "healthy": "Healthy",
+        "reconnect": "Reconnect",
+        "notConnected": "Set up"
+      }
+    },
+    "activity": {
+      "title": "Recent admin activity",
+      "subtitle": "Last 24 hours",
+      "link": "Audit log",
+      "system": "System",
+      "yesterday": "Yesterday {time}",
+      "empty": "No admin changes in the last 24 hours.",
+      "role": "{role, select, admin {Admin} supervisor {Supervisor} agent {Agent} other {{role}}}",
+      "items": {
+        "addedUser": "added {user} as {role}",
+        "changedSla": "changed the SLA target for {team} to {target} s",
+        "createdQueue": "created the queue “{queue}”",
+        "templateApproved": "WhatsApp template “{template}” approved"
+      }
+    },
+    "team": {
+      "title": "Team & seats",
+      "subtitle": "{seats} seats on the {plan} plan",
+      "link": "Users",
+      "admins": "Admins",
+      "supervisors": "Supervisors",
+      "agents": "Agents",
+      "invited": "Invited, not accepted",
+      "seatWarning": "{left} seats left. Adding a {next, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} agent moves you to the next plan tier."
+    },
+    "queues": {
+      "title": "Queue performance",
+      "subtitle": "Live operational summary",
+      "link": "View queues",
+      "columns": {
+        "queue": "Queue",
+        "available": "Available",
+        "waiting": "Waiting",
+        "avgWait": "Avg. wait",
+        "sla": "SLA"
+      },
+      "noWait": "No wait",
+      "empty": "No queues yet. Create one to route calls and chats to a team."
+    },
+    "alerts": {
+      "title": "Operational alerts",
+      "open": "{count} open",
+      "empty": "No open alerts. Everything is running.",
+      "items": {
+        "numberNeedsRouting": {
+          "title": "Number needs routing",
+          "body": "<num>{number}</num> has no call flow assigned."
+        },
+        "whatsappCheckFailed": {
+          "title": "WhatsApp check failed",
+          "body": "Reconnect the demo account to restore status checks."
+        }
+      }
+    },
+    "error": {
+      "title": "We couldn't load the home page",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    }
   }
 }

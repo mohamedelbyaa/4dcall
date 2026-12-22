@@ -382,5 +382,164 @@
       "targetNoAnswer": "لا يرد الطرف الآخر",
       "status": "حالتي"
     }
+  },
+  "Home": {
+    "page": {
+      "title": "الرئيسية",
+      "subtitle": "المسؤول · نظرة عامة على المؤسسة · {timeZone}",
+      "invite": "دعوة أشخاص",
+      "addChannel": "إضافة قناة"
+    },
+    "kpi": {
+      "openConversations": {
+        "label": "المحادثات المفتوحة",
+        "note": "{count} غير مُسنَدة"
+      },
+      "callsToday": {
+        "label": "مكالمات اليوم",
+        "note": "نسبة الرد {rate}"
+      },
+      "slaBreach": {
+        "label": "نسبة تجاوز SLA",
+        "note": "الهدف أقل من {target}"
+      },
+      "agentsOnline": {
+        "label": "الموظفون المتصلون",
+        "note": "{count} في استراحة"
+      },
+      "openTickets": {
+        "label": "التذاكر المفتوحة",
+        "note": "{count} متأخرة"
+      }
+    },
+    "plan": {
+      "title": "الباقة والاستخدام",
+      "renews": "تتجدد في {date}",
+      "billing": "الفوترة",
+      "active": "نشطة",
+      "usage": "{used} من {limit}",
+      "meters": {
+        "agentSeats": "مقاعد الموظفين",
+        "supervisorSeats": "مقاعد المشرفين",
+        "callMinutes": "دقائق المكالمات",
+        "whatsappConversations": "محادثات واتساب"
+      }
+    },
+    "setup": {
+      "title": "إعداد المؤسسة",
+      "progress": "اكتملت {done} من {total} خطوات أساسية",
+      "configure": "إعداد",
+      "done": "تمت",
+      "notDone": "لم تتم بعد",
+      "steps": {
+        "profile": {
+          "title": "ملف المؤسسة",
+          "detail": "بيانات النشاط والإعدادات الإقليمية"
+        },
+        "number": {
+          "title": "إعداد رقم هاتف",
+          "detail": "رقم واحد يحتاج إلى وجهة"
+        },
+        "callFlow": {
+          "title": "نشر مسار مكالمات",
+          "detail": "تم نشر {flow}"
+        },
+        "team": {
+          "title": "إنشاء فريق",
+          "detail": "{count, plural, one {فريق واحد نشط} two {فريقان نشطان} few {{countText} فرق نشطة} other {{countText} فريقًا نشطًا}}"
+        },
+        "inviteAgent": {
+          "title": "دعوة موظف",
+          "detail": "انضم أول موظف لديك"
+        },
+        "whatsapp": {
+          "title": "ربط واتساب",
+          "detail": "أكمل التحقق من الربط"
+        }
+      }
+    },
+    "channels": {
+      "title": "حالة القنوات",
+      "subtitle": "الاتصال والتسليم",
+      "link": "القنوات",
+      "names": {
+        "voice": "الصوت",
+        "whatsapp": "واتساب للأعمال",
+        "webchat": "دردشة الموقع",
+        "instagram": "إنستغرام",
+        "email": "البريد الإلكتروني"
+      },
+      "details": {
+        "uptime": "متصل · نسبة التشغيل {uptime}",
+        "quality": "تقييم الجودة: مرتفع",
+        "sites": "متصل · {count, plural, one {موقع واحد} two {موقعان} few {{countText} مواقع} other {{countText} موقعًا}}",
+        "tokenExpired": "{days, plural, one {انتهت صلاحية الرمز أمس} two {انتهت صلاحية الرمز منذ يومين} few {انتهت صلاحية الرمز منذ {daysText} أيام} other {انتهت صلاحية الرمز منذ {daysText} يومًا}}",
+        "notConnected": "غير متصل"
+      },
+      "state": {
+        "healthy": "سليمة",
+        "reconnect": "إعادة الربط",
+        "notConnected": "إعداد"
+      }
+    },
+    "activity": {
+      "title": "آخر نشاط إداري",
+      "subtitle": "آخر 24 ساعة",
+      "link": "سجل التدقيق",
+      "system": "النظام",
+      "yesterday": "أمس {time}",
+      "empty": "لا توجد تغييرات إدارية في آخر 24 ساعة.",
+      "role": "{role, select, admin {مسؤولًا} supervisor {مشرفًا} agent {موظفًا} other {{role}}}",
+      "items": {
+        "addedUser": "أضاف {user} {role}",
+        "changedSla": "غيّر هدف SLA لفريق {team} إلى {target} ث",
+        "createdQueue": "أنشأ قائمة الانتظار “{queue}”",
+        "templateApproved": "تمت الموافقة على قالب واتساب “{template}”"
+      }
+    },
+    "team": {
+      "title": "الفريق والمقاعد",
+      "subtitle": "{seats} مقاعد في باقة {plan}",
+      "link": "المستخدمون",
+      "admins": "المسؤولون",
+      "supervisors": "المشرفون",
+      "agents": "الموظفون",
+      "invited": "مدعوون لم يقبلوا بعد",
+      "seatWarning": "متبقٍ {left} مقاعد. إضافة الموظف رقم {nextText} تنقلك إلى الباقة التالية."
+    },
+    "queues": {
+      "title": "أداء قوائم الانتظار",
+      "subtitle": "ملخص تشغيلي مباشر",
+      "link": "عرض قوائم الانتظار",
+      "columns": {
+        "queue": "قائمة الانتظار",
+        "available": "المتاحون",
+        "waiting": "في الانتظار",
+        "avgWait": "متوسط الانتظار",
+        "sla": "SLA"
+      },
+      "noWait": "لا انتظار",
+      "empty": "لا توجد قوائم انتظار بعد. أنشئ واحدة لتوجيه المكالمات والمحادثات إلى فريق."
+    },
+    "alerts": {
+      "title": "تنبيهات التشغيل",
+      "open": "{count} مفتوحة",
+      "empty": "لا توجد تنبيهات مفتوحة. كل شيء يعمل.",
+      "items": {
+        "numberNeedsRouting": {
+          "title": "الرقم يحتاج إلى توجيه",
+          "body": "لا يوجد مسار مكالمات مرتبط بالرقم <num>{number}</num>."
+        },
+        "whatsappCheckFailed": {
+          "title": "فشل فحص واتساب",
+          "body": "أعد ربط الحساب التجريبي لاستعادة فحوصات الحالة."
+        }
+      }
+    },
+    "error": {
+      "title": "تعذّر تحميل الصفحة الرئيسية",
+      "body": "تحقق من الاتصال وحاول مرة أخرى.",
+      "retry": "إعادة المحاولة"
+    }
   }
 }

@@ -107,3 +107,8 @@ export const MessageText = icon(Iconsax.MessageText, "MessageText");
 export const Note1 = icon(Iconsax.Note1, "Note1");
 export const EmojiHappy = icon(Iconsax.EmojiHappy, "EmojiHappy");
 export const Menu = icon(Iconsax.Menu, "Menu");
+
+// Home (2.1 Admin home)
+export const Message = icon(Iconsax.Message, "Message");
+export const Shield = icon(Iconsax.Shield, "Shield");
+export const CloudCross = icon(Iconsax.CloudCross, "CloudCross");

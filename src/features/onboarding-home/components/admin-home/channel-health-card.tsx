@@ -8,12 +8,14 @@ import { CardLink, DividedList, HomeCard } from "./home-card";
 
 const dot: Record<ChannelState, string> = {
   healthy: "bg-call-accept",
+  expiring: "bg-warning",
   reconnect: "bg-negative-line",
   notConnected: "bg-text-subtle",
 };
 
 const badge = {
   healthy: "positive",
+  expiring: "warning",
   reconnect: "negative",
   notConnected: "neutral",
 } as const satisfies Record<ChannelState, string>;

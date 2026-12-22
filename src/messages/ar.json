@@ -489,12 +489,14 @@
         "quality": "تقييم الجودة: مرتفع",
         "sites": "متصل · {count, plural, one {موقع واحد} two {موقعان} few {{countText} مواقع} other {{countText} موقعًا}}",
         "tokenExpired": "{days, plural, one {انتهت صلاحية الرمز أمس} two {انتهت صلاحية الرمز منذ يومين} few {انتهت صلاحية الرمز منذ {daysText} أيام} other {انتهت صلاحية الرمز منذ {daysText} يومًا}}",
-        "notConnected": "غير متصل"
+        "notConnected": "غير متصل",
+        "tokenExpires": "الرمز ينتهي خلال {days, plural, one {يوم واحد} two {يومين} few {{daysText} أيام} many {{daysText} يومًا} other {{daysText} يوم}}"
       },
       "state": {
         "healthy": "سليمة",
         "reconnect": "إعادة الربط",
-        "notConnected": "إعداد"
+        "notConnected": "إعداد",
+        "expiring": "قارب على الانتهاء"
       }
     },
     "activity": {

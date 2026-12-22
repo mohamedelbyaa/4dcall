@@ -8,7 +8,7 @@ export default function ChannelsLoading() {
     <>
       <AppHeader section={nav("channels")} />
       <main className="px-6 pt-5 pb-24">
-        <ChannelsSkeleton stats />
+        <ChannelsSkeleton hub />
       </main>
     </>
   );

@@ -32,6 +32,7 @@ const adminHome: AdminHomeData = {
     { key: "inviteAgent", done: true, href: "/organization" },
     { key: "whatsapp", done: false, href: "/channels" },
   ],
+  // Same channel states as the Channels page (11.1).
   channels: [
     {
       kind: "voice",
@@ -41,8 +42,8 @@ const adminHome: AdminHomeData = {
       detail: { uptime: 99.9 },
     },
     { kind: "whatsapp", state: "healthy", detailKey: "quality", detail: {} },
-    { kind: "webchat", state: "healthy", detailKey: "sites", detail: { count: 2 } },
-    { kind: "instagram", state: "reconnect", detailKey: "tokenExpired", detail: { days: 2 } },
+    { kind: "webchat", state: "notConnected", detailKey: "notConnected", detail: {} },
+    { kind: "instagram", state: "expiring", detailKey: "tokenExpires", detail: { days: 5 } },
     { kind: "email", state: "notConnected", detailKey: "notConnected", detail: {} },
   ],
   activity: [

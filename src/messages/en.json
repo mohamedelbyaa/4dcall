@@ -489,12 +489,14 @@
         "quality": "Quality rating: High",
         "sites": "Connected · {count, plural, one {{countText} site} other {{countText} sites}}",
         "tokenExpired": "{days, plural, one {Token expired yesterday} other {Token expired {daysText} days ago}}",
-        "notConnected": "Not connected"
+        "notConnected": "Not connected",
+        "tokenExpires": "Token expires in {days, plural, one {{daysText} day} other {{daysText} days}}"
       },
       "state": {
         "healthy": "Healthy",
         "reconnect": "Reconnect",
-        "notConnected": "Set up"
+        "notConnected": "Set up",
+        "expiring": "Expiring"
       }
     },
     "activity": {

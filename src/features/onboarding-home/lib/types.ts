@@ -41,7 +41,7 @@ export interface SetupStep {
 }
 
 export type ChannelKind = "voice" | "whatsapp" | "webchat" | "instagram" | "email";
-export type ChannelState = "healthy" | "reconnect" | "notConnected";
+export type ChannelState = "healthy" | "expiring" | "reconnect" | "notConnected";
 
 export interface ChannelHealth {
   kind: ChannelKind;
@@ -50,7 +50,7 @@ export interface ChannelHealth {
   number?: string;
   detail: Record<string, string | number>;
   /** Which detail message to show. */
-  detailKey: "uptime" | "quality" | "sites" | "tokenExpired" | "notConnected";
+  detailKey: "uptime" | "quality" | "sites" | "tokenExpires" | "tokenExpired" | "notConnected";
 }
 
 export type ActivityKey = "addedUser" | "changedSla" | "createdQueue" | "templateApproved";

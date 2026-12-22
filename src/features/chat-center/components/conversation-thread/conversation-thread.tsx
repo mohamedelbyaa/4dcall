@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { Messages2 } from "@/components/icons";
 import { EmptyState } from "@/components/shared/empty-state";
 import { filterMessages, replyChannel } from "../../lib/filter";
@@ -21,6 +21,8 @@ export interface ConversationThreadProps {
   /** Show only this channel's messages (picked in the customer sidebar). */
   channelFilter?: Channel | null;
   onClearFilter?: () => void;
+  /** Back button at the start of the header. */
+  back?: ReactNode;
 }
 
 /** Middle column: header, unified message thread, composer pinned at the bottom. */
@@ -28,6 +30,7 @@ export function ConversationThread({
   conversation: c,
   channelFilter = null,
   onClearFilter,
+  back,
 }: ConversationThreadProps) {
   const t = useTranslations("Chat");
   const items = useThread(c.id, c.messages);
@@ -46,7 +49,7 @@ export function ConversationThread({
       aria-label={c.name}
       className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >
-      <ThreadHeader conversation={c} />
+      <ThreadHeader conversation={c} back={back} />
       {channelFilter && <ChannelFilterBar channel={channelFilter} onClear={onClearFilter} />}
 
       <ol ref={listRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto p-5">

@@ -206,7 +206,8 @@ describe("contact profile", () => {
   it("links back to the list with its search, filters and page", async () => {
     show(<ContactsPage data={data} />, { search: "?q=example&channel=call&page=2" });
     cleanup();
-    show(<ContactPageHeader data={await getContact("ct-11")} />);
+    const profile = await getContact("ct-11");
+    show(<ContactPageHeader data={profile} />);
     const href = screen.getByRole("link", { name: "Contacts" }).getAttribute("href")!;
     const url = new URL(href, "http://x");
     expect(url.pathname).toBe("/contacts");
@@ -215,7 +216,10 @@ describe("contact profile", () => {
       channel: "call",
       page: "2",
     });
-    expect(screen.getByText("Reem Alharbi")).toHaveTextContent("Reem Alharbi");
+    expect(screen.getByText("Reem Alharbi")).toBeInTheDocument();
+    cleanup();
+    show(<ContactProfile data={profile} />);
+    expect(screen.getByRole("link", { name: "Back to contacts" })).toHaveAttribute("href", href);
   });
 
   it("says when the contact doesn't exist", async () => {

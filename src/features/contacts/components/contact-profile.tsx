@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { More, User } from "@/components/icons";
+import { ArrowLeft, More, User } from "@/components/icons";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import {
@@ -64,6 +64,13 @@ export function ContactProfile({ data }: { data: ContactProfileData }) {
       <StandaloneConversation
         key={contact.id}
         conversation={conversation}
+        back={
+          <Button asChild variant="quiet" size="icon" className="-ms-1 shrink-0">
+            <Link href={listHref} aria-label={t("profile.back")}>
+              <ArrowLeft className="size-[18px] rtl:rotate-180" />
+            </Link>
+          </Button>
+        }
         contactActions={
           <>
             {block && data.access.block && (

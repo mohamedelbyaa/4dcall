@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { MessageText, More } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { CountBadge } from "@/components/ui/count-badge";
@@ -10,7 +11,13 @@ import { useConversationChats, useInternal } from "../../lib/internal-store";
 import type { Conversation } from "../../lib/types";
 
 /** Customer name, channel, phone and ticket, plus Assign / Create ticket. */
-export function ThreadHeader({ conversation: c }: { conversation: Conversation }) {
+export function ThreadHeader({
+  conversation: c,
+  back,
+}: {
+  conversation: Conversation;
+  back?: ReactNode;
+}) {
   const t = useTranslations("Chat");
   const channel = c.channels.includes("whatsapp") ? "whatsapp" : c.channels[0];
   const unread = useConversationChats(c.id).reduce((n, chat) => n + chat.unread, 0);
@@ -18,6 +25,7 @@ export function ThreadHeader({ conversation: c }: { conversation: Conversation }
   const openPanel = useInternal((s) => s.openPanel);
   return (
     <header className="flex items-center gap-3 border-b border-line p-4">
+      {back}
       <InitialsAvatar initials={c.initials} />
       <div className="min-w-0 flex-1">
         <h2 className="truncate font-sans text-base font-semibold">{c.name}</h2>

@@ -18,10 +18,13 @@ import { LinkChannel } from "./link-channel";
 export function CustomerConversation({
   conversation: base,
   contactActions,
+  back,
 }: {
   conversation: Conversation;
   /** Replaces the sidebar's "More" button. */
   contactActions?: ReactNode;
+  /** Back button at the start of the thread header, when the page came from a list. */
+  back?: ReactNode;
 }) {
   const links = useInternal((s) => s.links[base.id]);
   const conversation = withLinks(base, links);
@@ -42,6 +45,7 @@ export function CustomerConversation({
         conversation={conversation}
         channelFilter={channelFilter}
         onClearFilter={() => setChannelFilter(null)}
+        back={back}
       />
       {/* Internal chat panels float over the customer sidebar (Flow 05). */}
       <div className="relative grid min-h-0 grid-rows-[minmax(0,1fr)]">

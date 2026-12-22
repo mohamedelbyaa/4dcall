@@ -104,3 +104,6 @@ export const ArrowLeft = icon(Iconsax.ArrowLeft, "ArrowLeft");
 export const Back = icon(Iconsax.Back, "Back");
 export const Stickynote = icon(Iconsax.Stickynote, "Stickynote");
 export const MessageText = icon(Iconsax.MessageText, "MessageText");
+export const Note1 = icon(Iconsax.Note1, "Note1");
+export const EmojiHappy = icon(Iconsax.EmojiHappy, "EmojiHappy");
+export const Menu = icon(Iconsax.Menu, "Menu");

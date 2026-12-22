@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import type { Conversation } from "../../lib/types";
 
 /**
- * One row of the list. States (Figma 2408:78236): default = divider line,
- * hover = soft fill and no lines, selected = rounded fill + border.
+ * One row of the list. States (Figma 2490:221880): default = divider line,
+ * hover = soft fill and no lines, selected = rounded (16px) fill, no border.
  */
 export function ConversationRow({
   conversation: c,
@@ -36,8 +36,8 @@ export function ConversationRow({
           "flex w-full gap-3 border border-transparent p-4 text-start transition-[background-color]",
           divider && "border-b-line",
           selected
-            ? "rounded-3xl border-line bg-surface-muted"
-            : "hover:rounded-3xl hover:border-transparent hover:bg-surface-muted/60",
+            ? "rounded-2xl bg-surface-muted"
+            : "hover:rounded-2xl hover:border-transparent hover:bg-surface-muted/60",
         )}
       >
         <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-avatar-text">
@@ -45,7 +45,7 @@ export function ConversationRow({
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-sm font-semibold text-text-strong">{c.name}</span>
+            <span className="truncate text-[13px] font-medium text-text-strong">{c.name}</span>
             <span className="shrink-0 text-[11px] text-text-muted">{c.time}</span>
           </span>
           <span className="truncate pt-0.5 text-xs text-text-muted">{c.company}</span>

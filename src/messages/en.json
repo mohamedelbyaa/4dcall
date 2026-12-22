@@ -99,8 +99,12 @@
     "composer": {
       "placeholder": "Write a reply…",
       "add": "Add",
-      "attach": "Attach a file",
-      "send": "Send reply"
+      "attach": "Attach a file or image",
+      "send": "Send reply",
+      "more": "More options",
+      "quickReplies": "Quick replies",
+      "template": "WhatsApp template",
+      "emoji": "Emoji"
     },
     "contact": {
       "title": "Contact",
@@ -183,12 +187,15 @@
       "chatPanel": "Internal chat: {title}",
       "messagesOpen": "{count, plural, one {# message} other {# messages}} · Open →",
       "backToList": "Back to internal chats",
+      "movePanel": "Move panel. Drag it anywhere, or use the arrow keys. Double-click to put it back at its usual size.",
+      "resizePanel": "Resize panel",
       "close": "Close",
       "newChat": "New internal chat",
       "chatInput": "Write to the team… @ to add someone",
       "send": "Send",
       "replied": "<b>{name}</b> replied in internal chat",
-      "open": "Open"
+      "open": "Open",
+      "mentionShort": "Mention"
     }
   },
   "Softphone": {

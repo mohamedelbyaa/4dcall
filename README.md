@@ -31,7 +31,7 @@ Needs Node.js 22.12 or newer.
 
 ```bash
 npm install
-npm run dev        # http://localhost:3000 → redirects to /ar
+npm run dev        # http://localhost:3500 → redirects to /ar
 ```
 
 | Script | What it does |

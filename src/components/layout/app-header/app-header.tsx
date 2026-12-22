@@ -1,12 +1,21 @@
 import { ArrowRight2, MessageQuestion, Notification } from "@/components/icons";
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import { SearchInput } from "@/components/shared/search-input";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { LocaleSwitch } from "./locale-switch";
 
-export function AppHeader({ section }: { section: string }) {
+export function AppHeader({
+  section,
+  children,
+}: {
+  /** Name of the page. */
+  section?: string;
+  /** Breadcrumb links instead of `section`, for a page inside another one. */
+  children?: ReactNode;
+}) {
   const t = useTranslations("Shell");
 
   return (
@@ -15,7 +24,7 @@ export function AppHeader({ section }: { section: string }) {
         <nav aria-label={t("breadcrumb")} className="flex min-w-0 items-center gap-2 text-sm">
           <span className="truncate text-text-muted">{t("orgName")}</span>
           <ArrowRight2 className="size-3.5 text-text-subtle rtl:rotate-180" />
-          <span className="truncate font-medium text-text-strong">{section}</span>
+          {children ?? <span className="truncate font-medium text-text-strong">{section}</span>}
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5">

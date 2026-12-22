@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useLocale, useTranslations } from "next-intl";
 import { useForm, useWatch } from "react-hook-form";
+import { FormField } from "@/components/shared/form-field";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { DialogDescription, DialogTitle } from "@/components/ui/dialog";
@@ -12,7 +13,6 @@ import { useConnectChannel, type ConnectState } from "../../hooks/use-connect-ch
 import { connectSchema, maskToken } from "../../lib/connect-form";
 import type { ConnectInput, HubChannel } from "../../lib/types";
 import { ChannelTile } from "../channel-icon";
-import { ConnectField } from "./connect-field";
 import { ConnectNotice } from "./connect-notice";
 
 const TOKEN_HELP = "https://developers.facebook.com/docs/facebook-login/guides/access-tokens";
@@ -96,7 +96,7 @@ export function ConnectForm({
         />
       )}
 
-      <ConnectField
+      <FormField
         label={t("name")}
         placeholder={t("namePlaceholder", { channel: name })}
         hint={phase === "connected" ? t("nameHint") : undefined}
@@ -104,7 +104,7 @@ export function ConnectForm({
         disabled={locked}
         {...register("name")}
       />
-      <ConnectField
+      <FormField
         label={t("pageId")}
         placeholder={t("pageIdPlaceholder")}
         error={fieldError("pageId")}
@@ -114,7 +114,7 @@ export function ConnectForm({
         {...register("pageId")}
       />
       {locked ? (
-        <ConnectField
+        <FormField
           key="masked"
           label={t("token")}
           hint={phase === "connected" ? t("tokenHint") : undefined}
@@ -124,7 +124,7 @@ export function ConnectForm({
           ltr
         />
       ) : (
-        <ConnectField
+        <FormField
           key="token"
           label={t("token")}
           placeholder={t("tokenPlaceholder")}

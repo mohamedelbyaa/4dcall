@@ -16,7 +16,7 @@ export function PageHeader({
         <h1 className="truncate text-h2 leading-tight font-normal">{title}</h1>
         <p className="text-mini text-text-muted">{subtitle}</p>
       </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   );
 }

@@ -4,7 +4,8 @@ Route: `/chat` (screens 4.1–4.3). Figma: "4.1–4.3 Chat center 1 — hi-fi" (
 
 | Folder | What | Figma |
 |---|---|---|
-| components/chat-center.tsx | The screen: list + thread + customer sidebar, shared state | 2399:55584 |
+| components/chat-center.tsx | The screen: list + the open customer | 2399:55584 |
+| components/customer-conversation.tsx | Thread + customer sidebar + internal panels of one customer. Also the contact profile (features/contacts) | 2399:55584 |
 | components/conversation-list/ | Left sidebar: views, search, status, rows | Sidebar 2408:78236 |
 | components/conversation-thread/ | Middle: header, messages, call card, composer | 2399:55584 |
 | components/contact-sidebar/ | Right sidebar: customer, channels, tickets, details, notes… | Sidebar 2406:65508 |
@@ -12,6 +13,7 @@ Route: `/chat` (screens 4.1–4.3). Figma: "4.1–4.3 Chat center 1 — hi-fi" (
 | components/message-field.tsx | Text field with @mention and send, shared by the composer and the internal chat panel | 2492:222970 |
 | components/internal-notes/ | Flow 05: internal note card + replies, pinned note, @mention picker | IN3 672:21492, picker 672:21465 |
 | components/internal-chat/ | Flow 05: chat card in thread, chat panel + chats list over the customer sidebar, reply toast | IC1–IC5 674:20288… |
+| services/ | Mock API: getConversation, used by the contact profile | |
 | data/mock-data.ts | Mock conversations, customer data, teammates, internal chats | |
 | hooks/ | use-mention-input: text box with the @mention picker | |
 | lib/ | Types, list and channel filters, mentions, internal store (zustand), tests | |

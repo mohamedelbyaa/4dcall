@@ -24,8 +24,8 @@ export function DetailsSection({ contact }: { contact: Contact }) {
   const rows: [AppIcon, string, ReactNode][] = [
     [Buildings2, t("company"), contact.company],
     [User, t("role"), contact.role],
-    [Call, t("phone"), <bdi key="p">{formatPhone(contact.phone)}</bdi>],
-    [Sms, t("email"), <bdi key="e">{contact.email}</bdi>],
+    [Call, t("phone"), contact.phone && <bdi key="p">{formatPhone(contact.phone)}</bdi>],
+    [Sms, t("email"), contact.email && <bdi key="e">{contact.email}</bdi>],
     [Location, t("address"), contact.address],
     [Calendar, t("created"), contact.created],
     [UserAdd, t("creator"), contact.creator],

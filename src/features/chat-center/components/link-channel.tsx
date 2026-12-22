@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
+import { ActionToast, ToastButton } from "@/components/shared/action-toast";
 import { LinkAccountDialog, unlinkAccount, type LinkedAccount } from "@/features/channels-identity";
 import { useInternal } from "../lib/internal-store";
 import type { Channel, Conversation } from "../lib/types";
@@ -31,37 +32,27 @@ export function LinkChannel({
     onClose();
     toast.custom(
       (id) => (
-        <div
-          role="status"
-          className="flex w-[356px] items-center gap-3 rounded-xl bg-slate-950 py-3 ps-5 pe-3 text-white shadow-[0_8px_32px_rgba(15,23,41,0.25)]"
+        <ActionToast
+          title={t.rich("link.done", {
+            channel: channelName,
+            name: conversation.name,
+            bdi: (chunks) => <bdi>{chunks}</bdi>,
+          })}
+          body={
+            account.conversationCount > 0 && t("link.moved", { count: account.conversationCount })
+          }
         >
-          <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <p className="text-sm font-semibold">
-              {t.rich("link.done", {
-                channel: channelName,
-                name: conversation.name,
-                bdi: (chunks) => <bdi>{chunks}</bdi>,
-              })}
-            </p>
-            {account.conversationCount > 0 && (
-              <p className="text-micro text-slate-300">
-                {t("link.moved", { count: account.conversationCount })}
-              </p>
-            )}
-          </div>
-          <button
-            type="button"
+          <ToastButton
             onClick={() => {
               unlinkAccount(account.id);
               removeLink(conversation.id, account.id);
               onUndo(channel);
               toast.dismiss(id);
             }}
-            className="shrink-0 rounded-lg border border-white/25 px-3 py-1.5 text-sm font-medium outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
           >
             {t("link.undo")}
-          </button>
-        </div>
+          </ToastButton>
+        </ActionToast>
       ),
       { duration: UNDO_MS },
     );

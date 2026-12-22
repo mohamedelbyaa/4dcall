@@ -89,7 +89,9 @@
       "yesterday": "Yesterday",
       "filtered": "Showing {channel} only",
       "showAll": "Show all",
-      "emptyChannel": "No {channel} messages in this conversation yet."
+      "emptyChannel": "No {channel} messages in this conversation yet.",
+      "emptyTitle": "No conversations yet",
+      "emptyBody": "Calls and messages with this customer will show here."
     },
     "call": {
       "play": "Play recording",
@@ -683,6 +685,272 @@
     },
     "error": {
       "title": "Couldn't load your channels",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    }
+  },
+  "Contacts": {
+    "title": "Contacts",
+    "subtitle": "Manage customer context, tags, and interaction history preferences.",
+    "counts": "{contacts, plural, one {# contact} other {# contacts}} · {blocked} blocked",
+    "soon": "Soon",
+    "unknownNumber": "Unknown number",
+    "roleAt": "<bdi>{role}</bdi> at <bdi>{company}</bdi>",
+    "actions": {
+      "export": "Export",
+      "import": "Import",
+      "add": "New contact",
+      "blockNumber": "Block number",
+      "cancel": "Cancel",
+      "close": "Close",
+      "retry": "Try again"
+    },
+    "tabs": {
+      "label": "Contact lists",
+      "all": "All contacts · {count}",
+      "blocked": "Blocked · {count}"
+    },
+    "stages": {
+      "new": "New",
+      "salesLead": "Sales lead",
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "activation": "Activation",
+      "activeCustomer": "Active customer",
+      "returning": "Returning",
+      "priority": "Priority"
+    },
+    "channels": {
+      "call": "Phone",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "company": "Company",
+      "role": "Role",
+      "address": "Address",
+      "stage": "Stage",
+      "tags": "Tags",
+      "channels": "Channels",
+      "segment": "Segment",
+      "creator": "Created by",
+      "created": "Created on",
+      "interactions": "Interactions"
+    },
+    "filters": {
+      "search": "Search by name, phone, email or company…",
+      "creator": "Creator",
+      "allCreators": "All creators",
+      "company": "Company",
+      "allCompanies": "All companies",
+      "more": "More filters",
+      "moreActive": "More filters, {count} active",
+      "any": "Any",
+      "clear": "Clear filters"
+    },
+    "list": {
+      "label": "Contacts",
+      "select": "Select",
+      "selectRow": "Select {name}",
+      "menu": "Actions",
+      "rowMenu": "Actions for {name}",
+      "interactions": "{count, plural, =0 {No interactions} one {# interaction} other {# interactions}}",
+      "noChannels": "No channels",
+      "blocked": "Blocked",
+      "showing": "Showing {from}–{to} of {total}",
+      "selected": "{count, plural, other {# selected}}",
+      "clearSelection": "Clear selection",
+      "previous": "Previous",
+      "next": "Next",
+      "emptyTitle": "No contacts yet",
+      "emptyBody": "Add your first customer, or import your list from a CSV file.",
+      "noResultsTitle": "No contacts match",
+      "noResultsBody": "Try another name or number, or clear the filters."
+    },
+    "menu": {
+      "edit": "Edit contact",
+      "merge": "Merge with…",
+      "block": "Block contact",
+      "unblock": "Unblock contact",
+      "delete": "Delete contact"
+    },
+    "form": {
+      "addTitle": "New contact",
+      "addBody": "A phone number or an email is enough to start.",
+      "editTitle": "Edit contact",
+      "editBody": "Changes show for the whole team.",
+      "optional": "Optional",
+      "phoneHint": "Any format works. We save it as +966.",
+      "tagsHint": "Separate tags with a comma",
+      "add": "Add contact",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "failed": "Couldn't save. Your details are still here, try again.",
+      "errors": {
+        "nameRequired": "Write the customer's name",
+        "tooLong": "This is too long",
+        "tooShort": "This number is too short",
+        "invalid": "This isn't a valid phone number",
+        "emailInvalid": "This isn't a valid email",
+        "phoneOrEmail": "Add a phone number or an email",
+        "phoneTaken": "This number belongs to <link>{name}</link>"
+      }
+    },
+    "blocked": {
+      "title": "Blocked contacts",
+      "subtitle": "{count} blocked · calls rejected, messages saved but not routed",
+      "label": "Blocked contacts",
+      "contact": "Contact",
+      "phone": "Phone",
+      "reason": "Reason",
+      "by": "Blocked by",
+      "date": "Date",
+      "expires": "Expires",
+      "never": "Never",
+      "action": "Action",
+      "unblock": "Unblock",
+      "unblockName": "Unblock {name}",
+      "allReasons": "Reason",
+      "allPeople": "Blocked by",
+      "allChannels": "Channel",
+      "channel": "Channel",
+      "emptyTitle": "No one is blocked",
+      "emptyBody": "Numbers you block show here, and you can unblock them any time.",
+      "noResultsTitle": "No blocked numbers match"
+    },
+    "reasons": {
+      "spam": "Spam",
+      "abusive": "Abusive",
+      "wrongNumber": "Wrong number",
+      "other": "Other"
+    },
+    "block": {
+      "title": "Block a number",
+      "contactTitle": "Block <bdi>{name}</bdi>?",
+      "body": "Calls are stopped. Messages are saved on the profile but not routed to the team.",
+      "phone": "Phone number",
+      "reason": "Reason",
+      "onCall": "When they call",
+      "reject": "Reject the call",
+      "message": "Play a short message, then hang up",
+      "duration": "Block for",
+      "forever": "Forever",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "submit": "Block number",
+      "submitContact": "Block contact",
+      "submitting": "Blocking…",
+      "done": "<bdi>{name}</bdi> is blocked",
+      "required": "Write a phone number",
+      "taken": "This number is already blocked",
+      "failed": "Couldn't block the number. Try again."
+    },
+    "unblock": {
+      "title": "Unblock <bdi>{name}</bdi>?",
+      "body": "Calls and messages from <bdi>{phone}</bdi> will reach your team again. Messages saved while blocked stay on the profile.",
+      "bodyNoPhone": "Their messages will reach your team again. Messages saved while blocked stay on the profile.",
+      "submit": "Unblock",
+      "submitting": "Unblocking…",
+      "done": "<bdi>{name}</bdi> is unblocked",
+      "failed": "Couldn't unblock. Try again."
+    },
+    "delete": {
+      "title": "Delete <bdi>{name}</bdi>?",
+      "body": "The contact's details are removed and this can't be undone. Conversations and tickets stay, and show \"Deleted contact\".",
+      "submit": "Delete contact",
+      "submitting": "Deleting…",
+      "done": "<bdi>{name}</bdi> was deleted",
+      "failed": "Couldn't delete the contact. Try again."
+    },
+    "saved": {
+      "added": "<bdi>{name}</bdi> was added",
+      "edited": "Changes saved"
+    },
+    "profile": {
+      "open": "Open profile",
+      "notFoundTitle": "This contact isn't here",
+      "notFoundBody": "It was deleted or the link is wrong.",
+      "back": "Back to contacts"
+    },
+    "import": {
+      "title": "Import contacts",
+      "drop": "Drag and drop your CSV file here",
+      "limits": "CSV only · up to 10 MB or 50,000 rows · first row must be column names",
+      "browse": "Browse files",
+      "reading": "Reading the file…",
+      "fileInfo": "<bdi>{size}</bdi> · {rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}}",
+      "ready": "Ready",
+      "remove": "Remove",
+      "removeFile": "Remove {name}",
+      "problems": {
+        "notCsv": "This isn't a CSV file. In Excel, use Save as and choose CSV.",
+        "empty": "The file has no rows under the column names.",
+        "tooLarge": "The file is over 10 MB or 50,000 rows. Split it and import each part.",
+        "unreadable": "We couldn't read this file. Try saving it again as CSV."
+      },
+      "columns": "Columns",
+      "columnsHint": "We matched them by name. Change any that are wrong.",
+      "skipColumn": "Don't import",
+      "noPhoneColumn": "Choose the column that has the phone numbers",
+      "existing": "If a phone number already exists",
+      "update": "Update the existing contact (recommended)",
+      "skip": "Skip the row",
+      "countNew": "New",
+      "countExisting": "Already in Contacts",
+      "countErrors": "Rows with errors",
+      "converted": "{count, plural, one {# phone number was} other {# phone numbers were}} converted to international format",
+      "errorsTitle": "These rows won't be imported",
+      "errorsMore": "and {count} more",
+      "row": "Row",
+      "problem": "Problem",
+      "errors": {
+        "phoneMissing": "Phone is missing",
+        "tooShort": "Phone is too short",
+        "invalid": "Not a valid phone number",
+        "repeated": "Same phone as row {row}"
+      },
+      "downloadErrors": "Download error rows",
+      "submit": "{count, plural, =0 {Import} one {Import # contact} other {Import # contacts}}",
+      "importing": "Importing contacts…",
+      "progress": "{done} of {total}",
+      "keepOpen": "Keep this window open until it finishes.",
+      "doneTitle": "{count, plural, =0 {No contacts imported} one {# contact imported} other {# contacts imported}}",
+      "doneTag": "Tagged \"{tag}\"",
+      "tag": "Import · {date}",
+      "created": "Created",
+      "updated": "Updated",
+      "skipped": "Skipped",
+      "view": "View imported contacts",
+      "done": "Done",
+      "failed": "The import stopped and nothing was saved. Try again."
+    },
+    "export": {
+      "title": "Export contacts",
+      "body": "Download contacts as a CSV file. It opens in Excel and Google Sheets.",
+      "which": "Which contacts",
+      "all": "All contacts · {count}",
+      "filtered": "Contacts in the current filter · {count}",
+      "selected": "Selected contacts · {count}",
+      "columns": "Which columns",
+      "allFields": "All fields",
+      "tableFields": "Only the columns shown in the table",
+      "note": "Only contacts you're allowed to see are exported.",
+      "submit": "Export CSV",
+      "preparing": "Preparing your export…",
+      "count": "{count, plural, one {# contact} other {# contacts}}",
+      "ready": "Export ready",
+      "download": "Download",
+      "dismiss": "Dismiss"
+    },
+    "noAccess": {
+      "title": "You don't have access to contacts",
+      "body": "Ask an admin."
+    },
+    "error": {
+      "title": "Couldn't load contacts",
       "body": "Check your connection and try again.",
       "retry": "Try again"
     }

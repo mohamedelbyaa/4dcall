@@ -115,3 +115,9 @@ export const CloudCross = icon(Iconsax.CloudCross, "CloudCross");
 
 // Channels (11.1)
 export const Electricity = icon(Iconsax.Electricity, "Electricity");
+
+// Contacts (7.x)
+export const Import = icon(Iconsax.Import, "Import");
+export const ExportIcon = icon(Iconsax.Export, "Export");
+export const ArrowUp = icon(Iconsax.ArrowUp, "ArrowUp");
+export const Slash = icon(Iconsax.Slash, "Slash");

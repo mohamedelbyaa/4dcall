@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
+import { Messages2 } from "@/components/icons";
+import { EmptyState } from "@/components/shared/empty-state";
 import { filterMessages, replyChannel } from "../../lib/filter";
 import { useThread } from "../../lib/internal-store";
 import { ChatCard } from "../internal-chat";
@@ -51,6 +53,14 @@ export function ConversationThread({
         {messages.length === 0 && channelFilter ? (
           <li className="m-auto text-[13px] text-text-muted">
             {t("thread.emptyChannel", { channel: t(`contact.channel.${channelFilter}`) })}
+          </li>
+        ) : messages.length === 0 ? (
+          <li className="m-auto">
+            <EmptyState
+              icon={Messages2}
+              title={t("thread.emptyTitle")}
+              description={t("thread.emptyBody")}
+            />
           </li>
         ) : (
           messages.map((m, i) =>

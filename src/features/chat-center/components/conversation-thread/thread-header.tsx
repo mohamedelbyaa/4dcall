@@ -24,7 +24,13 @@ export function ThreadHeader({ conversation: c }: { conversation: Conversation }
         <p className="flex items-center gap-1.5 truncate text-[11px] text-text-muted">
           <span className="size-1.5 shrink-0 rounded-full bg-online" />
           <span className="truncate">
-            {t(`badge.${channel}`)} · <bdi>{formatPhone(c.phone)}</bdi>
+            {channel && t(`badge.${channel}`)}
+            {c.phone && (
+              <>
+                {" "}
+                · <bdi>{formatPhone(c.phone)}</bdi>
+              </>
+            )}
             {c.ticket && <> · {t("thread.ticketOpen", { id: c.ticket.id })}</>}
           </span>
         </p>

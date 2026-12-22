@@ -1,10 +1,10 @@
-import { useId, type ComponentProps } from "react";
+import { useId, type ComponentProps, type ReactNode } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
 
 /** Label, input, and one line under it (Figma "Field / …"). An error replaces the hint. */
-export function ConnectField({
+export function FormField({
   label,
   hint,
   error,
@@ -14,7 +14,7 @@ export function ConnectField({
 }: ComponentProps<"input"> & {
   label: string;
   hint?: string;
-  error?: string;
+  error?: ReactNode;
   /** Ids and tokens read left to right in Arabic too; the placeholder still follows the page. */
   ltr?: boolean;
 }) {

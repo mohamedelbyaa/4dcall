@@ -26,7 +26,9 @@ export function DetailRow({
     >
       <Icon className={cn("size-4", wide ? "text-text-subtle" : "text-text-muted")} />
       <dt className="truncate text-[13px] leading-[1.6] text-text-muted">{label}</dt>
-      <dd className="truncate text-[13px] leading-[1.6] font-medium text-text-strong">{value}</dd>
+      <dd className="truncate text-[13px] leading-[1.6] font-medium text-text-strong">
+        {value ? <bdi>{value}</bdi> : "—"}
+      </dd>
     </div>
   );
 }

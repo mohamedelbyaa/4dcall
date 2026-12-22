@@ -10,7 +10,7 @@ Routes: `/contacts` (7.1 list and Blocked tab, 7.3 import and export), `/contact
 | components/import-dialog.tsx, import-review.tsx | One dialog: pick a CSV, match columns, see errors, import, result |
 | components/export-dialog.tsx | Export all, filtered or selected contacts |
 | components/contact-profile.tsx | The Chat center's thread and customer sidebar (`StandaloneConversation`), plus block and edit |
-| components/contact-page-header.tsx | App header of the profile. Its back button and breadcrumb go back to the list with its search, filters and page |
+| components/contact-page-header.tsx | App header of the profile. Its breadcrumb goes back to the list with its search, filters and page |
 | hooks/ | `use-contact-list` (filters and page live in the URL), `use-list-href` (the link back to that view), `use-import` (steps of the import) |
 | lib/ | Filters, CSV, import rules, form rules, and their tests |
 | lib/contacts-store.ts | Mock only: this session's changes, lost on refresh |

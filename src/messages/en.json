@@ -10,7 +10,6 @@
   "Shell": {
     "orgName": "Northstar Services",
     "breadcrumb": "Breadcrumb",
-    "backTo": "Back to {page}",
     "search": "Search or jump to…",
     "help": "Help center",
     "notifications": "Notifications",

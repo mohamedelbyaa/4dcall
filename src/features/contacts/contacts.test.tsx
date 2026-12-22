@@ -208,7 +208,6 @@ describe("contact profile", () => {
     cleanup();
     show(<ContactPageHeader data={await getContact("ct-11")} />);
     const href = screen.getByRole("link", { name: "Contacts" }).getAttribute("href")!;
-    expect(screen.getByRole("link", { name: "Back to Contacts" })).toHaveAttribute("href", href);
     const url = new URL(href, "http://x");
     expect(url.pathname).toBe("/contacts");
     expect(Object.fromEntries(url.searchParams)).toEqual({

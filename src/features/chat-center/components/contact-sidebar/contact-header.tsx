@@ -18,8 +18,8 @@ export function ContactHeader({ contact }: { contact: Contact }) {
       </span>
       <h2 className="pt-4 text-xl font-semibold">{contact.name}</h2>
       <p className="pt-1 text-sm text-text-strong">
-        {contact.role} ·<br />
-        {contact.company}
+        <bdi>{contact.role}</bdi> ·<br />
+        <bdi>{contact.company}</bdi>
       </p>
       <p className="pt-2 font-heading text-base font-semibold text-text-strong">
         <bdi>{formatPhone(contact.phone)}</bdi>

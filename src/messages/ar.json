@@ -206,6 +206,11 @@
       "mentionShort": "إشارة",
       "memberAdded": "تمت إضافة {member} بواسطة {actor}",
       "memberAddedWithRole": "تمت إضافة {member} ({role}) بواسطة {actor}"
+    },
+    "link": {
+      "done": "تم ربط {channel} بـ <bdi>{name}</bdi>",
+      "moved": "{count, plural, one {انتقلت محادثة واحدة} two {انتقلت محادثتان} few {انتقلت # محادثات} many {انتقلت # محادثة} other {انتقلت # محادثة}} إلى هذه المحادثة",
+      "undo": "تراجع"
     }
   },
   "Softphone": {
@@ -550,6 +555,134 @@
       "title": "تعذّر تحميل الصفحة الرئيسية",
       "body": "تحقق من الاتصال وحاول مرة أخرى.",
       "retry": "إعادة المحاولة"
+    }
+  },
+  "Channels": {
+    "soon": "قريبًا",
+    "names": {
+      "voice": "الصوت",
+      "whatsapp": "واتساب",
+      "instagram": "إنستغرام",
+      "messenger": "ماسنجر",
+      "email": "البريد الإلكتروني",
+      "livechat": "الدردشة المباشرة",
+      "sms": "الرسائل النصية SMS",
+      "telegram": "تيليجرام"
+    },
+    "about": {
+      "voice": "المكالمات الواردة لأرقام شركتك",
+      "whatsapp": "الرسائل المرسلة لرقم واتساب الخاص بك",
+      "instagram": "الرسائل المباشرة لحسابك على إنستغرام",
+      "messenger": "الرسائل المرسلة لصفحتك على فيسبوك",
+      "email": "حوّل ⁦support@⁩ إلى مركز المحادثات",
+      "livechat": "نافذة على موقعك",
+      "sms": "إشعارات باتجاه واحد ورموز التحقق",
+      "telegram": "شائع لدى بعض الشرائح في السعودية"
+    },
+    "status": {
+      "healthy": "سليمة",
+      "expiring": "قارب على الانتهاء",
+      "notConnected": "غير متصل",
+      "later": "لاحقًا"
+    },
+    "details": {
+      "voice": "{numbers, plural, one {رقم واحد} two {رقمان} few {{numbersText} أرقام} many {{numbersText} رقمًا} other {{numbersText} رقم}} · {flows, plural, one {مسار واحد} two {مساران} few {{flowsText} مسارات} many {{flowsText} مسارًا} other {{flowsText} مسار}} · توفر {uptime}",
+      "whatsapp": "{numbers, plural, one {رقم واحد} two {رقمان} few {{numbersText} أرقام} many {{numbersText} رقمًا} other {{numbersText} رقم}} · الجودة عالية · {templates, plural, one {قالب واحد} two {قالبان} few {{templatesText} قوالب} many {{templatesText} قالبًا} other {{templatesText} قالب}}",
+      "tokenExpires": "<bdi>{handle}</bdi> · الرمز ينتهي خلال {days, plural, one {يوم واحد} two {يومين} few {{daysText} أيام} many {{daysText} يومًا} other {{daysText} يوم}}",
+      "connectedAs": "متصلة باسم <bdi>{name}</bdi>"
+    },
+    "actions": {
+      "add": "إضافة قناة",
+      "analytics": "تحليلات القنوات",
+      "manage": "إدارة",
+      "connect": "ربط",
+      "reconnect": "إعادة الربط",
+      "readPlan": "اقرأ الخطة",
+      "cancel": "إلغاء",
+      "saveDraft": "حفظ كمسودة"
+    },
+    "hub": {
+      "title": "القنوات",
+      "subtitle": "كل طرق وصول العملاء إليك · كلها تصل إلى مركز المحادثات",
+      "connected": "متصلة",
+      "connectedNote": "{count, plural, =0 {لا توجد قناة فعّالة بعد} one {قناة واحدة فعّالة وتصل لمركز المحادثات} two {قناتان فعّالتان وتصلان لمركز المحادثات} few {{countText} قنوات فعّالة وتصل لمركز المحادثات} many {{countText} قناة فعّالة وتصل لمركز المحادثات} other {{countText} قناة فعّالة وتصل لمركز المحادثات}}",
+      "available": "متاح",
+      "availableNote": "أضف أيًا منها. كلها تصل إلى مركز المحادثات نفسه.",
+      "noneConnected": "لا توجد قنوات متصلة بعد. اربط قناة من الأسفل لبدء استقبال الرسائل.",
+      "allConnected": "كل القنوات المتاحة متصلة."
+    },
+    "stats": {
+      "live": "القنوات الفعّالة",
+      "liveNote": "من {total} متاحة",
+      "interactions": "تفاعلات اليوم",
+      "interactionsNote": "عبر كل القنوات",
+      "coverage": "تغطية الهوية",
+      "coverageNote": "جهات التواصل الاجتماعي فقط لا يمكن ربطها بمكالمة",
+      "coverageFull": "لكل جهات الاتصال رقم هاتف",
+      "incidents": "الأعطال، 30 يومًا",
+      "incidentsNote": "رمز {channel}، {days, plural, =0 {اليوم} one {أمس} two {قبل يومين} few {قبل {daysText} أيام} many {قبل {daysText} يومًا} other {قبل {daysText} يوم}}",
+      "noIncidents": "لا توجد أعطال"
+    },
+    "add": {
+      "title": "إضافة قناة",
+      "breadcrumb": "القنوات / إضافة قناة",
+      "subtitle": "كل قناة تربطها تصل لنفس مركز المحادثات، على نفس جهة الاتصال",
+      "pick": "اختر قناة",
+      "pickNote": "ما تحتاجه قبل التفعيل"
+    },
+    "connect": {
+      "status": {
+        "form": "غير متصل",
+        "connecting": "جارٍ الربط…",
+        "connected": "متصل",
+        "failed": "فشل"
+      },
+      "name": "اسم القناة",
+      "namePlaceholder": "مثل: نورث ستار · {channel}",
+      "nameHint": "الموظفون يرون هذا الاسم في كل محادثة",
+      "pageId": "معرّف الصفحة",
+      "pageIdPlaceholder": "الصق معرّف صفحة فيسبوك",
+      "token": "رمز الوصول للصفحة",
+      "tokenPlaceholder": "الصق الرمز",
+      "tokenHint": "محفوظ مشفرًا. المسؤولون فقط يمكنهم رؤيته أو تغييره.",
+      "tokenHelp": "كيف أحصل على الرمز؟",
+      "connectedTitle": "صفحة {page} مربوطة",
+      "connectedBody": "الرسائل الجديدة تصل الآن لمركز المحادثات. الفريق الافتراضي: {team} · التوجيه: بالتناوب.",
+      "failedTitle": "تعذّر الربط",
+      "failedToken": "الرمز خاطئ أو منتهٍ. أنشئ رمزًا جديدًا من إعدادات Meta Business والصقه مرة أخرى.",
+      "failedNetwork": "انقطع الاتصال. بياناتك ما زالت هنا. تحقق من الإنترنت وحاول مرة أخرى.",
+      "errors": {
+        "required": "هذا الحقل مطلوب",
+        "pageIdDigits": "معرّف الصفحة أرقام فقط",
+        "tokenExpired": "انتهى الرمز في {date}",
+        "tokenWrong": "لم تقبل Meta هذا الرمز"
+      },
+      "back": "العودة للقنوات",
+      "openChat": "فتح في مركز المحادثات",
+      "retry": "حاول مرة أخرى"
+    },
+    "link": {
+      "title": "ربط حساب {channel}",
+      "body": "ابحث عن حساب {name} على {channel}. ستنتقل محادثاته إلى هذه المحادثة.",
+      "label": "حساب {channel}",
+      "placeholder": "@username",
+      "continue": "متابعة",
+      "searching": "جارٍ البحث…",
+      "linked": "تم الربط",
+      "failed": "تعذّر الربط",
+      "taken": "هذا الحساب مرتبط بالفعل بـ <bdi>{name}</bdi>. كل حساب يرتبط بجهة اتصال واحدة فقط.",
+      "notFound": "لا يوجد حساب {channel} بهذا الاسم. تحقق من الكتابة وحاول مرة أخرى.",
+      "network": "انقطع الاتصال. تحقق من الإنترنت وحاول مرة أخرى.",
+      "close": "إغلاق"
+    },
+    "noAccess": {
+      "title": "لا تملك صلاحية الوصول",
+      "body": "تواصل مع المسؤول."
+    },
+    "error": {
+      "title": "تعذّر تحميل القنوات",
+      "body": "تحقق من الاتصال وحاول مرة أخرى.",
+      "retry": "حاول مرة أخرى"
     }
   }
 }

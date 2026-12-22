@@ -28,7 +28,7 @@ Rules:
 | Folder | Module | Route |
 |---|---|---|
 | chat-center | MOD-01 Chat center | /chat (4.x) |
-| channels-identity | MOD-02 Channels & identity | /settings channels tab (11.x) |
+| channels-identity | MOD-02 Channels & identity | /channels (11.1, 11.4, 11.5), link account dialog in /chat (4.4) |
 | voice-telephony | MOD-03 Voice & telephony | softphone dock, /settings voice (5.x, 11.x) |
 | tickets | MOD-04 Tickets | /tickets (6.x) |
 | contacts | MOD-05 Contacts & CRM | /contacts (7.x) |

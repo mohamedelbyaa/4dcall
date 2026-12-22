@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
 import { conversations, currentUserId, internalChats, teammates } from "../data/mock-data";
+import { mergeAccount, removeAccount, type AccountLink } from "./linked-accounts";
 import { mentionedTeammates, splitMentions } from "./mentions";
 import type { Channel, InternalChat, InternalChatMessage, Message } from "./types";
 
@@ -24,6 +25,8 @@ export interface ChatReplyEvent {
 interface InternalState {
   /** Thread items per conversation, seeded from mock data (customer messages + notes + chat cards). */
   threads: Record<string, Message[]>;
+  /** Customer accounts linked in this session, per conversation. */
+  links: Record<string, AccountLink[]>;
   chats: InternalChat[];
   panel: InternalPanel;
   composerMode: ComposerMode;
@@ -43,6 +46,9 @@ interface InternalState {
   cancelReply: () => void;
   /** Reply to the customer. Mock: only added to the thread, not sent to a provider yet. */
   sendReply: (conversationId: string, text: string, channel: Channel) => void;
+  /** Adds a linked account and moves its messages into the thread. */
+  addLink: (conversationId: string, link: AccountLink) => void;
+  removeLink: (conversationId: string, accountId: string) => void;
   addNote: (conversationId: string, text: string) => void;
   editNote: (conversationId: string, noteId: string, text: string) => void;
   startChat: (conversationId: string, text: string) => void;
@@ -102,6 +108,7 @@ export const useInternal = create<InternalState>((set, get) => {
 
   return {
     threads: {},
+    links: {},
     chats: internalChats,
     panel: null,
     composerMode: "reply",
@@ -138,6 +145,26 @@ export const useInternal = create<InternalState>((set, get) => {
             ...thread(conversationId),
             { id: uid("out"), kind: "out", channel, text, time: now() },
           ],
+        },
+      })),
+
+    addLink: (conversationId, link) =>
+      set((s) => ({
+        links: { ...s.links, [conversationId]: [...(s.links[conversationId] ?? []), link] },
+        threads: { ...s.threads, [conversationId]: mergeAccount(thread(conversationId), link) },
+      })),
+
+    removeLink: (conversationId, accountId) =>
+      set((s) => ({
+        links: {
+          ...s.links,
+          [conversationId]: (s.links[conversationId] ?? []).filter(
+            (l) => l.account.id !== accountId,
+          ),
+        },
+        threads: {
+          ...s.threads,
+          [conversationId]: removeAccount(thread(conversationId), accountId),
         },
       })),
 

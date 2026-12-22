@@ -112,3 +112,6 @@ export const Menu = icon(Iconsax.Menu, "Menu");
 export const Message = icon(Iconsax.Message, "Message");
 export const Shield = icon(Iconsax.Shield, "Shield");
 export const CloudCross = icon(Iconsax.CloudCross, "CloudCross");
+
+// Channels (11.1)
+export const Electricity = icon(Iconsax.Electricity, "Electricity");

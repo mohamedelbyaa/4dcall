@@ -5,19 +5,16 @@ import { EmptyState } from "@/components/shared/empty-state";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Toaster } from "sonner";
-import {
-  contactActivity,
-  contactNotes,
-  contactTickets,
-  conversations as all,
-} from "../data/mock-data";
+import { contactActivity, contactNotes, contactTickets, conversations } from "../data/mock-data";
 import { useDirection } from "@/components/ui/direction";
 import { emptyFilters, filterConversations } from "../lib/filter";
 import { useInternal } from "../lib/internal-store";
+import { withLinks } from "../lib/linked-accounts";
 import type { Channel } from "../lib/types";
 import { ContactSidebar } from "./contact-sidebar";
 import { LiveInternalChatSection } from "./contact-sidebar/internal-chat-section";
 import { InternalPanel, useReplyToast } from "./internal-chat";
+import { LinkChannel } from "./link-channel";
 import { ConversationList } from "./conversation-list";
 import { ConversationThread } from "./conversation-thread";
 
@@ -25,10 +22,14 @@ import { ConversationThread } from "./conversation-thread";
 export function ChatCenter() {
   const t = useTranslations("Chat");
   const dir = useDirection();
+  const links = useInternal((s) => s.links);
+  const all = useMemo(() => conversations.map((c) => withLinks(c, links[c.id])), [links]);
   const [filters, setFilters] = useState(emptyFilters);
   const [selectedId, setSelectedId] = useState<string | null>(all[0]?.id ?? null);
   // Channel picked in the customer sidebar; the thread shows only that channel.
   const [channelFilter, setChannelFilter] = useState<Channel | null>(null);
+  // Missing channel being linked to a customer (4.4).
+  const [linking, setLinking] = useState<{ conversationId: string; channel: Channel } | null>(null);
   const openPanel = useInternal((s) => s.openPanel);
   const cancelReply = useInternal((s) => s.cancelReply);
   const selectConversation = (id: string) => {
@@ -46,9 +47,10 @@ export function ChatCenter() {
     setTimeout(() => openPanel({ view: "chat", chatId }));
   });
 
-  const visible = useMemo(() => filterConversations(all, filters), [filters]);
+  const visible = useMemo(() => filterConversations(all, filters), [all, filters]);
   const openCount = all.filter((c) => c.status !== "resolved").length;
   const selected = all.find((c) => c.id === selectedId) ?? null;
+  const linkTarget = all.find((c) => c.id === linking?.conversationId);
 
   return (
     <div className="grid min-h-0 flex-1 grid-cols-[290px_minmax(0,1fr)_334px] grid-rows-[minmax(0,1fr)] gap-1.5">
@@ -78,6 +80,7 @@ export function ChatCenter() {
               activity={contactActivity[selected.id] ?? []}
               selectedChannel={channelFilter}
               onChannelSelect={(ch) => setChannelFilter((cur) => (cur === ch ? null : ch))}
+              onAddConnection={(channel) => setLinking({ conversationId: selected.id, channel })}
             />
             <InternalPanel conversationId={selected.id} />
           </div>
@@ -88,6 +91,15 @@ export function ChatCenter() {
           title={t("thread.noneTitle")}
           description={t("thread.noneBody")}
           className="col-span-2 rounded-[20px] bg-surface"
+        />
+      )}
+      {linking && linkTarget && (
+        <LinkChannel
+          conversation={linkTarget}
+          channel={linking.channel}
+          onClose={() => setLinking((cur) => (cur === linking ? null : cur))}
+          // The thread can't stay filtered on a channel that is gone.
+          onUndo={(channel) => setChannelFilter((cur) => (cur === channel ? null : cur))}
         />
       )}
       {/* Over the customer sidebar, which is on the left in Arabic. */}

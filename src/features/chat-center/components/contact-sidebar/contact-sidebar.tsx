@@ -31,6 +31,8 @@ export interface ContactSidebarProps {
   selectedChannel?: Channel | null;
   /** Click on a connected channel; leave out to make the rows static. */
   onChannelSelect?: (channel: Channel) => void;
+  /** "Add Connection" on a missing channel; leave out to disable the button. */
+  onAddConnection?: (channel: Channel) => void;
   /** Replaces the static internal chat section (the Chat center passes a live one). */
   internalChatSlot?: ReactNode;
 }
@@ -47,6 +49,7 @@ export function ContactSidebar({
   activity,
   selectedChannel = null,
   onChannelSelect,
+  onAddConnection,
   internalChatSlot,
 }: ContactSidebarProps) {
   const t = useTranslations("Chat.contact");
@@ -57,7 +60,12 @@ export function ContactSidebar({
     >
       <ContactHeader contact={contact} />
       <div className="flex flex-col px-5 pb-6">
-        <ChannelsSection contact={contact} selected={selectedChannel} onSelect={onChannelSelect} />
+        <ChannelsSection
+          contact={contact}
+          selected={selectedChannel}
+          onSelect={onChannelSelect}
+          onAddConnection={onAddConnection}
+        />
         <TicketsSection tickets={tickets} />
         <DetailsSection contact={contact} />
         <RequirementsSection contact={contact} />

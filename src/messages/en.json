@@ -206,6 +206,11 @@
       "mentionShort": "Mention",
       "memberAdded": "{actor} added {member}",
       "memberAddedWithRole": "{actor} added {member} ({role})"
+    },
+    "link": {
+      "done": "{channel} linked to <bdi>{name}</bdi>",
+      "moved": "{count, plural, one {# conversation} other {# conversations}} moved into this conversation",
+      "undo": "Undo"
     }
   },
   "Softphone": {
@@ -548,6 +553,134 @@
     },
     "error": {
       "title": "We couldn't load the home page",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    }
+  },
+  "Channels": {
+    "soon": "Coming soon",
+    "names": {
+      "voice": "Voice",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "email": "Email",
+      "livechat": "Live chat",
+      "sms": "SMS",
+      "telegram": "Telegram"
+    },
+    "about": {
+      "voice": "Phone calls to your business numbers",
+      "whatsapp": "Messages to your WhatsApp number",
+      "instagram": "Direct messages to your Instagram account",
+      "messenger": "Messages sent to your Facebook page",
+      "email": "Forward support@ into the Chat center",
+      "livechat": "A widget on your website",
+      "sms": "One-way notifications and OTP",
+      "telegram": "Popular with some KSA segments"
+    },
+    "status": {
+      "healthy": "Healthy",
+      "expiring": "Expiring",
+      "notConnected": "Not connected",
+      "later": "Later"
+    },
+    "details": {
+      "voice": "{numbers, plural, one {{numbersText} number} other {{numbersText} numbers}} · {flows, plural, one {{flowsText} call flow} other {{flowsText} call flows}} · {uptime} uptime",
+      "whatsapp": "{numbers, plural, one {{numbersText} number} other {{numbersText} numbers}} · quality High · {templates, plural, one {{templatesText} template} other {{templatesText} templates}}",
+      "tokenExpires": "<bdi>{handle}</bdi> · token expires in {days, plural, one {{daysText} day} other {{daysText} days}}",
+      "connectedAs": "Connected as <bdi>{name}</bdi>"
+    },
+    "actions": {
+      "add": "Add channel",
+      "analytics": "Channel analytics",
+      "manage": "Manage",
+      "connect": "Connect",
+      "reconnect": "Reconnect",
+      "readPlan": "Read the plan",
+      "cancel": "Cancel",
+      "saveDraft": "Save as draft"
+    },
+    "hub": {
+      "title": "Channels",
+      "subtitle": "Every way customers reach you · all of them land in the Chat center",
+      "connected": "Connected",
+      "connectedNote": "{count, plural, =0 {No channel is live yet} one {{countText} channel is live and reaching the Chat center} other {{countText} channels are live and reaching the Chat center}}",
+      "available": "Available",
+      "availableNote": "Add any of these. They all land in the same Chat center.",
+      "noneConnected": "No channels connected yet. Connect one below to start receiving messages.",
+      "allConnected": "Every available channel is connected."
+    },
+    "stats": {
+      "live": "Channels live",
+      "liveNote": "of {total} available",
+      "interactions": "Interactions today",
+      "interactionsNote": "across all channels",
+      "coverage": "Identity coverage",
+      "coverageNote": "social-only contacts cannot be matched to a call",
+      "coverageFull": "every contact has a phone number",
+      "incidents": "Incidents, 30 days",
+      "incidentsNote": "{channel} token, {days, plural, =0 {today} one {yesterday} other {{daysText} days ago}}",
+      "noIncidents": "no incidents"
+    },
+    "add": {
+      "title": "Add a channel",
+      "breadcrumb": "Channels / Add a channel",
+      "subtitle": "Every channel you connect lands in the same Chat center, on the same contact",
+      "pick": "Pick a channel",
+      "pickNote": "What it needs before it can go live"
+    },
+    "connect": {
+      "status": {
+        "form": "Not connected",
+        "connecting": "Connecting…",
+        "connected": "Connected",
+        "failed": "Failed"
+      },
+      "name": "Channel name",
+      "namePlaceholder": "e.g. Northstar · {channel}",
+      "nameHint": "Agents see this name on every conversation",
+      "pageId": "Page ID",
+      "pageIdPlaceholder": "Paste the Facebook Page ID",
+      "token": "Page access token",
+      "tokenPlaceholder": "Paste the token",
+      "tokenHint": "Stored encrypted. Only admins can see or change it.",
+      "tokenHelp": "How do I get the token?",
+      "connectedTitle": "{page} page is connected",
+      "connectedBody": "New messages now land in the Chat center. Default team: {team} · routing: round robin.",
+      "failedTitle": "Could not connect",
+      "failedToken": "The token is wrong or has expired. Create a new one in Meta Business settings and paste it again.",
+      "failedNetwork": "The connection dropped. Your details are still here. Check your internet and try again.",
+      "errors": {
+        "required": "This field is required",
+        "pageIdDigits": "The Page ID is numbers only",
+        "tokenExpired": "Token expired on {date}",
+        "tokenWrong": "Meta did not accept this token"
+      },
+      "back": "Back to channels",
+      "openChat": "Open in Chat center",
+      "retry": "Try again"
+    },
+    "link": {
+      "title": "Link a {channel} account",
+      "body": "Find {name}'s {channel} account. Its conversations will move into this conversation.",
+      "label": "{channel} account",
+      "placeholder": "@username",
+      "continue": "Continue",
+      "searching": "Searching…",
+      "linked": "Linked",
+      "failed": "Couldn't link",
+      "taken": "This account is already linked to <bdi>{name}</bdi>. An account can belong to one contact only.",
+      "notFound": "No {channel} account with this username. Check the spelling and try again.",
+      "network": "The connection dropped. Check your internet and try again.",
+      "close": "Close"
+    },
+    "noAccess": {
+      "title": "You don't have access to this",
+      "body": "Ask an admin."
+    },
+    "error": {
+      "title": "Couldn't load your channels",
       "body": "Check your connection and try again.",
       "retry": "Try again"
     }

@@ -1,4 +1,5 @@
 import { useLocale, useTranslations } from "next-intl";
+import { PageHeader } from "@/components/shared/page-header";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import type { AdminHomeData } from "../../lib/types";
@@ -32,20 +33,20 @@ export function AdminHome({
 
   return (
     <div className="flex flex-col gap-7">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex min-w-0 flex-col gap-[3px]">
-          <h1 className="truncate text-h2 leading-tight font-normal">{orgName}</h1>
-          <p className="text-mini text-text-muted">{t("subtitle", { timeZone: data.timeZone })}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button asChild variant="outline" className="rounded-lg text-body-sm">
-            <Link href="/organization">{t("invite")}</Link>
-          </Button>
-          <Button asChild className="rounded-lg text-body-sm">
-            <Link href="/channels">{t("addChannel")}</Link>
-          </Button>
-        </div>
-      </div>
+      <PageHeader
+        title={orgName}
+        subtitle={t("subtitle", { timeZone: data.timeZone })}
+        actions={
+          <>
+            <Button asChild variant="outline" className="rounded-lg text-body-sm">
+              <Link href="/organization">{t("invite")}</Link>
+            </Button>
+            <Button asChild className="rounded-lg text-body-sm">
+              <Link href="/channels/add">{t("addChannel")}</Link>
+            </Button>
+          </>
+        }
+      />
 
       <div className="flex flex-col gap-1.5">
         <KpiRow kpis={data.kpis} />
@@ -68,11 +69,7 @@ export function AdminHome({
             timeZone={data.timeZone}
             locale={locale}
           />
-          <TeamSeatsCard
-            team={data.team}
-            plan={data.plan.plan}
-            seatsUsed={agentSeats?.used ?? 0}
-          />
+          <TeamSeatsCard team={data.team} plan={data.plan.plan} seatsUsed={agentSeats?.used ?? 0} />
         </div>
 
         <div className="grid rounded-[40px] bg-surface lg:grid-cols-3">

@@ -150,8 +150,8 @@ describe("add, block and delete", () => {
     await user.click(await screen.findByRole("button", { name: "Unblock" }));
     expect(await screen.findByText(/· 5 blocked/, {}, { timeout: 2000 })).toBeVisible();
 
-    await user.click(button("Back to all contacts"));
-    expect(await screen.findByText(/Showing/)).toHaveTextContent("Showing 1–10 of 26");
+    const back = screen.getByRole("link", { name: "Back to all contacts" });
+    expect(back.getAttribute("href")).toMatch(/\/contacts$/);
   });
 
   it("deletes only after the confirmation", async () => {

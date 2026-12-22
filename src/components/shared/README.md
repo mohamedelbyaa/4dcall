@@ -12,6 +12,7 @@ Product-level pieces used by more than one feature. Primitives (button, badge, a
 | `stat-card.tsx` | One headline number with an icon chip and a note |
 | `data-table.tsx` → `DataTable`, `TableFooter` | Every table: columns, row selection, "Showing 1–10 of 26" with Previous / Next |
 | `filter-bar.tsx` → `FilterBar`, `FilterSelect` | Search field and filter menus above a table |
+| `back-button.tsx` → `BackButton` | Round back arrow at the start of a header |
 | `form-field.tsx` → `FormField` | Label, input, hint and error of a form field |
 | `action-toast.tsx` → `ActionToast`, `ToastButton` | Dark toast with a title, a line and buttons. Show it with `toast.custom` |
 | `load-error.tsx` | A route's `error.tsx`: what failed and a retry button |

@@ -1,7 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, SearchZoomOut1, Slash } from "@/components/icons";
+import { SearchZoomOut1, Slash } from "@/components/icons";
+import { BackButton } from "@/components/shared/back-button";
 import { DataTable, TableFooter, type Column } from "@/components/shared/data-table";
 import { EmptyState } from "@/components/shared/empty-state";
 import { FilterBar } from "@/components/shared/filter-bar";
@@ -120,17 +121,7 @@ export function BlockedList({
 
   return (
     <SectionCard
-      start={
-        <Button
-          variant="quiet"
-          size="icon"
-          className="-ms-1 shrink-0"
-          aria-label={t("back")}
-          onClick={() => list.setTab("all")}
-        >
-          <ArrowLeft className="size-[18px] rtl:rotate-180" />
-        </Button>
-      }
+      start={<BackButton href="/contacts" label={t("back")} />}
       title={t("title")}
       subtitle={t("subtitle", { count: formatNumber(blocks.length) })}
       className="rounded-[40px]"

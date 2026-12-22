@@ -1,9 +1,6 @@
 "use client";
 
-import { create } from "zustand";
+import { createListHref } from "@/lib/list-href";
 
-/** The query string the list was last shown with: search, filters, tab and page. */
-export const useListQuery = create(() => ({ query: "" }));
-
-/** Link back to the contact list as the user left it. */
-export const useListHref = () => `/contacts${useListQuery((s) => s.query)}`;
+/** The contact list as the user left it: search, filters, tab and page. */
+export const { useListQuery, useListHref } = createListHref("/contacts");

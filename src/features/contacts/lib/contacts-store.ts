@@ -1,6 +1,7 @@
 "use client";
 
 import { create } from "zustand";
+import { withSaved } from "@/lib/list";
 import type { BlockRecord, ContactRecord } from "./types";
 
 interface ContactsState {
@@ -22,11 +23,7 @@ export function withEdits(
   contacts: ContactRecord[],
   { saved, deleted }: Pick<ContactsState, "saved" | "deleted">,
 ): ContactRecord[] {
-  const known = new Set(contacts.map((c) => c.id));
-  const added = Object.values(saved).filter((c) => !known.has(c.id));
-  return [...added.reverse(), ...contacts.map((c) => saved[c.id] ?? c)].filter(
-    (c) => !deleted.includes(c.id),
-  );
+  return withSaved(contacts, saved).filter((c) => !deleted.includes(c.id));
 }
 
 /** Blocks still in force. The number stays blocked when its contact is deleted. */

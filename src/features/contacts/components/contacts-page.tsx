@@ -13,7 +13,7 @@ import { ContactDialogs, type ContactDialog } from "./contact-dialogs";
 import { ContactList } from "./contact-list";
 import { ExportDialog } from "./export-dialog";
 import { ImportDialog } from "./import-dialog";
-import { NoAccess } from "./no-access";
+import { NoAccess } from "@/components/shared/no-access";
 
 const action = "h-10 rounded-xl px-4";
 
@@ -29,7 +29,7 @@ export function ContactsPage({ data }: { data: ContactsData }) {
   // A contact deleted from its row menu can't stay selected.
   const selectedContacts = contacts.filter((c) => picked.has(c.id));
 
-  if (!access.view) return <NoAccess />;
+  if (!access.view) return <NoAccess title={t("noAccess.title")} body={t("noAccess.body")} />;
 
   const blockedTab = query.tab === "blocked";
 

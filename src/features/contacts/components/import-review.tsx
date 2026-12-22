@@ -13,8 +13,8 @@ import {
   type Review,
   type RowError,
 } from "../lib/import";
-import { RadioField } from "./radio-field";
-import { SelectField } from "./select-field";
+import { RadioField } from "@/components/shared/radio-field";
+import { SelectField } from "@/components/shared/select-field";
 
 const SKIP = "skip";
 /** Rows shown here; the rest are in the downloaded file. */

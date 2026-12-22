@@ -11,8 +11,8 @@ import { isLive, useConnections, withConnections } from "../../lib/connections-s
 import type { ChannelHubData, HubChannel } from "../../lib/types";
 import { ChannelCard } from "../channel-card";
 import { ConnectDialog } from "../connect-dialog";
-import { NoAccess } from "../no-access";
-import { SoonButton } from "../soon-button";
+import { NoAccess } from "@/components/shared/no-access";
+import { SoonButton } from "@/components/shared/soon-button";
 
 /** 11.4 Add a channel (Figma 627:46299): every channel that isn't connected yet. Admins only. */
 export function AddChannel({ data }: { data: ChannelHubData }) {
@@ -20,7 +20,8 @@ export function AddChannel({ data }: { data: ChannelHubData }) {
   const router = useRouter();
   const connected = useConnections((s) => s.connected);
   const [connecting, setConnecting] = useState<HubChannel | null>(null);
-  if (data.access !== "manage") return <NoAccess />;
+  if (data.access !== "manage")
+    return <NoAccess title={t("noAccess.title")} body={t("noAccess.body")} />;
 
   const available = withConnections(data.channels, connected).filter((c) => !isLive(c));
 
@@ -34,7 +35,7 @@ export function AddChannel({ data }: { data: ChannelHubData }) {
             <Button asChild variant="ghost" className="rounded-lg text-body-sm">
               <Link href="/channels">{t("actions.cancel")}</Link>
             </Button>
-            <SoonButton variant="outline" className="rounded-lg text-body-sm">
+            <SoonButton soonLabel={t("soon")} variant="outline" className="rounded-lg text-body-sm">
               {t("actions.saveDraft")}
             </SoonButton>
           </>

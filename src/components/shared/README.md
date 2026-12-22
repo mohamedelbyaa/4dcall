@@ -15,11 +15,19 @@ Product-level pieces used by more than one feature. Primitives (button, badge, a
 | `back-button.tsx` → `BackButton` | Round back arrow at the start of a header |
 | `form-field.tsx` → `FormField` | Label, input, hint and error of a form field |
 | `action-toast.tsx` → `ActionToast`, `ToastButton` | Dark toast with a title, a line and buttons. Show it with `toast.custom` |
+| `dialog-parts.tsx` → `DialogActions`, `DialogButton`, `DialogError` | Buttons row and error line of a dialog |
+| `confirm-dialog.tsx` | "Are you sure?" dialog, with optional fields as children. Stays open when saving fails |
+| `radio-field.tsx`, `select-field.tsx` | One-answer question, and label with a menu |
+| `soon-button.tsx` | A visible action that is not ready yet |
+| `no-access.tsx` | The page when the role can't open it |
 | `load-error.tsx` | A route's `error.tsx`: what failed and a retry button |
 | `../ui/dialog.tsx` | Centred dialog. `closeLabel` shows the X button |
 | `../ui/button.tsx` → `variant="quiet" size="icon"` | Icon-only buttons of the app header |
 | `../ui/count-badge.tsx` | Unread and missed counters |
 | `../ui/initials-avatar.tsx` | Initials circle for customers and team members |
+
+Lists: `paginate`, `valuesOf` and `withSaved` are in `@/lib/list`, the link back to a filtered list in
+`@/lib/list-href`, and `initialsOf` in `@/lib/initials`.
 
 Durations always come from `formatDuration` in `@/lib/format` (0:38, 1:02:05).
 

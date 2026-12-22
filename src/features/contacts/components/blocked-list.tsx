@@ -13,9 +13,11 @@ import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatNumber } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
+import { valuesOf } from "@/lib/list";
+import { initialsOf } from "@/lib/initials";
 import type { useContactList } from "../hooks/use-contact-list";
-import { channels, initialsOf } from "../lib/contact";
-import { valuesOf, type BlockRow } from "../lib/filter";
+import { channels } from "../lib/contact";
+import type { BlockRow } from "../lib/filter";
 import { blockReasons, type BlockReason, type ContactsAccess } from "../lib/types";
 import type { ContactDialog } from "./contact-dialogs";
 

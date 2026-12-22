@@ -952,5 +952,358 @@
       "body": "Check your connection and try again.",
       "retry": "Try again"
     }
+  },
+  "Common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "continue": "Continue",
+    "retry": "Try again",
+    "soon": "Coming soon",
+    "saving": "Saving…",
+    "failed": "Couldn't save. Check your connection and try again.",
+    "loadErrorBody": "Check your connection and try again.",
+    "list": {
+      "select": "Select",
+      "selectRow": "Select {name}",
+      "selected": "{count, plural, other {# selected}}",
+      "clearSelection": "Clear selection",
+      "clearFilters": "Clear filters",
+      "showing": "Showing {from}–{to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "noResultsTitle": "No results match",
+      "noResultsBody": "Try another word, or clear the filters."
+    }
+  },
+  "Organization": {
+    "tabsLabel": "Organization pages",
+    "tabs": {
+      "profile": "Profile",
+      "users": "Users",
+      "teams": "Teams",
+      "queues": "Queues",
+      "roles": "Roles & permissions",
+      "audit": "Audit log",
+      "sla": "SLA rules"
+    }
+  },
+  "Numbers": {
+    "crumb": "Phone numbers",
+    "title": "Channels",
+    "subtitle": "{count, plural, one {# number} other {# numbers}} · {live} live · one published flow per number",
+    "addChannel": "Add channel",
+    "loadError": "Couldn't load phone numbers",
+    "noAccess": {
+      "title": "You don't have access to phone numbers",
+      "body": "Ask an admin."
+    },
+    "notice": {
+      "label": "Heads up",
+      "body": "A number runs exactly one published call flow. A number with no flow never reaches an agent."
+    },
+    "stats": {
+      "label": "Numbers at a glance",
+      "total": "Total numbers",
+      "totalNote": "{count, plural, =0 {no local numbers} one {across # city} other {across # cities}}",
+      "live": "Live",
+      "liveNote": "answering right now",
+      "calls": "Calls today",
+      "callsNote": "on all numbers",
+      "noFlow": "Without a flow",
+      "noFlowNote": "will not reach an agent",
+      "noFlowNone": "every number has a flow",
+      "porting": "Porting in",
+      "portingNote": "waiting on the operator",
+      "portingNone": "nothing on its way"
+    },
+    "list": {
+      "title": "All numbers",
+      "subtitle": "{count} shown · sorted by calls today",
+      "search": "Search a number or call flow…",
+      "allTypes": "All types",
+      "allStatuses": "All statuses",
+      "allFlows": "All call flows",
+      "allCities": "All cities",
+      "emptyTitle": "No phone numbers yet",
+      "emptyBody": "Add a number so customers can call you."
+    },
+    "columns": {
+      "number": "Number",
+      "calls": "Calls",
+      "type": "Type",
+      "flow": "Call flow",
+      "rings": "Where it rings",
+      "status": "Status",
+      "recording": "Recording",
+      "missed": "Missed",
+      "added": "Added"
+    },
+    "city": "City",
+    "cities": {
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "dammam": "Dammam"
+    },
+    "localIn": "{city} local",
+    "types": {
+      "unified": "Unified 9200",
+      "local": "Local",
+      "tollFree": "Toll free 800",
+      "mobile": "Mobile"
+    },
+    "statuses": {
+      "live": "Live",
+      "paused": "Paused",
+      "noFlow": "No flow",
+      "porting": "Porting"
+    },
+    "on": "On",
+    "off": "Off",
+    "pending": "Pending",
+    "notAttached": "Not attached",
+    "portingIn": "Porting in",
+    "voicemail": "Voicemail",
+    "callerId": "Set caller ID",
+    "flow": {
+      "open": "Attach a flow",
+      "title": "{count, plural, one {Attach a flow to <bdi>{phone}</bdi>} other {Attach a flow to # numbers}}",
+      "body": "It replaces the current flow, starting with the next call.",
+      "submit": "Attach flow",
+      "done": "{count, plural, one {Flow attached to <bdi>{phone}</bdi>} other {Flow attached to # numbers}}"
+    },
+    "recording": {
+      "open": "Change recording",
+      "label": "Call recording",
+      "title": "{count, plural, one {Recording on <bdi>{phone}</bdi>} other {Recording on # numbers}}",
+      "body": "The change starts with the next call. Past recordings stay.",
+      "submit": "Save",
+      "done": "Recording updated"
+    },
+    "pause": {
+      "open": "Pause",
+      "title": "{count, plural, one {Pause <bdi>{phone}</bdi>?} other {Pause # numbers?}}",
+      "body": "New calls won't reach your team until you resume. History stays.",
+      "submit": "Pause",
+      "done": "{count, plural, one {<bdi>{phone}</bdi> paused} other {# numbers paused}}"
+    },
+    "resume": {
+      "open": "Resume",
+      "title": "{count, plural, one {Resume <bdi>{phone}</bdi>?} other {Resume # numbers?}}",
+      "body": "New calls go to each number's flow again.",
+      "submit": "Resume",
+      "done": "{count, plural, one {<bdi>{phone}</bdi> resumed} other {# numbers resumed}}"
+    },
+    "release": {
+      "open": "Release",
+      "title": "{count, plural, one {Release <bdi>{phone}</bdi>?} other {Release # numbers?}}",
+      "body": "The number goes back to the provider and stops taking calls. You may not get it back. Call history stays.",
+      "submit": "Release",
+      "done": "{count, plural, one {<bdi>{phone}</bdi> released} other {# numbers released}}"
+    },
+    "add": {
+      "open": "Add a number",
+      "howTitle": "How do you want this number?",
+      "howBody": "Buying a new number is ready now. Porting your own is coming soon.",
+      "buy": "Buy a new number from the provider",
+      "buyBody": "A brand-new number that you pick from the available ones.",
+      "port": "Port the number you already advertise",
+      "portBody": "Move your existing number onto 4DCall and keep it.",
+      "pickTitle": "Available numbers",
+      "pickBody": "Pick a type, then a number.",
+      "price": "SAR {price} a month",
+      "noOffers": "No numbers of this type are available now. Try another type.",
+      "offersFailed": "Couldn't load the available numbers. Check your connection and try again.",
+      "taken": "That number is no longer available. Pick another one.",
+      "reviewTitle": "Review the number",
+      "reviewBody": "Nothing is charged until you confirm.",
+      "cost": "Cost",
+      "flow": "What happens when someone calls it?",
+      "flowLater": "Attach a flow later",
+      "submit": "Buy number",
+      "submitting": "Buying…",
+      "done": "<bdi>{phone}</bdi> added",
+      "doneNoFlow": "Attach a call flow so it reaches your team."
+    }
+  },
+  "Queues": {
+    "crumb": "Queues",
+    "title": "Organization",
+    "subtitle": "{count, plural, one {# queue} other {# queues}} · {agents, plural, one {# agent} other {# agents}} assigned · changes apply to the next call or chat",
+    "routingRules": "Routing rules",
+    "separator": ", ",
+    "loadError": "Couldn't load queues",
+    "noAccess": {
+      "title": "You don't have access to queues",
+      "body": "Ask an admin."
+    },
+    "membersOnly": {
+      "label": "Your team's queues",
+      "body": "You can change members. An admin changes rules and overflow."
+    },
+    "stats": {
+      "label": "Queues at a glance",
+      "total": "Total queues",
+      "totalNote": "{count, plural, one {across # team} other {across # teams}}",
+      "agents": "Agents in queues",
+      "agentsNote": "{count, plural, one {of # agent} other {of # agents}}",
+      "waiting": "Waiting now",
+      "longestWait": "longest wait {time}",
+      "noWait": "nobody is waiting",
+      "serviceLevel": "Service level today",
+      "serviceLevelNote": "answered in time",
+      "short": "Understaffed",
+      "shortNone": "every queue is covered",
+      "online": "Agents online",
+      "onlineNote": "of {count} in this queue",
+      "target": "target {value}",
+      "abandon": "Abandon rate",
+      "abandonNote": "last 7 days",
+      "avgWait": "Avg. wait",
+      "avgWaitNote": "answered calls"
+    },
+    "list": {
+      "title": "All queues",
+      "subtitle": "{count} shown · sorted by waiting now",
+      "search": "Search queues…",
+      "allTeams": "All teams",
+      "allChannels": "All channels",
+      "allStatuses": "All statuses",
+      "allStrategies": "All strategies",
+      "emptyTitle": "No queues yet",
+      "emptyBody": "Add one to route calls and chats to a team."
+    },
+    "columns": {
+      "name": "Queue",
+      "agents": "Agents",
+      "team": "Team",
+      "channels": "Channels",
+      "routing": "Strategy and overflow",
+      "status": "Status",
+      "waiting": "Waiting",
+      "serviceLevel": "SL met",
+      "longestWait": "Longest wait"
+    },
+    "channels": {
+      "voice": "Voice",
+      "whatsapp": "WhatsApp",
+      "webchat": "Web chat"
+    },
+    "strategies": {
+      "ringAll": "Ring all",
+      "roundRobin": "Round robin"
+    },
+    "strategyHints": {
+      "ringAll": "Ring all: every available agent rings at once",
+      "roundRobin": "Round robin: one agent after another, in turn"
+    },
+    "statuses": {
+      "healthy": "Healthy",
+      "fewAgents": "Few agents",
+      "understaffed": "Understaffed",
+      "paused": "Paused"
+    },
+    "states": {
+      "available": "Available",
+      "onCall": "On call",
+      "busy": "Busy",
+      "break": "Break",
+      "away": "Away",
+      "offline": "Offline"
+    },
+    "overflowTo": "then <bdi>{name}</bdi>",
+    "voicemail": "Voicemail",
+    "hours": "Hours",
+    "seconds": "{count, plural, =0 {None} one {# second} other {# seconds}}",
+    "agents": {
+      "open": "Add agents",
+      "title": "Add agents",
+      "body": "They join with priority P2. You can change it on the queue's page.",
+      "search": "Search a name or skill…",
+      "noResults": "No agent matches.",
+      "allIn": "Every agent is already in.",
+      "submit": "{count, plural, =0 {Add agents} one {Add # agent} other {Add # agents}}",
+      "done": "{count, plural, one {Agents added to <bdi>{name}</bdi>} other {Agents added to # queues}}"
+    },
+    "strategy": {
+      "open": "Change strategy",
+      "title": "{count, plural, one {Strategy of <bdi>{name}</bdi>} other {Strategy of # queues}}",
+      "body": "The change starts with the next call or chat.",
+      "submit": "Save",
+      "done": "{count, plural, one {Strategy changed for <bdi>{name}</bdi>} other {Strategy changed for # queues}}"
+    },
+    "overflow": {
+      "open": "Set overflow",
+      "title": "{count, plural, one {Overflow of <bdi>{name}</bdi>} other {Overflow of # queues}}",
+      "body": "Where a call goes when the wait gets too long.",
+      "submit": "Save",
+      "done": "{count, plural, one {Overflow changed for <bdi>{name}</bdi>} other {Overflow changed for # queues}}"
+    },
+    "pause": {
+      "open": "Pause",
+      "title": "{count, plural, one {Pause <bdi>{name}</bdi>?} other {Pause # queues?}}",
+      "body": "No new calls or chats enter it until you resume.",
+      "submit": "Pause",
+      "done": "{count, plural, one {<bdi>{name}</bdi> paused} other {# queues paused}}"
+    },
+    "resume": {
+      "open": "Resume",
+      "title": "{count, plural, one {Resume <bdi>{name}</bdi>?} other {Resume # queues?}}",
+      "body": "New calls and chats enter it again.",
+      "submit": "Resume",
+      "done": "{count, plural, one {<bdi>{name}</bdi> resumed} other {# queues resumed}}"
+    },
+    "add": {
+      "open": "Add queue",
+      "title": "Add a queue",
+      "body": "Add agents and set the other rules on the queue's page.",
+      "name": "Name",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "A queue already has this name.",
+      "channelRequired": "Pick at least one channel.",
+      "submit": "Add queue",
+      "done": "<bdi>{name}</bdi> added",
+      "doneBody": "Add agents so it can take calls.",
+      "openQueue": "Open queue"
+    },
+    "detail": {
+      "subtitle": "{team} · {count, plural, one {# agent} other {# agents}} · {channels} · open {hours}",
+      "test": "Test a route",
+      "discard": "Discard changes",
+      "save": "Save changes",
+      "saved": "Changes saved",
+      "savedBody": "They start with the next call or chat."
+    },
+    "notFound": {
+      "title": "Queue not found",
+      "body": "It may have been deleted, or it isn't in your team.",
+      "back": "Back to queues"
+    },
+    "members": {
+      "title": "Members",
+      "subtitle": "{count, plural, one {# agent} other {# agents}} · {online} online · highest priority gets the next call",
+      "agent": "Agent",
+      "priority": "Priority",
+      "priorityOf": "Priority of {name}",
+      "priorityValue": "P{value}",
+      "state": "Status",
+      "remove": "Remove",
+      "removeOf": "Remove {name}",
+      "empty": "No agents in this queue. Add some so it can take calls.",
+      "showAll": "{count, plural, one {Show # more agent} other {Show # more agents}}",
+      "showLess": "Show less"
+    },
+    "rules": {
+      "title": "Rules and overflow",
+      "subtitle": "How calls and chats are offered",
+      "adminOnly": "Admin can edit",
+      "strategy": "Strategy",
+      "ringTime": "Ring time per agent",
+      "wrapUpTime": "Wrap-up time",
+      "holdAudio": "Hold audio",
+      "maxWait": "Max wait before overflow",
+      "overflow": "Overflow to",
+      "ifNobodyOnline": "If nobody is online"
+    }
   }
 }

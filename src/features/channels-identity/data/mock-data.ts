@@ -14,7 +14,7 @@ export const channelHub: ChannelHubData = {
       kind: "voice",
       status: "healthy",
       connectable: false,
-      detail: { key: "voice", numbers: 3, flows: 2, uptime: 99.9 },
+      detail: { key: "voice", numbers: 8, flows: 6, uptime: 99.9 },
     },
     {
       kind: "whatsapp",

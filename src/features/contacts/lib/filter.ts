@@ -3,8 +3,6 @@ import type { Channel } from "@/features/chat-center";
 import { handlesOf } from "./contact";
 import type { BlockReason, BlockRecord, ContactRecord, Stage } from "./types";
 
-export const PAGE_SIZE = 10;
-
 /** null = no filter. These names are the page's URL parameters. */
 export interface ContactFilters {
   q: string;
@@ -64,24 +62,4 @@ export function filterBlocks(rows: BlockRow[], f: BlockFilters): BlockRow[] {
         (b.phone !== null && phoneMatches(b.phone, q)))
     );
   });
-}
-
-/** One page of a list. A page number past the end (a shared link, a deleted row) shows the last page. */
-export function paginate<T>(list: T[], page: number) {
-  const pageCount = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
-  const current = Math.min(Math.max(1, page), pageCount);
-  const start = (current - 1) * PAGE_SIZE;
-  const rows = list.slice(start, start + PAGE_SIZE);
-  return {
-    rows,
-    page: current,
-    pageCount,
-    from: rows.length ? start + 1 : 0,
-    to: start + rows.length,
-  };
-}
-
-/** Sorted distinct values for a filter menu. */
-export function valuesOf<T>(list: T[], pick: (item: T) => string | string[]): string[] {
-  return [...new Set(list.flatMap(pick))].filter(Boolean).sort((a, b) => a.localeCompare(b));
 }

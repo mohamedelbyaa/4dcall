@@ -59,7 +59,11 @@ export function DataTable<Row>({
     <Table aria-label={label}>
       <TableHeader className={cn(hideHeader && "sr-only")}>
         <TableRow className="hover:bg-transparent">
-          {selection && <TableHead>{selection.label}</TableHead>}
+          {selection && (
+            <TableHead>
+              <span className="sr-only">{selection.label}</span>
+            </TableHead>
+          )}
           {columns.map((c, i) => (
             <TableHead
               key={c.key}

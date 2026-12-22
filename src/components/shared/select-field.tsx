@@ -18,12 +18,14 @@ export function SelectField<T extends string>({
   options,
   onChange,
   error,
+  disabled,
 }: {
   label: ReactNode;
   value: T;
   options: { value: T; label: string }[];
   onChange: (value: T) => void;
   error?: string;
+  disabled?: boolean;
 }) {
   const id = useId();
   const dir = useDirection();
@@ -32,14 +34,15 @@ export function SelectField<T extends string>({
       <Label htmlFor={id} className="text-body-xxs leading-[1.6]">
         {label}
       </Label>
-      <Select value={value} onValueChange={(v) => onChange(v as T)}>
+      <Select value={value} onValueChange={(v) => onChange(v as T)} disabled={disabled}>
         <SelectTrigger
           id={id}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${id}-line` : undefined}
           className="w-full rounded-lg bg-page dark:bg-page"
         >
-          <SelectValue />
+          {/* The label itself, so it is there before the page hydrates. */}
+          <SelectValue>{options.find((o) => o.value === value)?.label}</SelectValue>
         </SelectTrigger>
         <SelectContent dir={dir} position="popper">
           {options.map((o) => (

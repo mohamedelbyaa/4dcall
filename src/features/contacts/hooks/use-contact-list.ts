@@ -8,9 +8,10 @@ import {
   useQueryStates,
 } from "nuqs";
 import { useEffect, useMemo } from "react";
+import { paginate } from "@/lib/list";
 import { channels } from "../lib/contact";
 import { useContactsStore, withBlockEdits, withEdits } from "../lib/contacts-store";
-import { blockRows, filterBlocks, filterContacts, paginate } from "../lib/filter";
+import { blockRows, filterBlocks, filterContacts } from "../lib/filter";
 import { blockReasons, stages, type ContactsData } from "../lib/types";
 import { useListQuery } from "./use-list-href";
 

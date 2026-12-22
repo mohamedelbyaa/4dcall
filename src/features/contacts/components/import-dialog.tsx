@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { useImport } from "../hooks/use-import";
 import { stageLookup, type ParsedFile } from "../lib/import";
 import { stages, type ContactRecord, type Stage } from "../lib/types";
-import { DialogActions, DialogButton, DialogError } from "./dialog-parts";
+import { DialogActions, DialogButton, DialogError } from "@/components/shared/dialog-parts";
 import { ImportReview } from "./import-review";
 
 /**

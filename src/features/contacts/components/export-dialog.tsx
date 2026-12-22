@@ -17,8 +17,8 @@ import {
 } from "../lib/export";
 import { channels } from "../lib/contact";
 import { stages, type ContactRecord } from "../lib/types";
-import { DialogActions, DialogButton } from "./dialog-parts";
-import { RadioField } from "./radio-field";
+import { DialogActions, DialogButton } from "@/components/shared/dialog-parts";
+import { RadioField } from "@/components/shared/radio-field";
 
 type Scope = "all" | "filtered" | "selected";
 

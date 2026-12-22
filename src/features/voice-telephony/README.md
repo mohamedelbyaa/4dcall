@@ -26,6 +26,20 @@ with a card above it for the current state. Figma: component set **Softphone v2*
 | Audio settings | `states/audio-settings.tsx` |
 | Leave during call | `states/leave-warning.tsx` |
 
+## Phone numbers (11.2) and queues (11.9)
+
+| Route | Code | Figma |
+|---|---|---|
+| `/channels/numbers` | `components/numbers/numbers-page.tsx`, `add-number-dialog.tsx` | MOD-03 page |
+| `/organization/queues` | `components/queues/queues-page.tsx`, `add-queue-dialog.tsx` (no design yet) | `627:52463` |
+| `/organization/queues/[id]` | `components/queues/queue-detail.tsx` | `627:52675` |
+
+- Both lists are `components/list-card.tsx`; filters and page live in the URL (`hooks/use-number-list.ts`, `hooks/use-queue-list.ts`).
+- Rules (status, filters, counts) are in `lib/numbers.ts` and `lib/queues.ts`, tested next to them. Strategies are only ring all and round robin (DEC-RT-003).
+- Pages read through `services/get-*.ts` and write through `services/numbers.ts` and `services/queues.ts`. Until there is an API, writes go to `lib/voice-store.ts` and last until the page is reloaded.
+- Access comes with the data: numbers `manage` / `view` / `none`, queues `manage` / `members` (a Supervisor's own team, rules read-only) / `none`. The real API must check it again on every write.
+- Coming soon: porting a number, routing rules, hours, test a route, call-flow builder.
+
 ## Mock first
 
 The telephony provider is not chosen yet (D-007), so calls are simulated:

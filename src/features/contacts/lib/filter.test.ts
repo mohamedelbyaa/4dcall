@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { blocks, contacts } from "../data/mock-data";
 import { noEdits, withBlockEdits, withEdits } from "./contacts-store";
-import { blockRows, filterBlocks, filterContacts, paginate } from "./filter";
+import { blockRows, filterBlocks, filterContacts } from "./filter";
 
 const none = { q: "", creator: null, company: null, stage: null, channel: null, tag: null };
 const names = (patch: Partial<Parameters<typeof filterContacts>[1]>) =>
@@ -34,16 +34,6 @@ describe("filterBlocks", () => {
     const all = { q: "", reason: null, by: null, channel: null };
     expect(filterBlocks(rows, { ...all, q: "059300" })).toHaveLength(1);
     expect(filterBlocks(rows, { ...all, reason: "spam" })).toHaveLength(2);
-  });
-});
-
-describe("paginate", () => {
-  const list = Array.from({ length: 26 }, (_, i) => i);
-  it("cuts the list and keeps the page inside it", () => {
-    expect(paginate(list, 1)).toMatchObject({ from: 1, to: 10, pageCount: 3 });
-    expect(paginate(list, 99)).toMatchObject({ page: 3, from: 21, to: 26 });
-    expect(paginate(list, -4).page).toBe(1);
-    expect(paginate([], 1)).toMatchObject({ rows: [], from: 0, to: 0, pageCount: 1 });
   });
 });
 

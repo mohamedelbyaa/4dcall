@@ -14,16 +14,17 @@ import {
 } from "@/features/chat-center";
 import { Link, useRouter } from "@/i18n/navigation";
 import { formatDate } from "@/lib/format";
+import { initialsOf } from "@/lib/initials";
 import { useContact } from "../hooks/use-contact";
 import { useListHref } from "../hooks/use-list-href";
-import { channels, handlesOf, initialsOf } from "../lib/contact";
+import { channels, handlesOf } from "../lib/contact";
 import { useContactsStore, withBlockEdits } from "../lib/contacts-store";
 import { blockRows } from "../lib/filter";
 import type { ContactRecord } from "../lib/types";
 import type { ContactProfileData } from "../services/get-contacts";
 import { ContactDialogs, type ContactDialog } from "./contact-dialogs";
 import { ContactMenu } from "./contact-menu";
-import { NoAccess } from "./no-access";
+import { NoAccess } from "@/components/shared/no-access";
 
 /** One customer (7.2): the Chat center's thread and customer sidebar, plus block and edit. */
 export function ContactProfile({ data }: { data: ContactProfileData }) {
@@ -41,7 +42,7 @@ export function ContactProfile({ data }: { data: ContactProfileData }) {
     [contact, created, data],
   );
 
-  if (!data.access.view) return <NoAccess />;
+  if (!data.access.view) return <NoAccess title={t("noAccess.title")} body={t("noAccess.body")} />;
   if (!contact || !conversation) {
     return (
       <EmptyState

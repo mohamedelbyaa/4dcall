@@ -3,12 +3,13 @@
 import { useTranslations } from "next-intl";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
 import { formatNumber, formatPercent } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { isLive } from "../lib/connections-store";
 import type { ChannelStatus, HubChannel } from "../lib/types";
 import { ChannelTile } from "./channel-icon";
-import { SoonButton } from "./soon-button";
+import { SoonButton } from "@/components/shared/soon-button";
 
 const badge = {
   healthy: "positive",
@@ -55,11 +56,17 @@ export function ChannelCard({
       {canManage && (
         <div className="mt-auto">
           {c.status === "later" ? (
-            <SoonButton variant="ghost" size="sm" className={action}>
+            <SoonButton soonLabel={t("soon")} variant="ghost" size="sm" className={action}>
               {t("actions.readPlan")}
             </SoonButton>
+          ) : c.kind === "voice" && live ? (
+            <Button asChild variant="outline" size="sm" className={action}>
+              <Link href="/channels/numbers">
+                {t("actions.manage")} <span className="sr-only">{t(`names.${c.kind}`)}</span>
+              </Link>
+            </Button>
           ) : c.status === "healthy" ? (
-            <SoonButton variant="outline" size="sm" className={action}>
+            <SoonButton soonLabel={t("soon")} variant="outline" size="sm" className={action}>
               {t("actions.manage")}
             </SoonButton>
           ) : c.connectable ? (
@@ -73,7 +80,7 @@ export function ChannelCard({
               <span className="sr-only">{t(`names.${c.kind}`)}</span>
             </Button>
           ) : (
-            <SoonButton variant="outline" size="sm" className={action}>
+            <SoonButton soonLabel={t("soon")} variant="outline" size="sm" className={action}>
               {t("actions.connect")}
             </SoonButton>
           )}

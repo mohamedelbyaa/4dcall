@@ -10,7 +10,7 @@ import type { BlockRow } from "../lib/filter";
 import type { ContactRecord } from "../lib/types";
 import { deleteContact, unblock } from "../services/contacts";
 import { BlockDialog } from "./block-dialog";
-import { ConfirmDialog } from "./confirm-dialog";
+import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { ContactFormDialog } from "./contact-form-dialog";
 
 export type ContactDialog =
@@ -86,6 +86,7 @@ export function ContactDialogs({
       const name = block.contact?.name ?? phone ?? "";
       return (
         <ConfirmDialog
+          cancelLabel={t("actions.cancel")}
           title={t.rich("unblock.title", { name, bdi })}
           body={phone ? t.rich("unblock.body", { phone, bdi }) : t("unblock.bodyNoPhone")}
           submitLabel={t("unblock.submit")}
@@ -103,6 +104,7 @@ export function ContactDialogs({
       const { contact } = dialog;
       return (
         <ConfirmDialog
+          cancelLabel={t("actions.cancel")}
           destructive
           title={t.rich("delete.title", { name: contact.name, bdi })}
           body={t("delete.body")}

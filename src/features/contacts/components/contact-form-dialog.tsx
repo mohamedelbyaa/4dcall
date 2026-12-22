@@ -10,8 +10,8 @@ import { Link } from "@/i18n/navigation";
 import { contactSchema, formValues, type ContactFormValues } from "../lib/contact-form";
 import { stages, type ContactInput, type ContactRecord } from "../lib/types";
 import { saveContact } from "../services/contacts";
-import { DialogActions, DialogButton, DialogError } from "./dialog-parts";
-import { SelectField } from "./select-field";
+import { DialogActions, DialogButton, DialogError } from "@/components/shared/dialog-parts";
+import { SelectField } from "@/components/shared/select-field";
 
 const errorKeys = [
   "nameRequired",

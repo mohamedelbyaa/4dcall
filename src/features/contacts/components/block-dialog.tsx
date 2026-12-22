@@ -13,9 +13,9 @@ import {
   type OnCall,
 } from "../lib/types";
 import { blockNumber } from "../services/contacts";
-import { DialogActions, DialogButton, DialogError } from "./dialog-parts";
-import { RadioField } from "./radio-field";
-import { SelectField } from "./select-field";
+import { DialogActions, DialogButton, DialogError } from "@/components/shared/dialog-parts";
+import { RadioField } from "@/components/shared/radio-field";
+import { SelectField } from "@/components/shared/select-field";
 
 const durations = ["forever", "7", "30"] as const;
 

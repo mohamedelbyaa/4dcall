@@ -12,8 +12,8 @@ import { isLive, useConnections, withConnections } from "../../lib/connections-s
 import type { ChannelHubData, HubChannel } from "../../lib/types";
 import { ChannelCard } from "../channel-card";
 import { ConnectDialog } from "../connect-dialog";
-import { NoAccess } from "../no-access";
-import { SoonButton } from "../soon-button";
+import { NoAccess } from "@/components/shared/no-access";
+import { SoonButton } from "@/components/shared/soon-button";
 import { HubStats } from "./hub-stats";
 
 /** 11.1 Channel hub (Figma 627:46144): headline numbers, connected channels, channels to add. */
@@ -21,7 +21,8 @@ export function ChannelHub({ data }: { data: ChannelHubData }) {
   const t = useTranslations("Channels");
   const connected = useConnections((s) => s.connected);
   const [connecting, setConnecting] = useState<HubChannel | null>(null);
-  if (data.access === "none") return <NoAccess />;
+  if (data.access === "none")
+    return <NoAccess title={t("noAccess.title")} body={t("noAccess.body")} />;
 
   const canManage = data.access === "manage";
   const channels = withConnections(data.channels, connected);
@@ -39,7 +40,7 @@ export function ChannelHub({ data }: { data: ChannelHubData }) {
         subtitle={t("hub.subtitle")}
         actions={
           <>
-            <SoonButton variant="outline" className="rounded-lg text-body-sm">
+            <SoonButton soonLabel={t("soon")} variant="outline" className="rounded-lg text-body-sm">
               {t("actions.analytics")}
             </SoonButton>
             {canManage && (

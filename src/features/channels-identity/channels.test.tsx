@@ -56,7 +56,7 @@ describe("channel pages", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("القنوات");
     cleanup();
     show(<ChannelHub data={channelHub} />);
-    expect(screen.getByText(/3 numbers · 2 call flows · .*99\.9%.* uptime/)).toBeInTheDocument();
+    expect(screen.getByText(/8 numbers · 6 call flows · .*99\.9%.* uptime/)).toBeInTheDocument();
   });
 
   it("hides every connect action from view-only users, and the pages from the rest", () => {

@@ -8,7 +8,7 @@ import { DirectionProvider } from "@/components/ui/direction";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import ar from "@/messages/ar.json";
 import en from "@/messages/en.json";
-import { ContactCrumbs } from "./components/contact-crumbs";
+import { ContactPageHeader } from "./components/contact-page-header";
 import { ContactProfile } from "./components/contact-profile";
 import { ContactsPage } from "./components/contacts-page";
 import { useListQuery } from "./hooks/use-list-href";
@@ -206,8 +206,9 @@ describe("contact profile", () => {
   it("links back to the list with its search, filters and page", async () => {
     show(<ContactsPage data={data} />, { search: "?q=example&channel=call&page=2" });
     cleanup();
-    show(<ContactCrumbs data={await getContact("ct-11")} />);
+    show(<ContactPageHeader data={await getContact("ct-11")} />);
     const href = screen.getByRole("link", { name: "Contacts" }).getAttribute("href")!;
+    expect(screen.getByRole("link", { name: "Back to Contacts" })).toHaveAttribute("href", href);
     const url = new URL(href, "http://x");
     expect(url.pathname).toBe("/contacts");
     expect(Object.fromEntries(url.searchParams)).toEqual({

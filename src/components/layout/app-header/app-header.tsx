@@ -1,30 +1,57 @@
-import { ArrowRight2, MessageQuestion, Notification } from "@/components/icons";
+import { ArrowLeft, ArrowRight2, MessageQuestion, Notification } from "@/components/icons";
 import { useTranslations } from "next-intl";
-import type { ReactNode } from "react";
 import { SearchInput } from "@/components/shared/search-input";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
+import { Link } from "@/i18n/navigation";
+import { cn } from "@/lib/utils";
 import { LocaleSwitch } from "./locale-switch";
 
 export function AppHeader({
   section,
-  children,
+  parent,
 }: {
-  /** Name of the page. */
+  /** Name of the page. Missing while it loads. */
   section?: string;
-  /** Breadcrumb links instead of `section`, for a page inside another one. */
-  children?: ReactNode;
+  /** For a page inside another one: the page that the back button and the breadcrumb open. */
+  parent?: { label: string; href: string };
 }) {
   const t = useTranslations("Shell");
+  const separator = <ArrowRight2 className="size-3.5 shrink-0 text-text-subtle rtl:rotate-180" />;
 
   return (
     <header className="sticky top-0 z-20 bg-page/80 px-6 backdrop-blur-md">
       <div className="flex h-header items-center gap-4">
         <nav aria-label={t("breadcrumb")} className="flex min-w-0 items-center gap-2 text-sm">
-          <span className="truncate text-text-muted">{t("orgName")}</span>
-          <ArrowRight2 className="size-3.5 text-text-subtle rtl:rotate-180" />
-          {children ?? <span className="truncate font-medium text-text-strong">{section}</span>}
+          {parent && (
+            <Button asChild variant="quiet" size="icon" className="-ms-2 shrink-0">
+              <Link href={parent.href} aria-label={t("backTo", { page: parent.label })}>
+                <ArrowLeft className="size-[18px] rtl:rotate-180" />
+              </Link>
+            </Button>
+          )}
+          {/* On a phone there is room for the back button and the page name only. */}
+          <div className={cn("flex min-w-0 items-center gap-2", parent && "max-md:hidden")}>
+            <span className="truncate text-text-muted">{t("orgName")}</span>
+            {separator}
+            {parent && (
+              <>
+                <Link
+                  href={parent.href}
+                  className="shrink-0 rounded-sm text-text-muted outline-none hover:text-text-strong hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  {parent.label}
+                </Link>
+                {section && separator}
+              </>
+            )}
+          </div>
+          {section && (
+            <bdi aria-current="page" className="truncate font-medium text-text-strong">
+              {section}
+            </bdi>
+          )}
         </nav>
 
         <div className="ms-auto flex items-center gap-1.5">

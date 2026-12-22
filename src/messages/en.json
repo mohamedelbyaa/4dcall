@@ -10,6 +10,7 @@
   "Shell": {
     "orgName": "Northstar Services",
     "breadcrumb": "Breadcrumb",
+    "backTo": "Back to {page}",
     "search": "Search or jump to…",
     "help": "Help center",
     "notifications": "Notifications",
@@ -629,7 +630,6 @@
     },
     "add": {
       "title": "Add a channel",
-      "breadcrumb": "Channels / Add a channel",
       "subtitle": "Every channel you connect lands in the same Chat center, on the same contact",
       "pick": "Pick a channel",
       "pickNote": "What it needs before it can go live"

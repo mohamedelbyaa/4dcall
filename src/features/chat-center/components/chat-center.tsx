@@ -49,7 +49,7 @@ export function ChatCenter() {
   const selected = all.find((c) => c.id === selectedId) ?? null;
 
   return (
-    <div className="grid min-h-0 flex-1 grid-cols-[290px_minmax(0,1fr)_348px] grid-rows-[minmax(0,1fr)] gap-1.5">
+    <div className="grid min-h-0 flex-1 grid-cols-[290px_minmax(0,1fr)_334px] grid-rows-[minmax(0,1fr)] gap-1.5">
       <ConversationList
         conversations={visible}
         openCount={openCount}

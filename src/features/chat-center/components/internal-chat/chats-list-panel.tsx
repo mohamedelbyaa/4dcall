@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { Add, EyeSlash } from "@/components/icons";
 import { useInternal } from "../../lib/internal-store";
 import { InternalChatRow } from "./internal-chat-row";
-import { PanelShell } from "./panel-shell";
+import { PanelDragHandle, PanelShell } from "./panel-shell";
 
 /** All internal chats of this conversation (Figma IC4, 674:22680), plus "New internal chat". */
 export function ChatsListPanel() {
@@ -20,6 +20,7 @@ export function ChatsListPanel() {
         <h2 className="min-w-0 flex-1 font-sans text-base font-semibold text-text-strong">
           {t("chats")}
         </h2>
+        <PanelDragHandle />
         <button
           type="button"
           aria-label={t("close")}

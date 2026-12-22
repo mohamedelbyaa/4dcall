@@ -29,7 +29,13 @@ interface InternalState {
   /** Note the agent is replying to (shows "Replying to …" in the composer). */
   replyTo: { conversationId: string; noteId: string } | null;
   lastReply: ChatReplyEvent | null;
+  /** Where the agent dragged the internal chat panel, as an offset from its spot over the sidebar. null = docked. */
+  panelOffset: { x: number; y: number } | null;
+  /** Size the agent gave the panel by dragging its edges. null = default size. */
+  panelSize: { width: number; height: number } | null;
 
+  setPanelOffset: (offset: { x: number; y: number } | null) => void;
+  setPanelSize: (size: { width: number; height: number } | null) => void;
   setComposerMode: (mode: ComposerMode) => void;
   openPanel: (panel: InternalPanel) => void;
   startReply: (conversationId: string, noteId: string) => void;
@@ -107,6 +113,11 @@ export const useInternal = create<InternalState>((set, get) => {
     composerMode: "reply",
     replyTo: null,
     lastReply: null,
+    panelOffset: null,
+    panelSize: null,
+
+    setPanelOffset: (panelOffset) => set({ panelOffset }),
+    setPanelSize: (panelSize) => set({ panelSize }),
 
     setComposerMode: (composerMode) =>
       set((s) => ({ composerMode, replyTo: composerMode === "note" ? s.replyTo : null })),

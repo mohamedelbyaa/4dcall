@@ -44,7 +44,7 @@ export function ListFilters({
         >
           <SelectTrigger
             aria-label={t("list.status")}
-            className="h-10! w-full gap-1 rounded-xl border-line bg-surface-raised ps-4 pe-3 text-text-strong *:data-[slot=select-value]:line-clamp-none"
+            className="h-10! w-full gap-1 rounded-xl border-line bg-surface-raised ps-3 pe-3 text-[13px] text-text-muted transition-colors hover:bg-surface-muted *:data-[slot=select-value]:line-clamp-none [&>svg]:size-3 [&>svg]:opacity-100"
           >
             <SelectValue />
           </SelectTrigger>

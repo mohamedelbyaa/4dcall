@@ -18,7 +18,7 @@ export interface ConversationListProps {
 }
 
 /**
- * Left sidebar of the Chat center (Figma "Sidebar", 2408:78236): header with open count,
+ * Left sidebar of the Chat center (Figma "Sidebar", 2490:221880): header with open count,
  * channel views, search, status filter and the rows. Data and filter state come from the parent.
  */
 export function ConversationList({
@@ -37,9 +37,9 @@ export function ConversationList({
       aria-label={t("list.title")}
       className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >
-      <div className="px-4 py-4">
+      <div className="px-4 pt-4 pb-2">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-semibold">{t("list.title")}</h2>
+          <h2 className="text-base leading-none font-semibold">{t("list.title")}</h2>
           <span className="rounded-full bg-surface-muted px-2.5 py-1 text-xs font-semibold text-text-muted">
             {t("list.open", { count: openCount })}
           </span>

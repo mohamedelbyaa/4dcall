@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState, type KeyboardEvent } from "react";
+import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { currentUserId, teammates } from "../../data/mock-data";
 import { activeMentionQuery, insertMention, matchTeammates } from "../../lib/mentions";
 import type { Teammate } from "../../lib/types";
@@ -8,11 +8,21 @@ import type { Teammate } from "../../lib/types";
 /**
  * Text box with @mention support: typing "@" (or the @ button) opens the picker,
  * arrows move, Enter or Tab picks, Escape closes.
+ * With maxHeight, a text area grows with its text up to that height, then scrolls.
  */
-export function useMentionInput<T extends HTMLTextAreaElement | HTMLInputElement>() {
+export function useMentionInput<T extends HTMLTextAreaElement | HTMLInputElement>({
+  maxHeight,
+}: { maxHeight?: number } = {}) {
   const ref = useRef<T>(null);
   const listId = useId();
   const [value, setValue] = useState("");
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    if (!el || !maxHeight) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, maxHeight)}px`;
+  }, [value, maxHeight]);
   const [query, setQuery] = useState<{ start: number; query: string } | null>(null);
   const [active, setActive] = useState(0);
 
@@ -52,6 +62,19 @@ export function useMentionInput<T extends HTMLTextAreaElement | HTMLInputElement
     requestAnimationFrame(() => {
       el.focus();
       el.setSelectionRange(nextCaret, nextCaret);
+    });
+  };
+
+  /** Put text (e.g. an emoji) at the caret and keep typing after it. */
+  const insertText = (insert: string) => {
+    const el = ref.current;
+    const caret = el?.selectionStart ?? value.length;
+    const text = value.slice(0, caret) + insert + value.slice(caret);
+    const next = caret + insert.length;
+    setValue(text);
+    requestAnimationFrame(() => {
+      el?.focus();
+      el?.setSelectionRange(next, next);
     });
   };
 
@@ -108,6 +131,7 @@ export function useMentionInput<T extends HTMLTextAreaElement | HTMLInputElement
     inputProps,
     onKeyDown,
     openPicker,
+    insertText,
     picker: { id: listId, open, options, active, pick, setActive },
   };
 }

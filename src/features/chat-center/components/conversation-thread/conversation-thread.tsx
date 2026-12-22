@@ -48,7 +48,7 @@ export function ConversationThread({
 
       <ol ref={listRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto p-5">
         {messages.length === 0 && channelFilter ? (
-          <li className="m-auto text-sm text-text-muted">
+          <li className="m-auto text-[13px] text-text-muted">
             {t("thread.emptyChannel", { channel: t(`contact.channel.${channelFilter}`) })}
           </li>
         ) : (

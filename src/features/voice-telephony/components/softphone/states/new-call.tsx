@@ -19,7 +19,6 @@ import {
   DropdownMenuRadioItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import { formatDuration } from "@/lib/format";
@@ -27,12 +26,13 @@ import { callerLines, contacts, outboundCall, recentCalls } from "../../../data/
 import { timestamp } from "../../../lib/format";
 import { contactForNumber, partyLabel, searchContacts, toE164 } from "../../../lib/party";
 import { useDispatch, useSoftphone } from "../../../lib/store";
-import type { NewCallTab, Party, RecentCall, View } from "../../../lib/types";
+import type { Party, RecentCall, View } from "../../../lib/types";
 import { ActionButton } from "../action-button";
 import { RowAvatar } from "../caller-avatar";
 import { CardShell, CardTitleRow } from "../card-shell";
 import { KeypadGrid } from "../keypad-grid";
 import { RoundIconButton } from "../round-icon-button";
+import { SegmentedTabs } from "../segmented-tabs";
 
 type NewCallView = Extract<View, { kind: "newCall" }>;
 
@@ -96,26 +96,17 @@ export function NewCallCard({ view }: { view: NewCallView }) {
           className={cn(view.tab === "keypad" && view.query && "font-heading text-h8")}
         />
 
-        <Tabs
+        <SegmentedTabs
           value={view.tab}
-          onValueChange={(tab) => {
+          onChange={(tab) => {
             setPicked(null);
-            dispatch({ type: "setTab", tab: tab as NewCallTab });
+            dispatch({ type: "setTab", tab });
           }}
-          className="w-full"
-        >
-          <TabsList className="h-10 w-full rounded-[10px] bg-page p-1">
-            {(["recent", "contacts", "keypad"] as const).map((tab) => (
-              <TabsTrigger
-                key={tab}
-                value={tab}
-                className="rounded-lg text-xs data-[state=active]:bg-surface-muted"
-              >
-                {t(`newCall.tabs.${tab}`)}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
+          options={(["recent", "contacts", "keypad"] as const).map((tab) => ({
+            value: tab,
+            label: t(`newCall.tabs.${tab}`),
+          }))}
+        />
 
         {view.tab === "recent" && (
           <ul className="flex w-full flex-col gap-0.5" aria-label={t("newCall.tabs.recent")}>

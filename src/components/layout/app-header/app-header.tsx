@@ -2,6 +2,7 @@ import { ArrowRight2, MessageQuestion, Notification } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { SearchInput } from "@/components/shared/search-input";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
+import { Button } from "@/components/ui/button";
 import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { LocaleSwitch } from "./locale-switch";
 
@@ -28,21 +29,13 @@ export function AppHeader({ section }: { section: string }) {
               </kbd>
             }
           />
-          <button
-            type="button"
-            aria-label={t("help")}
-            className="inline-flex size-9 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-strong"
-          >
+          <Button variant="quiet" size="icon" aria-label={t("help")}>
             <MessageQuestion className="size-[18px]" />
-          </button>
-          <button
-            type="button"
-            aria-label={t("notifications")}
-            className="relative inline-flex size-9 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-strong"
-          >
+          </Button>
+          <Button variant="quiet" size="icon" aria-label={t("notifications")} className="relative">
             <Notification className="size-[18px]" />
             <span className="absolute end-2 top-2 size-1.5 rounded-full bg-negative-line ring-2 ring-page" />
-          </button>
+          </Button>
           <ThemeToggle />
           <LocaleSwitch />
           <span className="mx-1 h-7 w-px bg-line" />

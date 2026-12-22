@@ -8,6 +8,7 @@ Route: `/chat` (screens 4.1–4.3). Figma: "4.1–4.3 Chat center 1 — hi-fi" (
 | components/conversation-list/ | Left sidebar: views, search, status, rows | Sidebar 2408:78236 |
 | components/conversation-thread/ | Middle: header, messages, call card, composer | 2399:55584 |
 | components/contact-sidebar/ | Right sidebar: customer, channels, tickets, details, notes… | Sidebar 2406:65508 |
+| components/message-field.tsx | Text field with @mention and send, shared by the composer and the internal chat panel | 2492:222970 |
 | components/internal-notes/ | Flow 05: internal note card + replies, pinned note, @mention picker | IN3 672:21492, picker 672:21465 |
 | components/internal-chat/ | Flow 05: chat card in thread, chat panel + chats list over the customer sidebar, reply toast | IC1–IC5 674:20288… |
 | data/mock-data.ts | Mock conversations, customer data, teammates, internal chats | |

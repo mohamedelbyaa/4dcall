@@ -7,6 +7,7 @@ Product-level pieces used by more than one feature. Primitives (button, badge, a
 | `search-input.tsx` | Every search field. `variant="filled"` inside floating cards |
 | `empty-state.tsx` → `EmptyState` | Empty panel or page: icon, title, help line, action |
 | `empty-state.tsx` → `EmptyLine` | Empty list inside a card |
+| `../ui/button.tsx` → `variant="quiet" size="icon"` | Icon-only buttons of the app header |
 | `../ui/count-badge.tsx` | Unread and missed counters |
 | `../ui/initials-avatar.tsx` | Initials circle for customers and team members |
 

@@ -3,6 +3,8 @@
 import { useTranslations } from "next-intl";
 import { MessageText, More } from "@/components/icons";
 import { Button } from "@/components/ui/button";
+import { CountBadge } from "@/components/ui/count-badge";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { formatPhone } from "@/lib/phone";
 import { useConversationChats, useInternal } from "../../lib/internal-store";
 import type { Conversation } from "../../lib/types";
@@ -16,9 +18,7 @@ export function ThreadHeader({ conversation: c }: { conversation: Conversation }
   const openPanel = useInternal((s) => s.openPanel);
   return (
     <header className="flex items-center gap-3 border-b border-line p-4">
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-avatar-text">
-        {c.initials}
-      </span>
+      <InitialsAvatar initials={c.initials} />
       <div className="min-w-0 flex-1">
         <h2 className="truncate font-sans text-base font-semibold">{c.name}</h2>
         <p className="flex items-center gap-1.5 truncate text-[11px] text-text-muted">
@@ -39,14 +39,7 @@ export function ThreadHeader({ conversation: c }: { conversation: Conversation }
         >
           <MessageText className="size-4" />
           {t("internal.button")}
-          {unread > 0 && (
-            <span
-              aria-label={t("internal.unread", { count: unread })}
-              className="flex size-[18px] items-center justify-center rounded-full bg-unread text-[11px] font-medium text-white"
-            >
-              {unread}
-            </span>
-          )}
+          <CountBadge count={unread} label={t("internal.unread", { count: unread })} />
         </Button>
         <Button
           variant="outline"

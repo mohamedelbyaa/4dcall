@@ -7,11 +7,13 @@ export function formatNumber(n: number): string {
   return numberFormat.format(n);
 }
 
-/** 38 → "00:38", 75 → "01:15". */
+/** m:ss, with hours when needed: 38 → "0:38", 3725 → "1:02:05" (docs/09_metric_definitions.md). */
 export function formatDuration(totalSec: number): string {
-  const m = Math.floor(totalSec / 60);
-  const s = Math.floor(totalSec % 60);
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  const s = Math.max(0, Math.floor(totalSec));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = String(s % 60).padStart(2, "0");
+  return h > 0 ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
 }
 
 /**
@@ -44,8 +46,7 @@ export function formatTime(iso: string, timeZone: string): string {
 
 /** Calendar days between two instants in a time zone: 0 = same day, 1 = yesterday. */
 export function daysAgo(iso: string, now: Date, timeZone: string): number {
-  const day = (d: Date) =>
-    Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone }).format(d)); // YYYY-MM-DD
+  const day = (d: Date) => Date.parse(new Intl.DateTimeFormat("en-CA", { timeZone }).format(d)); // YYYY-MM-DD
   return Math.round((day(now) - day(new Date(iso))) / 86_400_000);
 }
 

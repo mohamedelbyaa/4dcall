@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { ArrowRight2 } from "@/components/icons";
+import { EmptyLine } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -26,7 +27,12 @@ export function QueuesCard({ queues, className }: { queues: QueueRow[]; classNam
       title={t("title")}
       subtitle={t("subtitle")}
       action={
-        <Button asChild variant="ghost" size="sm" className="text-mini font-semibold text-text-muted">
+        <Button
+          asChild
+          variant="ghost"
+          size="sm"
+          className="text-mini font-semibold text-text-muted"
+        >
           <Link href="/live">
             {t("link")}
             <ArrowRight2 className="size-3.5 rtl:rotate-180" />
@@ -35,12 +41,14 @@ export function QueuesCard({ queues, className }: { queues: QueueRow[]; classNam
       }
     >
       {queues.length === 0 ? (
-        <p className="py-6 text-center text-mini text-text-muted">{t("empty")}</p>
+        <EmptyLine>{t("empty")}</EmptyLine>
       ) : (
         <Table className="text-sm">
           <TableHeader>
             <TableRow className="border-y border-line bg-surface-muted hover:bg-surface-muted">
-              <TableHead className="ps-3 font-normal text-text-muted">{t("columns.queue")}</TableHead>
+              <TableHead className="ps-3 font-normal text-text-muted">
+                {t("columns.queue")}
+              </TableHead>
               <TableHead className={cn(num, "font-normal")}>{t("columns.available")}</TableHead>
               <TableHead className={cn(num, "font-normal")}>{t("columns.waiting")}</TableHead>
               <TableHead className={cn(num, "font-normal")}>{t("columns.avgWait")}</TableHead>

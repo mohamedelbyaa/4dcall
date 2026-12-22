@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import type { ComponentProps } from "react";
 import { Call, More } from "@/components/icons";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { useStartCall } from "@/features/voice-telephony";
 import { formatPhone } from "@/lib/phone";
 import type { Contact } from "../../lib/types";
@@ -13,9 +14,7 @@ export function ContactHeader({ contact }: { contact: Contact }) {
   const startCall = useStartCall();
   return (
     <div className="flex flex-col items-center px-6 pt-6 text-center">
-      <span className="flex size-16 items-center justify-center rounded-full bg-surface-muted text-lg font-semibold text-avatar-text">
-        {contact.initials}
-      </span>
+      <InitialsAvatar initials={contact.initials} size="lg" />
       <h2 className="pt-4 text-xl font-semibold">{contact.name}</h2>
       <p className="pt-1 text-sm text-text-strong">
         <bdi>{contact.role}</bdi> ·<br />

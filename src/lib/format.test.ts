@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { daysAgo, formatDate, formatDuration, formatNumber, formatPercent, formatTime } from "./format";
+import {
+  daysAgo,
+  formatDate,
+  formatDuration,
+  formatNumber,
+  formatPercent,
+  formatTime,
+} from "./format";
 
 const TZ = "Asia/Riyadh";
 
@@ -9,9 +16,11 @@ describe("format", () => {
     expect(formatDate("2026-12-01", "ar", TZ)).toMatch(/^1 /);
   });
 
-  it("formats durations as mm:ss", () => {
-    expect(formatDuration(38)).toBe("00:38");
-    expect(formatDuration(75)).toBe("01:15");
+  it("formats durations as m:ss, with hours when needed", () => {
+    expect(formatDuration(38)).toBe("0:38");
+    expect(formatDuration(75)).toBe("1:15");
+    expect(formatDuration(3725)).toBe("1:02:05");
+    expect(formatDuration(-3)).toBe("0:00");
   });
 
   it("formats time in the organization's time zone", () => {

@@ -3,8 +3,9 @@
 import { useTranslations } from "next-intl";
 import { Call } from "@/components/icons";
 import { formatPhone } from "@/lib/phone";
+import { formatDuration } from "@/lib/format";
 import { RING_TIMEOUT_SEC } from "../../../lib/machine";
-import { formatDuration, secondsSince } from "../../../lib/format";
+import { secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import type { View } from "../../../lib/types";

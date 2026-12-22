@@ -18,8 +18,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Link } from "@/i18n/navigation";
+import { formatDuration } from "@/lib/format";
 import { HOLD_WARNING_SEC } from "../../../lib/machine";
-import { formatClock, formatDuration, secondsSince } from "../../../lib/format";
+import { formatClock, secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import type { View } from "../../../lib/types";

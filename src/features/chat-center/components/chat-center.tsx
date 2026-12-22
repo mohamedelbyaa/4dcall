@@ -1,6 +1,7 @@
 "use client";
 
 import { Messages2 } from "@/components/icons";
+import { EmptyState } from "@/components/shared/empty-state";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { Toaster } from "sonner";
@@ -82,11 +83,12 @@ export function ChatCenter() {
           </div>
         </>
       ) : (
-        <div className="col-span-2 flex flex-col items-center justify-center gap-2 rounded-[20px] bg-surface p-8 text-center">
-          <Messages2 className="size-6 text-text-muted" />
-          <p className="text-sm font-medium text-text-strong">{t("thread.noneTitle")}</p>
-          <p className="text-xs text-text-muted">{t("thread.noneBody")}</p>
-        </div>
+        <EmptyState
+          icon={Messages2}
+          title={t("thread.noneTitle")}
+          description={t("thread.noneBody")}
+          className="col-span-2 rounded-[20px] bg-surface"
+        />
       )}
       {/* Over the customer sidebar, which is on the left in Arabic. */}
       <Toaster

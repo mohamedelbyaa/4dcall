@@ -1,4 +1,5 @@
 import { useTranslations } from "next-intl";
+import { EmptyLine } from "@/components/shared/empty-state";
 import { daysAgo, formatDate, formatTime } from "@/lib/format";
 import type { AdminActivity } from "../../lib/types";
 import { CardLink, DividedList, HomeCard } from "./home-card";
@@ -32,7 +33,7 @@ export function AdminActivityCard({
       action={<CardLink href="/organization">{t("link")}</CardLink>}
     >
       {activity.length === 0 ? (
-        <p className="py-6 text-center text-mini text-text-muted">{t("empty")}</p>
+        <EmptyLine>{t("empty")}</EmptyLine>
       ) : (
         <DividedList>
           {activity.map((a) => {

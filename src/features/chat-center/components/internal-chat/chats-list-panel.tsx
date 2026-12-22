@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Add, EyeSlash } from "@/components/icons";
+import { EmptyLine } from "@/components/shared/empty-state";
 import { useConversationChats, useInternal } from "../../lib/internal-store";
 import { InternalChatRow } from "./internal-chat-row";
 import { PanelDragHandle, PanelShell } from "./panel-shell";
@@ -31,9 +32,7 @@ export function ChatsListPanel({ conversationId }: { conversationId: string }) {
         </button>
       </header>
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
-        {chats.length === 0 && (
-          <p className="py-4 text-center text-xs text-text-muted">{t("noChats")}</p>
-        )}
+        {chats.length === 0 && <EmptyLine>{t("noChats")}</EmptyLine>}
         {chats.map((c) => (
           <InternalChatRow
             key={c.id}

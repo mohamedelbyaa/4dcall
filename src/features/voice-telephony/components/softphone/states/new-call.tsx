@@ -8,9 +8,10 @@ import {
   CallIncoming,
   CallOutgoing,
   CallRemove,
-  SearchNormal1,
   type AppIcon,
 } from "@/components/icons";
+import { EmptyLine } from "@/components/shared/empty-state";
+import { SearchInput } from "@/components/shared/search-input";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,8 +22,9 @@ import {
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
+import { formatDuration } from "@/lib/format";
 import { callerLines, contacts, outboundCall, recentCalls } from "../../../data/mock-data";
-import { formatDuration, timestamp } from "../../../lib/format";
+import { timestamp } from "../../../lib/format";
 import { contactForNumber, partyLabel, searchContacts, toE164 } from "../../../lib/party";
 import { useDispatch, useSoftphone } from "../../../lib/store";
 import type { NewCallTab, Party, RecentCall, View } from "../../../lib/types";
@@ -81,25 +83,18 @@ export function NewCallCard({ view }: { view: NewCallView }) {
           if (target && !offline) dial(target);
         }}
       >
-        <label className="relative w-full">
-          <span className="sr-only">{t("newCall.search")}</span>
-          <SearchNormal1 className="pointer-events-none absolute start-3 top-1/2 size-3.5 -translate-y-1/2 text-text-muted" />
-          <input
-            type="search"
-            autoFocus
-            inputMode={view.tab === "keypad" ? "tel" : "text"}
-            value={view.query}
-            onChange={(e) => {
-              setPicked(null);
-              dispatch({ type: "setQuery", query: e.target.value });
-            }}
-            placeholder={t("newCall.search")}
-            className={cn(
-              "h-10 w-full rounded-[10px] bg-page ps-8 pe-3 text-body-xxs text-text-strong outline-none placeholder:text-text-muted focus-visible:ring-1 focus-visible:ring-ring/40",
-              view.tab === "keypad" && view.query && "font-heading text-h8",
-            )}
-          />
-        </label>
+        <SearchInput
+          variant="filled"
+          label={t("newCall.search")}
+          autoFocus
+          inputMode={view.tab === "keypad" ? "tel" : "text"}
+          value={view.query}
+          onChange={(e) => {
+            setPicked(null);
+            dispatch({ type: "setQuery", query: e.target.value });
+          }}
+          className={cn(view.tab === "keypad" && view.query && "font-heading text-h8")}
+        />
 
         <Tabs
           value={view.tab}
@@ -156,10 +151,12 @@ export function NewCallCard({ view }: { view: NewCallView }) {
               />
             ))}
             {contactsFound.length === 0 && (
-              <li className="py-4 text-center text-xs text-text-muted">
-                {typedNumber
-                  ? t("newCall.callNumber", { number: formatPhone(typedNumber) })
-                  : t("newCall.noMatch")}
+              <li>
+                <EmptyLine>
+                  {typedNumber
+                    ? t("newCall.callNumber", { number: formatPhone(typedNumber) })
+                    : t("newCall.noMatch")}
+                </EmptyLine>
               </li>
             )}
           </ul>

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Call } from "@/components/icons";
+import { CountBadge } from "@/components/ui/count-badge";
 import { cn } from "@/lib/utils";
 import type { AgentStatus } from "../../lib/types";
 
@@ -54,14 +55,12 @@ export function CallButton({
         )}
         aria-hidden="true"
       />
-      {missed > 0 && (
-        <span
-          className="absolute end-0 top-0 flex size-5 items-center justify-center rounded-full border-2 border-page bg-unread text-[10px] font-semibold text-white tabular-nums"
-          aria-hidden="true"
-        >
-          {missed > 9 ? "9+" : missed}
-        </span>
-      )}
+      <CountBadge
+        size="md"
+        count={missed}
+        max={9}
+        className="absolute end-0 top-0 border-2 border-page px-0.5 text-[10px]"
+      />
     </button>
   );
 }

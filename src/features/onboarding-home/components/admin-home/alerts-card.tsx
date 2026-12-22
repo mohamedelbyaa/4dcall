@@ -1,5 +1,6 @@
 import { useTranslations } from "next-intl";
 import { CloudCross, Warning2 } from "@/components/icons";
+import { EmptyLine } from "@/components/shared/empty-state";
 import { Link } from "@/i18n/navigation";
 import { formatNumber } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
@@ -16,7 +17,13 @@ const tone = {
  * Things that need an admin now (Figma "Operational alerts"). Each alert links
  * straight to the fix (MOD-12 §4).
  */
-export function AlertsCard({ alerts, className }: { alerts: OperationalAlert[]; className?: string }) {
+export function AlertsCard({
+  alerts,
+  className,
+}: {
+  alerts: OperationalAlert[];
+  className?: string;
+}) {
   const t = useTranslations("Home.alerts");
   return (
     <HomeCard
@@ -32,7 +39,7 @@ export function AlertsCard({ alerts, className }: { alerts: OperationalAlert[]; 
       }
     >
       {alerts.length === 0 ? (
-        <p className="py-6 text-center text-mini text-text-muted">{t("empty")}</p>
+        <EmptyLine>{t("empty")}</EmptyLine>
       ) : (
         <ul className="flex flex-col gap-3">
           {alerts.map((a) => {

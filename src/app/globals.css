@@ -265,6 +265,9 @@
 
 @utility bg-brand {
   background-image: var(--brand-gradient);
+  /* Paint under a transparent border too; otherwise the gradient tiles there
+     and leaves a dark seam on one side and a bright one on the other. */
+  background-origin: border-box;
 }
 
 /* Iconsax draws 1.5px strokes on a 24px grid. Scaled down to 16px they become

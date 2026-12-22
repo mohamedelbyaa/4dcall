@@ -48,14 +48,16 @@ export function ChannelsSection({
           );
           if (!handle) {
             return (
-              <li key={ch} className="flex items-center gap-3 px-2">
+              // Same box as a connected row (1px border + p-1 ps-2) so rows line up.
+              <li key={ch} className="flex items-center gap-3 border border-transparent p-1 ps-2">
                 {label}
                 <button
                   type="button"
-                  className="inline-flex h-7 items-center gap-1 rounded-full border border-line px-2 text-[13px] text-text-muted hover:bg-surface-muted"
+                  title={t("addConnection")}
+                  className="inline-flex h-7 min-w-0 items-center gap-1 rounded-full border border-line px-2 text-[13px] whitespace-nowrap text-text-muted transition-colors hover:bg-surface-muted"
                 >
-                  <Add className="size-4" />
-                  {t("addConnection")}
+                  <Add className="size-4 shrink-0" />
+                  <span className="truncate">{t("addConnection")}</span>
                 </button>
               </li>
             );

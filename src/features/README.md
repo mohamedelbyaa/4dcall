@@ -15,6 +15,7 @@ features/<module>/
       <piece>.tsx       its smaller pieces (row, bubble, section, ...)
       index.ts
   data/                 mock data (replaced by the API later)
+  hooks/                the module's React hooks, when it has any (use-*.ts)
   lib/                  types, filters and other logic + their tests
 ```
 

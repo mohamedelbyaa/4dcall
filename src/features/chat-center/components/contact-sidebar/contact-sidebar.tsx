@@ -23,7 +23,8 @@ import { TicketsSection } from "./tickets-section";
 export interface ContactSidebarProps {
   contact: Contact;
   tickets: ContactTicket[];
-  internalChats: InternalChat[];
+  /** For the static internal chat section; not needed with internalChatSlot. */
+  internalChats?: InternalChat[];
   notes: ContactNote[];
   activity: ContactActivity[];
   /** Channel whose messages the thread is showing (highlighted). */
@@ -41,7 +42,7 @@ export interface ContactSidebarProps {
 export function ContactSidebar({
   contact,
   tickets,
-  internalChats,
+  internalChats = [],
   notes,
   activity,
   selectedChannel = null,

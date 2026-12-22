@@ -47,7 +47,7 @@ export function TransferPanel({ view, now }: { view: ActiveView; now: number }) 
           className="h-10 w-full rounded-[10px] bg-page ps-8 pe-3 text-body-xxs text-text-strong outline-none placeholder:text-text-muted focus-visible:ring-2 focus-visible:ring-ring/40"
         />
       </label>
-      <ul role="listbox" aria-label={t("transfer.title")} className="flex w-full flex-col gap-1">
+      <ul aria-label={t("transfer.title")} className="flex w-full flex-col gap-1">
         {targets.map((x) => (
           <TargetRow
             key={x.id}
@@ -116,10 +116,11 @@ function TargetRow({
       : t("transfer.agentAvailable", { count: target.count ?? 0 })
     : t("transfer.busy");
   return (
-    <li role="option" aria-selected={selected} aria-disabled={!target.available}>
+    <li>
       <button
         type="button"
         onClick={onSelect}
+        aria-pressed={selected}
         disabled={!target.available}
         className={cn(
           "flex w-full items-center gap-2.5 rounded-[10px] p-2.5 text-start transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",

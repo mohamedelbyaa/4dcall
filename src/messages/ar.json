@@ -101,6 +101,7 @@
       "add": "إضافة",
       "attach": "إرفاق ملف أو صورة",
       "send": "إرسال الرد",
+      "noChannel": "العميل لم يراسلنا كتابةً بعد",
       "more": "خيارات أخرى",
       "quickReplies": "الردود السريعة",
       "template": "قالب واتساب",
@@ -142,7 +143,13 @@
         "instagram": "إنستغرام",
         "messenger": "ماسنجر"
       },
-      "filterChannel": "عرض رسائل {channel} فقط"
+      "filterChannel": "عرض رسائل {channel} فقط",
+      "empty": {
+        "tickets": "لا توجد تذاكر بعد",
+        "internalChat": "لا توجد محادثات داخلية بعد",
+        "notes": "لا توجد ملاحظات بعد",
+        "activity": "لا يوجد نشاط بعد"
+      }
     },
     "internal": {
       "button": "داخلي",
@@ -191,11 +198,14 @@
       "resizePanel": "تغيير حجم اللوحة",
       "close": "إغلاق",
       "newChat": "محادثة داخلية جديدة",
+      "noChats": "لا توجد محادثات داخلية بعد",
       "chatInput": "اكتب للفريق… استخدم @ لإضافة زميل",
       "send": "إرسال",
       "replied": "ردّ <b>{name}</b> في المحادثة الداخلية",
       "open": "فتح",
-      "mentionShort": "إشارة"
+      "mentionShort": "إشارة",
+      "memberAdded": "تمت إضافة {member} بواسطة {actor}",
+      "memberAddedWithRole": "تمت إضافة {member} ({role}) بواسطة {actor}"
     }
   },
   "Softphone": {

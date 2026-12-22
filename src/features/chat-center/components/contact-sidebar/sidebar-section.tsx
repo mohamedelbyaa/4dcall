@@ -6,11 +6,14 @@ export function SidebarSection({
   title,
   addLabel,
   onAdd,
+  empty,
   children,
 }: {
   title: string;
   addLabel?: string;
   onAdd?: () => void;
+  /** Shown instead of the content when the section has nothing in it. */
+  empty?: string | false;
   children: ReactNode;
 }) {
   return (
@@ -28,7 +31,7 @@ export function SidebarSection({
           </button>
         )}
       </div>
-      {children}
+      {empty ? <p className="pt-2 text-xs text-text-muted">{empty}</p> : children}
     </section>
   );
 }

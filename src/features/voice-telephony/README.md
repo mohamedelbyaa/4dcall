@@ -32,7 +32,7 @@ The telephony provider is not chosen yet (D-007), so calls are simulated:
 
 - `lib/machine.ts` is the state machine (pure reducer, tested in `machine.test.ts`). The provider SDK will send the same actions later (`incoming`, `answered`, `failed` …).
 - `lib/store.ts` keeps the state (zustand). Components only read it and dispatch actions.
-- `lib/use-call-simulator.ts` plays the provider with timers (ring timeout, callee answers, ACW runs out, reconnect).
+- `hooks/use-call-simulator.ts` plays the provider with timers (ring timeout, callee answers, ACW runs out, reconnect).
 - `components/softphone/demo-menu.tsx` ("Demo" pill next to the call button, development only) starts an incoming call, voicemail, connection loss, etc.
 - `data/mock-data.ts` holds contacts, recent calls, transfer targets, caller lines and audio devices.
 

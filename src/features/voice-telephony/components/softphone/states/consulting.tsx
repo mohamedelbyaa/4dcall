@@ -5,7 +5,7 @@ import { formatDuration, secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import type { View } from "../../../lib/types";
-import { useNow } from "../../../lib/use-now";
+import { useNow } from "../../../hooks/use-now";
 import { ActionButton, ActionRow } from "../action-button";
 import { CallerAvatar, RowAvatar } from "../caller-avatar";
 import { CardShell, PartyText } from "../card-shell";

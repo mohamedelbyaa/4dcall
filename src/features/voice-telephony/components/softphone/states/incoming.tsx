@@ -8,7 +8,7 @@ import { formatDuration, secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import type { View } from "../../../lib/types";
-import { useNow } from "../../../lib/use-now";
+import { useNow } from "../../../hooks/use-now";
 import { CallerAvatar } from "../caller-avatar";
 import { CardShell, FooterLine, PartyText, ProgressLine } from "../card-shell";
 import { EndCallButton, RoundIconButton } from "../round-icon-button";

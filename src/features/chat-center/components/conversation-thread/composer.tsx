@@ -9,7 +9,9 @@ import { cn } from "@/lib/utils";
 import { conversations, currentUserId, teammateById, teammates } from "../../data/mock-data";
 import { useInternal, type ComposerMode } from "../../lib/internal-store";
 import { mentionedTeammates } from "../../lib/mentions";
-import { MentionPicker, useMentionInput } from "../internal-notes";
+import type { Channel } from "../../lib/types";
+import { useMentionInput } from "../../hooks/use-mention-input";
+import { MentionPicker } from "../internal-notes";
 import { noteText } from "../internal-notes/note-card";
 import { AddMenu } from "./add-menu";
 
@@ -38,7 +40,16 @@ const modeStyle: Record<ComposerMode, { field: string; send: string }> = {
  * Three destinations (Flow 05, EO1): Reply → customer · Internal note → team only ·
  * Internal chat → private team chat. Placeholder, hint, ring and send colour say which.
  */
-export function Composer({ conversationId }: { conversationId: string }) {
+export function Composer({
+  conversationId,
+  replyChannel,
+  onReplySent,
+}: {
+  conversationId: string;
+  /** Channel a customer reply goes out on. null = no text channel, so Reply can't send. */
+  replyChannel: Channel | null;
+  onReplySent?: () => void;
+}) {
   const t = useTranslations("Chat");
   const ti = useTranslations("Chat.internal");
   const mode = useInternal((s) => s.composerMode);
@@ -47,6 +58,7 @@ export function Composer({ conversationId }: { conversationId: string }) {
     s.replyTo?.conversationId === conversationId ? s.replyTo : null,
   );
   const cancelReply = useInternal((s) => s.cancelReply);
+  const sendReply = useInternal((s) => s.sendReply);
   const addNote = useInternal((s) => s.addNote);
   const startChat = useInternal((s) => s.startChat);
   const replyAuthor = useInternal((s) => {
@@ -63,14 +75,18 @@ export function Composer({ conversationId }: { conversationId: string }) {
     mode === "chat"
       ? mentionedTeammates(text, teammates).filter((m) => m.id !== currentUserId)
       : [];
-  const canSend = mode === "chat" ? invited.length > 0 : text.length > 0;
+  const noChannel = mode === "reply" && !replyChannel;
+  const canSend = mode === "chat" ? invited.length > 0 : text.length > 0 && !noChannel;
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!canSend) return;
     if (mode === "note") addNote(conversationId, text);
     if (mode === "chat") startChat(conversationId, text);
-    // Replies to the customer are not wired yet (Flow 04); the box just clears.
+    if (mode === "reply" && replyChannel) {
+      sendReply(conversationId, text, replyChannel);
+      onReplySent?.();
+    }
     input.reset();
   };
 
@@ -88,7 +104,7 @@ export function Composer({ conversationId }: { conversationId: string }) {
       ? ti("notePlaceholder")
       : mode === "chat"
         ? ti("chatPlaceholder")
-        : t("composer.placeholder");
+        : t(noChannel ? "composer.noChannel" : "composer.placeholder");
   const sendLabel =
     mode === "note"
       ? replyTo
@@ -173,6 +189,7 @@ export function Composer({ conversationId }: { conversationId: string }) {
             placeholder={placeholder}
             {...input.inputProps}
             onKeyDown={onKeyDown}
+            readOnly={noChannel}
             className="my-[9px] min-w-0 flex-1 resize-none bg-transparent text-[13px] leading-[22px] text-text-strong outline-none placeholder:text-text-muted"
           />
           {mode !== "reply" && (

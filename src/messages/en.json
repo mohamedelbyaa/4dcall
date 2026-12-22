@@ -101,6 +101,7 @@
       "add": "Add",
       "attach": "Attach a file or image",
       "send": "Send reply",
+      "noChannel": "No written messages yet",
       "more": "More options",
       "quickReplies": "Quick replies",
       "template": "WhatsApp template",
@@ -142,7 +143,13 @@
         "instagram": "Instagram",
         "messenger": "Messenger"
       },
-      "filterChannel": "Show only {channel} messages"
+      "filterChannel": "Show only {channel} messages",
+      "empty": {
+        "tickets": "No tickets yet",
+        "internalChat": "No internal chats yet",
+        "notes": "No notes yet",
+        "activity": "No activity yet"
+      }
     },
     "internal": {
       "button": "Internal",
@@ -191,11 +198,14 @@
       "resizePanel": "Resize panel",
       "close": "Close",
       "newChat": "New internal chat",
+      "noChats": "No internal chats yet",
       "chatInput": "Write to the team… @ to add someone",
       "send": "Send",
       "replied": "<b>{name}</b> replied in internal chat",
       "open": "Open",
-      "mentionShort": "Mention"
+      "mentionShort": "Mention",
+      "memberAdded": "{actor} added {member}",
+      "memberAddedWithRole": "{actor} added {member} ({role})"
     }
   },
   "Softphone": {

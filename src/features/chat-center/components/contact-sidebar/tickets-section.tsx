@@ -12,7 +12,11 @@ export function TicketsSection({ tickets }: { tickets: ContactTicket[] }) {
   const t = useTranslations("Chat.contact");
   const [selected, setSelected] = useState(() => tickets.findIndex((tk) => tk.current));
   return (
-    <SidebarSection title={t("tickets")} addLabel={t("add", { item: t("tickets") })}>
+    <SidebarSection
+      title={t("tickets")}
+      addLabel={t("add", { item: t("tickets") })}
+      empty={tickets.length === 0 && t("empty.tickets")}
+    >
       <div className="flex flex-col gap-2 pt-2">
         {tickets.map((tk, i) => (
           <SelectCard key={i} selected={selected === i} onSelect={() => setSelected(i)}>

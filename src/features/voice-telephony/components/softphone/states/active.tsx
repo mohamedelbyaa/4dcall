@@ -23,7 +23,7 @@ import { formatClock, formatDuration, secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import type { View } from "../../../lib/types";
-import { useNow } from "../../../lib/use-now";
+import { useNow } from "../../../hooks/use-now";
 import { ActionButton } from "../action-button";
 import { CallerAvatar } from "../caller-avatar";
 import { CardShell, FooterLine, PartyText } from "../card-shell";

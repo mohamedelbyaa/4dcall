@@ -9,8 +9,8 @@ import {
   contactNotes,
   contactTickets,
   conversations as all,
-  internalChats,
 } from "../data/mock-data";
+import { useDirection } from "@/components/ui/direction";
 import { emptyFilters, filterConversations } from "../lib/filter";
 import { useInternal } from "../lib/internal-store";
 import type { Channel } from "../lib/types";
@@ -23,6 +23,7 @@ import { ConversationThread } from "./conversation-thread";
 /** Chat center 4.1–4.3: conversation list (left), unified thread (middle), customer sidebar (right). */
 export function ChatCenter() {
   const t = useTranslations("Chat");
+  const dir = useDirection();
   const [filters, setFilters] = useState(emptyFilters);
   const [selectedId, setSelectedId] = useState<string | null>(all[0]?.id ?? null);
   // Channel picked in the customer sidebar; the thread shows only that channel.
@@ -70,11 +71,10 @@ export function ChatCenter() {
             <ContactSidebar
               key={selected.id}
               contact={selected.contact}
-              tickets={contactTickets}
-              internalChats={internalChats}
-              internalChatSlot={<LiveInternalChatSection />}
-              notes={contactNotes}
-              activity={contactActivity}
+              tickets={contactTickets[selected.id] ?? []}
+              internalChatSlot={<LiveInternalChatSection conversationId={selected.id} />}
+              notes={contactNotes[selected.id] ?? []}
+              activity={contactActivity[selected.id] ?? []}
               selectedChannel={channelFilter}
               onChannelSelect={(ch) => setChannelFilter((cur) => (cur === ch ? null : ch))}
             />
@@ -88,7 +88,13 @@ export function ChatCenter() {
           <p className="text-xs text-text-muted">{t("thread.noneBody")}</p>
         </div>
       )}
-      <Toaster position="top-right" offset={{ top: 160, right: 24 }} />
+      {/* Over the customer sidebar, which is on the left in Arabic. */}
+      <Toaster
+        dir={dir}
+        style={{ fontFamily: "inherit" }}
+        position={dir === "rtl" ? "top-left" : "top-right"}
+        offset={dir === "rtl" ? { top: 160, left: 24 } : { top: 160, right: 24 }}
+      />
     </div>
   );
 }

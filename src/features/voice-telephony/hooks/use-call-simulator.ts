@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { ACW_SECONDS, OUTBOUND_TIMEOUT_SEC, RING_TIMEOUT_SEC, isInCall } from "./machine";
-import { useSoftphone } from "./store";
+import { ACW_SECONDS, OUTBOUND_TIMEOUT_SEC, RING_TIMEOUT_SEC, isInCall } from "../lib/machine";
+import { useSoftphone } from "../lib/store";
 
 /** Seconds the mock callee takes to pick up. */
 const ANSWER_AFTER_SEC = 4;

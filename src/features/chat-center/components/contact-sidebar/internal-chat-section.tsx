@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useInternal } from "../../lib/internal-store";
+import { useConversationChats, useInternal } from "../../lib/internal-store";
 import type { InternalChat } from "../../lib/types";
 import { InternalChatRow } from "../internal-chat";
 import { SidebarSection } from "./sidebar-section";
@@ -27,6 +27,7 @@ export function InternalChatSection({
       title={t("internalChat")}
       addLabel={t("add", { item: t("internalChat") })}
       onAdd={onAdd}
+      empty={chats.length === 0 && t("empty.internalChat")}
     >
       <div className="flex flex-col gap-2 pt-2">
         {chats.map((c) => (
@@ -43,8 +44,8 @@ export function InternalChatSection({
 }
 
 /** The section wired to the internal chats store, for the Chat center. */
-export function LiveInternalChatSection() {
-  const chats = useInternal((s) => s.chats);
+export function LiveInternalChatSection({ conversationId }: { conversationId: string }) {
+  const chats = useConversationChats(conversationId);
   const panel = useInternal((s) => s.panel);
   const openPanel = useInternal((s) => s.openPanel);
   return (

@@ -2,14 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { Add, EyeSlash } from "@/components/icons";
-import { useInternal } from "../../lib/internal-store";
+import { useConversationChats, useInternal } from "../../lib/internal-store";
 import { InternalChatRow } from "./internal-chat-row";
 import { PanelDragHandle, PanelShell } from "./panel-shell";
 
 /** All internal chats of this conversation (Figma IC4, 674:22680), plus "New internal chat". */
-export function ChatsListPanel() {
+export function ChatsListPanel({ conversationId }: { conversationId: string }) {
   const t = useTranslations("Chat.internal");
-  const chats = useInternal((s) => s.chats);
+  const chats = useConversationChats(conversationId);
   const openPanel = useInternal((s) => s.openPanel);
   const setMode = useInternal((s) => s.setComposerMode);
 
@@ -31,6 +31,9 @@ export function ChatsListPanel() {
         </button>
       </header>
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
+        {chats.length === 0 && (
+          <p className="py-4 text-center text-xs text-text-muted">{t("noChats")}</p>
+        )}
         {chats.map((c) => (
           <InternalChatRow
             key={c.id}

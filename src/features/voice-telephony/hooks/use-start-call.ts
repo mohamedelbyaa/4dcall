@@ -2,8 +2,8 @@
 
 import { useCallback } from "react";
 import { callerLines, outboundCall } from "../data/mock-data";
-import { useSoftphone } from "./store";
-import type { Party } from "./types";
+import { useSoftphone } from "../lib/store";
+import type { Party } from "../lib/types";
 
 /** Who to call, as other modules know them (a Chat center contact, a ticket requester …). */
 export interface CallTarget {

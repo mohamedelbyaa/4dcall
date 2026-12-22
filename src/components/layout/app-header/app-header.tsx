@@ -41,7 +41,7 @@ export function AppHeader({ section }: { section: string }) {
             className="relative inline-flex size-9 items-center justify-center rounded-lg text-text-muted hover:bg-surface-muted hover:text-text-strong"
           >
             <Notification className="size-[18px]" />
-            <span className="absolute end-2 top-2 size-1.5 rounded-full bg-[#ef4444] ring-2 ring-page" />
+            <span className="absolute end-2 top-2 size-1.5 rounded-full bg-negative-line ring-2 ring-page" />
           </button>
           <ThemeToggle />
           <LocaleSwitch />

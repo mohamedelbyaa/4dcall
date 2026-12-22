@@ -60,11 +60,14 @@ export type InternalChatMessage =
       /** Customer message quoted at the start of the chat. */
       quote?: { label: string; text: string };
     }
-  | { id: string; kind: "system"; text: string };
+  /** System line: someone was added to the chat. The text is translated when shown. */
+  | { id: string; kind: "system"; event: "member-added"; actorId: string; memberId: string };
 
 /** Private team chat about one customer (Flow 05, IC1–IC5). Never sent to the customer. */
 export interface InternalChat {
   id: string;
+  /** The customer conversation this chat is about. */
+  conversationId: string;
   title: string;
   memberIds: string[];
   unread: number;

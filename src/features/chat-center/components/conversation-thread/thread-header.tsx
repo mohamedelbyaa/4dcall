@@ -4,14 +4,14 @@ import { useTranslations } from "next-intl";
 import { MessageText, More } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { formatPhone } from "@/lib/phone";
-import { useInternal } from "../../lib/internal-store";
+import { useConversationChats, useInternal } from "../../lib/internal-store";
 import type { Conversation } from "../../lib/types";
 
 /** Customer name, channel, phone and ticket, plus Assign / Create ticket. */
 export function ThreadHeader({ conversation: c }: { conversation: Conversation }) {
   const t = useTranslations("Chat");
   const channel = c.channels.includes("whatsapp") ? "whatsapp" : c.channels[0];
-  const unread = useInternal((s) => s.chats.reduce((n, chat) => n + chat.unread, 0));
+  const unread = useConversationChats(c.id).reduce((n, chat) => n + chat.unread, 0);
   const listOpen = useInternal((s) => s.panel?.view === "list");
   const openPanel = useInternal((s) => s.openPanel);
   return (

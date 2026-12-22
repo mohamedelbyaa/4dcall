@@ -8,16 +8,20 @@ import { DirectionProvider } from "@/components/ui/direction";
 import { getDirection, routing } from "@/i18n/routing";
 import "../globals.css";
 
+// No Arial fallback for the Latin fonts: it has Arabic letters, so it would draw
+// Arabic text before the font stack reaches Cairo.
 const urbanist = Urbanist({
   variable: "--font-urbanist",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  adjustFontFallback: false,
 });
 
 const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  adjustFontFallback: false,
 });
 
 const cairo = Cairo({

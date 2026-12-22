@@ -1,9 +1,9 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
-import { currentUserId, teammates } from "../../data/mock-data";
-import { activeMentionQuery, insertMention, matchTeammates } from "../../lib/mentions";
-import type { Teammate } from "../../lib/types";
+import { currentUserId, teammates } from "../data/mock-data";
+import { activeMentionQuery, insertMention, matchTeammates } from "../lib/mentions";
+import type { Teammate } from "../lib/types";
 
 /**
  * Text box with @mention support: typing "@" (or the @ button) opens the picker,

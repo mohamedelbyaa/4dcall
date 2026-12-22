@@ -9,7 +9,7 @@ export function InternalPanel({ conversationId }: { conversationId: string }) {
   const panel = useInternal((s) => s.panel);
   if (!panel) return null;
   return panel.view === "list" ? (
-    <ChatsListPanel />
+    <ChatsListPanel conversationId={conversationId} />
   ) : (
     <ChatPanel key={panel.chatId} conversationId={conversationId} chatId={panel.chatId} />
   );

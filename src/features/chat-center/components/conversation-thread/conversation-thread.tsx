@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef } from "react";
-import { filterMessages } from "../../lib/filter";
+import { filterMessages, replyChannel } from "../../lib/filter";
 import { useThread } from "../../lib/internal-store";
 import { ChatCard } from "../internal-chat";
 import { NoteCard, PinnedNoteCard } from "../internal-notes";
@@ -30,6 +30,7 @@ export function ConversationThread({
   const t = useTranslations("Chat");
   const items = useThread(c.id, c.messages);
   const messages = filterMessages(items, channelFilter);
+  const replyTo = replyChannel(items, channelFilter);
   const listRef = useRef<HTMLOListElement>(null);
 
   // Open each conversation (and each channel view) at its newest message.
@@ -70,7 +71,16 @@ export function ConversationThread({
         )}
       </ol>
 
-      <Composer conversationId={c.id} />
+      {/* key: an unsent text never carries over to another customer. */}
+      <Composer
+        key={c.id}
+        conversationId={c.id}
+        replyChannel={replyTo}
+        onReplySent={() => {
+          // Sent on another channel than the one shown: show the whole thread so it's visible.
+          if (channelFilter && channelFilter !== replyTo) onClearFilter?.();
+        }}
+      />
     </section>
   );
 }

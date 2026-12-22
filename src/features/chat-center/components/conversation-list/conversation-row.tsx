@@ -44,12 +44,23 @@ export function ConversationRow({
           {c.initials}
         </span>
         <span className="flex min-w-0 flex-1 flex-col">
+          {/* dir="auto": English names and previews keep their own direction in the Arabic UI;
+              self-start keeps each line on the page's start side. */}
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-[13px] font-medium text-text-strong">{c.name}</span>
-            <span className="shrink-0 text-[11px] text-text-muted">{c.time}</span>
+            <span dir="auto" className="truncate text-[13px] font-medium text-text-strong">
+              {c.name}
+            </span>
+            <bdi className="shrink-0 text-[11px] text-text-muted">{c.time}</bdi>
           </span>
-          <span className="truncate pt-0.5 text-xs text-text-muted">{c.company}</span>
-          <span className="truncate pt-2 text-xs text-text-muted">{c.preview}</span>
+          <span
+            dir="auto"
+            className="max-w-full self-start truncate pt-0.5 text-xs text-text-muted"
+          >
+            {c.company}
+          </span>
+          <span dir="auto" className="max-w-full self-start truncate pt-2 text-xs text-text-muted">
+            {c.preview}
+          </span>
           <span className="flex items-center justify-between gap-2 pt-2">
             <span className="flex min-w-0 gap-1 overflow-hidden">
               {(c.ai ? (["ai"] as const) : c.channels).map((ch) => (

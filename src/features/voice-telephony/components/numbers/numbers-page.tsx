@@ -22,7 +22,7 @@ import { useListLabels } from "@/hooks/use-list-labels";
 import { Link } from "@/i18n/navigation";
 import { formatDate, formatNumber } from "@/lib/format";
 import { formatPhone } from "@/lib/phone";
-import { useNumberList } from "../../hooks/use-number-list";
+import { useNumberFlows, useNumberList } from "../../hooks/use-number-list";
 import {
   cities,
   numberStats,
@@ -61,7 +61,8 @@ function Numbers({ data }: { data: Exclude<NumbersData, { access: "none" }> }) {
   const listLabels = useListLabels();
   const locale = useLocale();
   const typeLabel = useTypeLabel();
-  const { flows, timeZone } = data;
+  const { timeZone } = data;
+  const flows = useNumberFlows(data.flows);
   const { query, numbers, found, setFilters, clearFilters, setPage } = useNumberList(
     data.numbers,
     flows,

@@ -1,4 +1,5 @@
-import { availableNumbers, flows, numbers as serverNumbers } from "../data/numbers";
+import { callFlows } from "../data/flows";
+import { availableNumbers, numbers as serverNumbers } from "../data/numbers";
 import { withSaved } from "@/lib/list";
 import type { AvailableNumber, BuyResult, NumberPatch, PhoneNumber } from "../lib/numbers";
 import { useVoiceStore } from "../lib/voice-store";
@@ -21,7 +22,9 @@ const save = (list: PhoneNumber[]) =>
 /** Changes several numbers at once. A number that is still porting stays as it is. */
 export async function updateNumbers(ids: string[], patch: NumberPatch) {
   await wait(500);
-  if (patch.flowId && !flows.some((f) => f.id === patch.flowId)) throw new Error("Unknown flow");
+  const flows = withSaved(callFlows, store.getState().flows);
+  if (patch.flowId && !flows.some((f) => f.id === patch.flowId && f.published))
+    throw new Error("Unknown flow");
   const changed = ownNumbers().filter((n) => ids.includes(n.id) && !n.porting);
   save(changed.map((n) => ({ ...n, ...patch })));
 }

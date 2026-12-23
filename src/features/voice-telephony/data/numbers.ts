@@ -1,3 +1,4 @@
+import { publicFlow } from "../lib/flows";
 import type {
   AvailableNumber,
   CallFlow,
@@ -6,20 +7,15 @@ import type {
   NumberType,
   PhoneNumber,
 } from "../lib/numbers";
+import { callFlows, flowRefs } from "./flows";
 
 // Mock data in the shape of the Demo file (627:48364). Read only by services/.
 
 export const numbersAccess: NumbersAccess = "manage";
 export const timeZone = "Asia/Riyadh";
 
-export const flows: CallFlow[] = [
-  { id: "fl-main", name: "Main support", rings: "Support · AR" },
-  { id: "fl-riyadh", name: "Riyadh branch", rings: "Riyadh team" },
-  { id: "fl-sales", name: "Sales", rings: "Sales · voice" },
-  { id: "fl-jeddah", name: "Jeddah branch", rings: "Jeddah team" },
-  { id: "fl-hours", name: "After hours", rings: null },
-  { id: "fl-dammam", name: "Dammam branch", rings: "Key accounts" },
-];
+/** The flows a number can run: the published ones. */
+export const flows: CallFlow[] = callFlows.flatMap((flow) => publicFlow(flow, flowRefs));
 
 const number = (
   phone: string,

@@ -1,3 +1,4 @@
+import { phoneMatches } from "@/lib/phone";
 import type { Channel, ChannelView, Conversation, ConversationStatus, Message } from "./types";
 
 /** Filters of the conversation list (view chips, search, status). */
@@ -18,8 +19,8 @@ export function filterConversations(list: Conversation[], f: ListFilters): Conve
     if (f.channel !== "all" && !c.channels.includes(f.channel)) return false;
     if (f.status !== "all" && c.status !== f.status) return false;
     if (q) {
-      const hay = `${c.name} ${c.company} ${c.preview} ${c.phone}`.toLowerCase();
-      if (!hay.includes(q) && !c.phone.includes(q.replace(/\D/g, "") || "\u0000")) return false;
+      const hay = `${c.name} ${c.company} ${c.preview}`.toLowerCase();
+      if (!hay.includes(q) && !phoneMatches(c.phone, q)) return false;
     }
     return true;
   });
@@ -31,6 +32,22 @@ export function messageChannel(m: Message): Channel | null {
   if (m.kind === "in" || m.kind === "out") return m.channel;
   // Day separators and team-only items (notes, internal chats) have no channel.
   return null;
+}
+
+/**
+ * Channel a reply to the customer goes out on (MOD-01 §4.3): the preferred channel if the
+ * customer wrote on it, else the one they last wrote on. null = the customer has not written
+ * on any text channel, so there is nothing to reply to (a phone call can't carry text).
+ */
+export function replyChannel(
+  messages: Message[],
+  preferred: Channel | null = null,
+): Channel | null {
+  const written = messages.flatMap<Channel>((m) =>
+    m.kind === "in" && m.channel !== "call" ? [m.channel] : [],
+  );
+  if (preferred && written.includes(preferred)) return preferred;
+  return written.at(-1) ?? null;
 }
 
 /** Keep only one channel's messages, and the day separators that still head a message. */

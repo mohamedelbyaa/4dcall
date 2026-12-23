@@ -5,7 +5,7 @@ import { useState } from "react";
 import { cn } from "@/lib/utils";
 import type { ContactNote } from "../../lib/types";
 import { SelectCard } from "./select-card";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 import { TeamAvatar } from "./team-avatar";
 
 /** Notes on the customer. Pinned notes keep their amber look in every state. */
@@ -13,7 +13,11 @@ export function NotesSection({ notes }: { notes: ContactNote[] }) {
   const t = useTranslations("Chat.contact");
   const [selected, setSelected] = useState(-1);
   return (
-    <SidebarSection title={t("notes")} addLabel={t("add", { item: t("notes") })}>
+    <SidebarSection
+      title={t("notes")}
+      addLabel={t("add", { item: t("notes") })}
+      empty={notes.length === 0 && t("empty.notes")}
+    >
       <div className="flex flex-col gap-2 pt-3">
         {notes.map((n, i) => (
           <SelectCard

@@ -11,7 +11,7 @@ import {
   type ReactNode,
   type RefObject,
 } from "react";
-import { Menu } from "@/components/icons";
+import { Add, Menu } from "@/components/icons";
 import { cn } from "@/lib/utils";
 import { useInternal } from "../../lib/internal-store";
 
@@ -31,7 +31,7 @@ const MIN_HEIGHT = 360;
 
 /**
  * Floating card over the customer sidebar (Figma "Internal chat panel", 2121:59843): radius 24, border, soft shadow.
- * The agent can drag it anywhere with the grip in its header (PanelDragHandle)
+ * The agent can drag it anywhere with the grip in its header (PanelControls)
  * and resize it from any edge or corner.
  */
 export function PanelShell({ label, children }: { label: string; children: ReactNode }) {
@@ -83,7 +83,7 @@ function clamp(rect: DOMRect, from: Offset, next: Offset): Offset {
 }
 
 /** Grip icon in the panel header: drag to move the panel, arrow keys move it, double-click puts it back. */
-export function PanelDragHandle() {
+function PanelDragHandle() {
   const t = useTranslations("Chat.internal");
   const shell = useContext(ShellContext);
   const offset = useInternal((s) => s.panelOffset);
@@ -152,6 +152,25 @@ export function PanelDragHandle() {
     >
       <Menu className="size-4" />
     </button>
+  );
+}
+
+/** End of every panel header: the move grip and the close button. */
+export function PanelControls() {
+  const t = useTranslations("Chat.internal");
+  const openPanel = useInternal((s) => s.openPanel);
+  return (
+    <div className="ms-auto flex items-center gap-2">
+      <PanelDragHandle />
+      <button
+        type="button"
+        aria-label={t("close")}
+        onClick={() => openPanel(null)}
+        className="rounded text-text-muted hover:text-text-strong"
+      >
+        <Add className="size-4 rotate-45" />
+      </button>
+    </div>
   );
 }
 

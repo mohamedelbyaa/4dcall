@@ -6,7 +6,7 @@ import { ChannelIcon } from "@/components/icons/channel-icon";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import type { Channel, Contact } from "../../lib/types";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 const channels: Channel[] = ["call", "whatsapp", "instagram", "messenger"];
 
@@ -18,10 +18,12 @@ export function ChannelsSection({
   contact,
   selected = null,
   onSelect,
+  onAddConnection,
 }: {
   contact: Contact;
   selected?: Channel | null;
   onSelect?: (channel: Channel) => void;
+  onAddConnection?: (channel: Channel) => void;
 }) {
   const t = useTranslations("Chat.contact");
   return (
@@ -54,10 +56,13 @@ export function ChannelsSection({
                 <button
                   type="button"
                   title={t("addConnection")}
-                  className="inline-flex h-7 min-w-0 items-center gap-1 rounded-full border border-line px-2 text-[13px] whitespace-nowrap text-text-muted transition-colors hover:bg-surface-muted"
+                  disabled={!onAddConnection}
+                  onClick={() => onAddConnection?.(ch)}
+                  className="inline-flex h-7 min-w-0 items-center gap-1 rounded-full border border-line px-2 text-[13px] whitespace-nowrap text-text-muted transition-colors outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
                 >
                   <Add className="size-4 shrink-0" />
-                  <span className="truncate">{t("addConnection")}</span>
+                  <span className="truncate">{t("addConnection")}</span>{" "}
+                  <span className="sr-only">{t(`channel.${ch}`)}</span>
                 </button>
               </li>
             );

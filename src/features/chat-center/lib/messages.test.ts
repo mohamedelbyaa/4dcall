@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { filterMessages } from "./filter";
+import { filterMessages, replyChannel } from "./filter";
 import type { Message } from "./types";
 
 const thread: Message[] = [
@@ -26,5 +26,21 @@ describe("filterMessages", () => {
 
   it("returns nothing when the channel has no messages", () => {
     expect(filterMessages(thread, "messenger")).toEqual([]);
+  });
+});
+
+describe("replyChannel", () => {
+  it("uses the channel the customer last wrote on", () => {
+    expect(replyChannel(thread)).toBe("whatsapp");
+  });
+
+  it("uses the preferred channel only if the customer wrote on it", () => {
+    expect(replyChannel(thread, "instagram")).toBe("instagram");
+    expect(replyChannel(thread, "messenger")).toBe("whatsapp");
+    expect(replyChannel(thread, "call")).toBe("whatsapp");
+  });
+
+  it("has no channel when the customer only called", () => {
+    expect(replyChannel([{ id: "1", kind: "in", channel: "call", text: "hi" }])).toBeNull();
   });
 });

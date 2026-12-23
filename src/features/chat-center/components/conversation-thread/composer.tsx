@@ -1,16 +1,17 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type { FormEvent, KeyboardEvent } from "react";
-import { MessageText, Note1, Send2 } from "@/components/icons";
+import type { FormEvent } from "react";
+import { MessageText, Note1 } from "@/components/icons";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { conversations, currentUserId, teammateById, teammates } from "../../data/mock-data";
 import { useInternal, type ComposerMode } from "../../lib/internal-store";
 import { mentionedTeammates } from "../../lib/mentions";
-import { MentionPicker, useMentionInput } from "../internal-notes";
+import type { Channel } from "../../lib/types";
+import { useMentionInput } from "../../hooks/use-mention-input";
 import { noteText } from "../internal-notes/note-card";
+import { chatFieldStyle, MessageField } from "../message-field";
 import { AddMenu } from "./add-menu";
 
 /** Indigo of internal chat (Figma #6366f1 = indigo/500 of the design-system scale). */
@@ -26,10 +27,7 @@ const modeStyle: Record<ComposerMode, { field: string; send: string }> = {
     field: "ring-1 ring-amber-300 dark:ring-amber-700",
     send: "bg-amber-600 text-neutral-50 hover:bg-amber-600/90",
   },
-  chat: {
-    field: "ring-1 ring-indigo-500",
-    send: "bg-indigo-500 text-neutral-50 hover:bg-indigo-500/90",
-  },
+  chat: chatFieldStyle,
 };
 
 /**
@@ -38,7 +36,16 @@ const modeStyle: Record<ComposerMode, { field: string; send: string }> = {
  * Three destinations (Flow 05, EO1): Reply → customer · Internal note → team only ·
  * Internal chat → private team chat. Placeholder, hint, ring and send colour say which.
  */
-export function Composer({ conversationId }: { conversationId: string }) {
+export function Composer({
+  conversationId,
+  replyChannel,
+  onReplySent,
+}: {
+  conversationId: string;
+  /** Channel a customer reply goes out on. null = no text channel, so Reply can't send. */
+  replyChannel: Channel | null;
+  onReplySent?: () => void;
+}) {
   const t = useTranslations("Chat");
   const ti = useTranslations("Chat.internal");
   const mode = useInternal((s) => s.composerMode);
@@ -47,6 +54,7 @@ export function Composer({ conversationId }: { conversationId: string }) {
     s.replyTo?.conversationId === conversationId ? s.replyTo : null,
   );
   const cancelReply = useInternal((s) => s.cancelReply);
+  const sendReply = useInternal((s) => s.sendReply);
   const addNote = useInternal((s) => s.addNote);
   const startChat = useInternal((s) => s.startChat);
   const replyAuthor = useInternal((s) => {
@@ -63,24 +71,19 @@ export function Composer({ conversationId }: { conversationId: string }) {
     mode === "chat"
       ? mentionedTeammates(text, teammates).filter((m) => m.id !== currentUserId)
       : [];
-  const canSend = mode === "chat" ? invited.length > 0 : text.length > 0;
+  const noChannel = mode === "reply" && !replyChannel;
+  const canSend = mode === "chat" ? invited.length > 0 : text.length > 0 && !noChannel;
 
   const submit = (e?: FormEvent) => {
     e?.preventDefault();
     if (!canSend) return;
     if (mode === "note") addNote(conversationId, text);
     if (mode === "chat") startChat(conversationId, text);
-    // Replies to the customer are not wired yet (Flow 04); the box just clears.
-    input.reset();
-  };
-
-  const onKeyDown = (e: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (input.onKeyDown(e)) return;
-    // Enter sends, Shift+Enter adds a line.
-    if (e.key === "Enter" && !e.shiftKey) {
-      e.preventDefault();
-      submit();
+    if (mode === "reply" && replyChannel) {
+      sendReply(conversationId, text, replyChannel);
+      onReplySent?.();
     }
+    input.reset();
   };
 
   const placeholder =
@@ -88,7 +91,7 @@ export function Composer({ conversationId }: { conversationId: string }) {
       ? ti("notePlaceholder")
       : mode === "chat"
         ? ti("chatPlaceholder")
-        : t("composer.placeholder");
+        : t(noChannel ? "composer.noChannel" : "composer.placeholder");
   const sendLabel =
     mode === "note"
       ? replyTo
@@ -148,63 +151,18 @@ export function Composer({ conversationId }: { conversationId: string }) {
           template={mode === "reply"}
         />
 
-        <div
-          className={cn(
-            "relative flex min-h-12 min-w-0 flex-1 items-end gap-2 rounded-[24px] bg-field py-1 ps-4 pe-1",
-            modeStyle[mode].field,
-          )}
-        >
-          {input.picker.open && (
-            <MentionPicker
-              id={input.picker.id}
-              options={input.picker.options}
-              active={input.picker.active}
-              onPick={input.picker.pick}
-              onHover={input.picker.setActive}
-              className="absolute start-0 bottom-full mb-2"
-            />
-          )}
-          <label className="sr-only" htmlFor="composer">
-            {placeholder}
-          </label>
-          <textarea
-            id="composer"
-            rows={1}
-            placeholder={placeholder}
-            {...input.inputProps}
-            onKeyDown={onKeyDown}
-            className="my-[9px] min-w-0 flex-1 resize-none bg-transparent text-[13px] leading-[22px] text-text-strong outline-none placeholder:text-text-muted"
-          />
-          {mode !== "reply" && (
-            <button
-              type="button"
-              aria-label={ti("mention")}
-              onClick={input.openPicker}
-              className={cn(
-                "mb-1 flex size-8 shrink-0 items-center justify-center rounded-full bg-field text-base leading-none hover:bg-line",
-                noteText,
-              )}
-            >
-              @
-            </button>
-          )}
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <button
-                type="submit"
-                aria-label={sendLabel}
-                disabled={!canSend}
-                className={cn(
-                  "flex size-10 shrink-0 items-center justify-center rounded-full disabled:cursor-not-allowed",
-                  modeStyle[mode].send,
-                )}
-              >
-                <Send2 className="size-5 rtl:-scale-x-100" />
-              </button>
-            </TooltipTrigger>
-            <TooltipContent side="top">{sendLabel}</TooltipContent>
-          </Tooltip>
-        </div>
+        <MessageField
+          id="composer"
+          label={placeholder}
+          sendLabel={sendLabel}
+          input={input}
+          onSubmit={submit}
+          canSend={canSend}
+          readOnly={noChannel}
+          mentions={mode !== "reply"}
+          fieldClassName={modeStyle[mode].field}
+          sendClassName={modeStyle[mode].send}
+        />
       </div>
     </form>
   );

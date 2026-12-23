@@ -1,3 +1,4 @@
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { cn } from "@/lib/utils";
 import type { AvatarTone, TeamAvatar as Member } from "../../lib/types";
 
@@ -12,9 +13,10 @@ const toneClass: Record<AvatarTone, string> = {
 /** Small coloured initials circle for a team member. */
 export function TeamAvatar({ member, size }: { member: Member; size: "xs" | "sm" | "md" }) {
   return (
-    <span
+    <InitialsAvatar
+      initials={member.initials}
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full font-medium text-white ring-1 ring-line",
+        "font-medium text-white ring-1 ring-line",
         size === "md"
           ? "size-7 text-[11px]"
           : size === "xs"
@@ -22,9 +24,7 @@ export function TeamAvatar({ member, size }: { member: Member; size: "xs" | "sm"
             : "size-[22px] text-[9px]",
         toneClass[member.tone],
       )}
-    >
-      {member.initials}
-    </span>
+    />
   );
 }
 

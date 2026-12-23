@@ -17,15 +17,14 @@ export function ListViews({
 }) {
   const t = useTranslations("Chat");
   return (
-    <div role="tablist" aria-label={t("list.views")} className="flex gap-[3px] pt-3">
+    <div role="group" aria-label={t("list.views")} className="flex gap-[3px] pt-3">
       {views.map((v) => {
         const active = value === v;
         return (
           <button
             key={v}
             type="button"
-            role="tab"
-            aria-selected={active}
+            aria-pressed={active}
             aria-label={t(`views.${v}`)}
             title={t(`views.${v}`)}
             onClick={() => onChange(v)}

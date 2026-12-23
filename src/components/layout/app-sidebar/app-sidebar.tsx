@@ -10,6 +10,7 @@ import { navGroups } from "./nav-items";
 
 export function AppSidebar() {
   const t = useTranslations("Nav");
+  const app = useTranslations("App");
   const pathname = usePathname();
   const dir = useDirection();
 
@@ -21,7 +22,7 @@ export function AppSidebar() {
             src="/images/4d-company.webp"
             width={40}
             height={40}
-            alt="4D Company"
+            alt={app("name")}
             className="size-8 object-contain"
           />
         </div>

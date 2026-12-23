@@ -2,9 +2,11 @@
 
 import { format } from "date-fns";
 import { create } from "zustand";
+import { useShallow } from "zustand/react/shallow";
 import { conversations, currentUserId, internalChats, teammates } from "../data/mock-data";
+import { mergeAccount, removeAccount, type AccountLink } from "./linked-accounts";
 import { mentionedTeammates, splitMentions } from "./mentions";
-import type { InternalChat, InternalChatMessage, Message } from "./types";
+import type { Channel, InternalChat, InternalChatMessage, Message } from "./types";
 
 /** Composer tabs (Flow 05, EO1): same composer, three destinations. */
 export type ComposerMode = "reply" | "note" | "chat";
@@ -23,6 +25,8 @@ export interface ChatReplyEvent {
 interface InternalState {
   /** Thread items per conversation, seeded from mock data (customer messages + notes + chat cards). */
   threads: Record<string, Message[]>;
+  /** Customer accounts linked in this session, per conversation. */
+  links: Record<string, AccountLink[]>;
   chats: InternalChat[];
   panel: InternalPanel;
   composerMode: ComposerMode;
@@ -40,6 +44,11 @@ interface InternalState {
   openPanel: (panel: InternalPanel) => void;
   startReply: (conversationId: string, noteId: string) => void;
   cancelReply: () => void;
+  /** Reply to the customer. Mock: only added to the thread, not sent to a provider yet. */
+  sendReply: (conversationId: string, text: string, channel: Channel) => void;
+  /** Adds a linked account and moves its messages into the thread. */
+  addLink: (conversationId: string, link: AccountLink) => void;
+  removeLink: (conversationId: string, accountId: string) => void;
   addNote: (conversationId: string, text: string) => void;
   editNote: (conversationId: string, noteId: string, text: string) => void;
   startChat: (conversationId: string, text: string) => void;
@@ -56,11 +65,6 @@ const NOTE_EDIT_WINDOW = 15 * 60_000;
 const REPLY_DELAY = 2500;
 const cannedReplies = ["On it, I'll update you here.", "Sure, checking now.", "Done \u2713"];
 
-function personLabel(id: string) {
-  const m = teammates.find((t) => t.id === id);
-  return m ? `${m.name}${m.role ? ` (${m.role})` : ""}` : id;
-}
-
 /** New chat title: the first message without its @mentions, cut to 40 characters. */
 function chatTitle(text: string) {
   const plain = splitMentions(text, teammates)
@@ -70,10 +74,6 @@ function chatTitle(text: string) {
     .replace(/\s+/g, " ")
     .trim();
   return plain.length > 40 ? `${plain.slice(0, 39)}\u2026` : plain;
-}
-
-function firstName(id: string) {
-  return teammates.find((t) => t.id === id)?.name.split(" ")[0] ?? id;
 }
 
 export const useInternal = create<InternalState>((set, get) => {
@@ -108,6 +108,7 @@ export const useInternal = create<InternalState>((set, get) => {
 
   return {
     threads: {},
+    links: {},
     chats: internalChats,
     panel: null,
     composerMode: "reply",
@@ -135,6 +136,37 @@ export const useInternal = create<InternalState>((set, get) => {
     startReply: (conversationId, noteId) =>
       set({ replyTo: { conversationId, noteId }, composerMode: "note" }),
     cancelReply: () => set({ replyTo: null }),
+
+    sendReply: (conversationId, text, channel) =>
+      set((s) => ({
+        threads: {
+          ...s.threads,
+          [conversationId]: [
+            ...thread(conversationId),
+            { id: uid("out"), kind: "out", channel, text, time: now() },
+          ],
+        },
+      })),
+
+    addLink: (conversationId, link) =>
+      set((s) => ({
+        links: { ...s.links, [conversationId]: [...(s.links[conversationId] ?? []), link] },
+        threads: { ...s.threads, [conversationId]: mergeAccount(thread(conversationId), link) },
+      })),
+
+    removeLink: (conversationId, accountId) =>
+      set((s) => ({
+        links: {
+          ...s.links,
+          [conversationId]: (s.links[conversationId] ?? []).filter(
+            (l) => l.account.id !== accountId,
+          ),
+        },
+        threads: {
+          ...s.threads,
+          [conversationId]: removeAccount(thread(conversationId), accountId),
+        },
+      })),
 
     addNote: (conversationId, text) => {
       const replyTo = get().replyTo;
@@ -182,6 +214,7 @@ export const useInternal = create<InternalState>((set, get) => {
       const chatId = uid("ic");
       const chat: InternalChat = {
         id: chatId,
+        conversationId,
         title: chatTitle(text) || invited[0].name,
         memberIds: [currentUserId, ...invited.map((m) => m.id)],
         unread: 0,
@@ -212,7 +245,9 @@ export const useInternal = create<InternalState>((set, get) => {
       const system: InternalChatMessage[] = added.map((m) => ({
         id: uid("icm"),
         kind: "system",
-        text: `${firstName(currentUserId)} added ${personLabel(m.id)}`,
+        event: "member-added",
+        actorId: currentUserId,
+        memberId: m.id,
       }));
       const message: InternalChatMessage = {
         id: uid("icm"),
@@ -257,7 +292,12 @@ export const useInternal = create<InternalState>((set, get) => {
   };
 });
 
-/** Thread items for a conversation, with any notes and chat cards added in this session. */
+/** Thread items for a conversation, with any replies, notes and chat cards added in this session. */
 export function useThread(conversationId: string, fallback: Message[]): Message[] {
   return useInternal((s) => s.threads[conversationId] ?? fallback);
+}
+
+/** Internal chats about one customer. */
+export function useConversationChats(conversationId: string): InternalChat[] {
+  return useInternal(useShallow((s) => s.chats.filter((c) => c.conversationId === conversationId)));
 }

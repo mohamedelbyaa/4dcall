@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { ChannelIcon } from "@/components/icons/channel-icon";
+import { CountBadge } from "@/components/ui/count-badge";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { cn } from "@/lib/utils";
 import type { Conversation } from "../../lib/types";
 
@@ -40,9 +42,7 @@ export function ConversationRow({
             : "hover:rounded-2xl hover:border-transparent hover:bg-surface-muted/60",
         )}
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-avatar-text">
-          {c.initials}
-        </span>
+        <InitialsAvatar initials={c.initials} />
         <span className="flex min-w-0 flex-1 flex-col">
           {/* dir="auto": English names and previews keep their own direction in the Arabic UI;
               self-start keeps each line on the page's start side. */}
@@ -73,14 +73,7 @@ export function ConversationRow({
                 </span>
               ))}
             </span>
-            {c.unread > 0 && (
-              <span
-                aria-label={t("list.unread", { count: c.unread })}
-                className="flex size-5 shrink-0 items-center justify-center rounded-full bg-red-600 text-[11px] font-semibold text-white"
-              >
-                {c.unread}
-              </span>
-            )}
+            <CountBadge size="md" count={c.unread} label={t("list.unread", { count: c.unread })} />
           </span>
         </span>
       </button>

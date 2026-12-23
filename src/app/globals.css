@@ -43,8 +43,10 @@
 
   --positive: #047857;
   --positive-bg: #ecfdf5;
+  --positive-line: #bbf7d0; /* Figma status/success-border */
   --warning: #b45309;
   --warning-bg: #fffbeb;
+  --warning-line: #fde68a; /* Figma status/warning-border */
   --negative: #dc2626;
   --negative-bg: #fef2f2;
   --negative-line: #ef4444;
@@ -126,6 +128,12 @@
   --strong-fg: #fafafa;
   --strong-image: var(--brand-gradient);
 
+  --positive: #4ade80;
+  --positive-bg: #052e16;
+  --positive-line: #166534;
+  --warning: #fbbf24;
+  --warning-bg: #451a03;
+  --warning-line: #92400e;
   --negative: #f87171;
   --negative-bg: #450a0a;
 
@@ -194,8 +202,10 @@
   --color-link: var(--brand-link);
   --color-positive: var(--positive);
   --color-positive-bg: var(--positive-bg);
+  --color-positive-line: var(--positive-line);
   --color-warning: var(--warning);
   --color-warning-bg: var(--warning-bg);
+  --color-warning-line: var(--warning-line);
   --color-negative: var(--negative);
   --color-negative-bg: var(--negative-bg);
   --color-call-accept: var(--call-accept);
@@ -268,6 +278,13 @@
   /* Paint under a transparent border too; otherwise the gradient tiles there
      and leaves a dark seam on one side and a bright one on the other. */
   background-origin: border-box;
+}
+
+/* Brand gradient as text colour (Figma: links like "Billing →", good-news KPI notes). */
+@utility text-brand {
+  background-image: var(--brand-gradient);
+  background-clip: text;
+  color: transparent;
 }
 
 /* Iconsax draws 1.5px strokes on a 24px grid. Scaled down to 16px they become

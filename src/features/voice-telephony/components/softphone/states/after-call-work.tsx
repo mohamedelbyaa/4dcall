@@ -2,12 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
+import { formatDuration } from "@/lib/format";
 import { ACW_SECONDS } from "../../../lib/machine";
-import { formatClock, formatDuration, secondsSince } from "../../../lib/format";
+import { formatClock, secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import { OUTCOMES, type View } from "../../../lib/types";
-import { useNow } from "../../../lib/use-now";
+import { useNow } from "../../../hooks/use-now";
 import { ActionButton } from "../action-button";
 import { CardShell, Eyebrow, ProgressLine } from "../card-shell";
 

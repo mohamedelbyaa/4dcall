@@ -16,7 +16,7 @@ export function MentionText({
   className?: string;
 }) {
   return (
-    <p className={cn("whitespace-pre-wrap", className)}>
+    <p dir="auto" className={cn("whitespace-pre-wrap", className)}>
       {splitMentions(text, teammates).map((s, i) =>
         s.type === "mention" ? (
           <span

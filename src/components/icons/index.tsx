@@ -126,6 +126,25 @@ export const Slash = icon(Iconsax.Slash, "Slash");
 export const Copy = icon(Iconsax.Copy, "Copy");
 export const Kanban = icon(Iconsax.Kanban, "Kanban");
 export const RowVertical = icon(Iconsax.RowVertical, "RowVertical");
+// Call flows (AI automation)
+export const Clock = icon(Iconsax.Clock, "Clock");
+export const Hierarchy = icon(Iconsax.Hierarchy, "Hierarchy");
+export const Grid8 = icon(Iconsax.Grid8, "Grid8");
+export const Routing2 = icon(Iconsax.Routing2, "Routing2");
+export const CalendarTick = icon(Iconsax.CalendarTick, "CalendarTick");
+export const People = icon(Iconsax.People, "People");
+export const Forward = icon(Iconsax.Forward, "Forward");
+export const VolumeLow1 = icon(Iconsax.VolumeLow1, "VolumeLow1");
+export const RecordCircle = icon(Iconsax.RecordCircle, "RecordCircle");
+export const CallSlash = icon(Iconsax.CallSlash, "CallSlash");
+export const UserSearch = icon(Iconsax.UserSearch, "UserSearch");
+export const UserEdit = icon(Iconsax.UserEdit, "UserEdit");
+export const Star1 = icon(Iconsax.Star1, "Star1");
+export const Tag2 = icon(Iconsax.Tag2, "Tag2");
+export const Trash = icon(Iconsax.Trash, "Trash");
+export const Maximize4 = icon(Iconsax.Maximize4, "Maximize4");
+export const Minus = icon(Iconsax.Minus, "Minus");
+
 /** The Figma cloud with an arrow (627:45770); Iconsax has no such icon. */
 export function CloudUpload({ className = "" }: { className?: string }) {
   return (
@@ -147,3 +166,5 @@ export function CloudUpload({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+export const Flash = icon(Iconsax.Flash, "Flash");
+export const MessageProgramming = icon(Iconsax.MessageProgramming, "MessageProgramming");

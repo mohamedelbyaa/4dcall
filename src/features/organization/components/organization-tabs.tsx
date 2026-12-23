@@ -1,9 +1,7 @@
 import { useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
-import { cn } from "@/lib/utils";
+import { PageTabs } from "@/components/shared/page-tabs";
 
-/** href missing = the page is not built yet. */
-const tabs: { key: OrganizationTab; href?: string }[] = [
+const tabs = [
   { key: "profile" },
   { key: "users" },
   { key: "teams" },
@@ -11,43 +9,18 @@ const tabs: { key: OrganizationTab; href?: string }[] = [
   { key: "roles" },
   { key: "audit" },
   { key: "sla" },
-];
-
-type OrganizationTab = "profile" | "users" | "teams" | "queues" | "roles" | "audit" | "sla";
+] as const;
 
 /** Pages of Organization (Figma 627:52463). */
-export function OrganizationTabs({ active }: { active: OrganizationTab }) {
+export function OrganizationTabs({ active }: { active: (typeof tabs)[number]["key"] }) {
   const t = useTranslations("Organization");
   const common = useTranslations("Common");
-  const tab = "flex h-10 items-center rounded-xl px-4 text-sm";
   return (
-    <nav aria-label={t("tabsLabel")}>
-      <ul className="flex flex-wrap gap-1">
-        {tabs.map(({ key, href }) => (
-          <li key={key}>
-            {href ? (
-              <Link
-                href={href}
-                aria-current={key === active ? "page" : undefined}
-                className={cn(
-                  tab,
-                  "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-                  key === active ? "bg-surface text-text-strong" : "text-text-muted",
-                )}
-              >
-                {t(`tabs.${key}`)}
-              </Link>
-            ) : (
-              <span
-                title={common("soon")}
-                className={cn(tab, "cursor-not-allowed text-text-subtle")}
-              >
-                {t(`tabs.${key}`)} <span className="sr-only">({common("soon")})</span>
-              </span>
-            )}
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <PageTabs
+      label={t("tabsLabel")}
+      active={active}
+      soonLabel={common("soon")}
+      tabs={tabs.map((tab) => ({ ...tab, label: t(`tabs.${tab.key}`) }))}
+    />
   );
 }

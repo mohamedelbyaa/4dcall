@@ -8,6 +8,7 @@ Product-level pieces used by more than one feature. Primitives (button, badge, a
 | `empty-state.tsx` → `EmptyState` | Empty panel or page: icon, title, help line, action |
 | `empty-state.tsx` → `EmptyLine` | Empty list inside a card |
 | `page-header.tsx` | Page title, one line under it, and the page's actions |
+| `page-tabs.tsx` | Tabs of a page that are routes, with the ones that are coming soon. `variant="bar"` puts them in one bar with icons (AI automation) |
 | `section-card.tsx` | Titled white card of a page (Home, Channels) |
 | `stat-card.tsx` | One headline number with an icon chip and a note |
 | `data-table.tsx` → `DataTable`, `TableFooter` | Every table: columns, row selection, "Showing 1–10 of 26" with Previous / Next |
@@ -24,6 +25,7 @@ Product-level pieces used by more than one feature. Primitives (button, badge, a
 | `no-access.tsx` | The page when the role can't open it |
 | `load-error.tsx` | A route's `error.tsx`: what failed and a retry button |
 | `../ui/dialog.tsx` | Centred dialog. `closeLabel` shows the X button |
+| `../ui/popover.tsx` | Small panel next to its button (Add a step) |
 | `../ui/button.tsx` → `variant="quiet" size="icon"` | Icon-only buttons of the app header |
 | `../ui/count-badge.tsx` | Unread and missed counters |
 | `../ui/initials-avatar.tsx` | Initials circle for customers and team members |

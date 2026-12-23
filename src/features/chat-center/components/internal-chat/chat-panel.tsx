@@ -2,13 +2,15 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useRef, type FormEvent } from "react";
-import { Add, ArrowLeft, EyeSlash, Send2 } from "@/components/icons";
+import { ArrowLeft, EyeSlash } from "@/components/icons";
 import { useInternal } from "../../lib/internal-store";
 import { TeamAvatarStack } from "../contact-sidebar/team-avatar";
-import { MentionPicker, useMentionInput } from "../internal-notes";
+import { useMentionInput } from "../../hooks/use-mention-input";
+import { AddMenu } from "../conversation-thread/add-menu";
+import { chatFieldStyle, MessageField } from "../message-field";
 import { ChatMessage } from "./chat-message";
 import { chatMembers } from "./lib";
-import { PanelShell } from "./panel-shell";
+import { PanelControls, PanelShell } from "./panel-shell";
 
 /**
  * Internal chat panel over the customer sidebar (Figma IC2 674:21044, IC3 674:21864):
@@ -21,7 +23,7 @@ export function ChatPanel({ conversationId, chatId }: { conversationId: string; 
   const openPanel = useInternal((s) => s.openPanel);
   const send = useInternal((s) => s.sendChatMessage);
   const pin = useInternal((s) => s.pinMessage);
-  const input = useMentionInput<HTMLInputElement>();
+  const input = useMentionInput<HTMLTextAreaElement>({ maxHeight: 120 });
   const listRef = useRef<HTMLOListElement>(null);
   const count = chat?.messages.length ?? 0;
 
@@ -32,8 +34,8 @@ export function ChatPanel({ conversationId, chatId }: { conversationId: string; 
 
   if (!chat) return null;
 
-  const submit = (e: FormEvent) => {
-    e.preventDefault();
+  const submit = (e?: FormEvent) => {
+    e?.preventDefault();
     const text = input.value.trim();
     if (!text) return;
     send(conversationId, chatId, text);
@@ -60,14 +62,7 @@ export function ChatPanel({ conversationId, chatId }: { conversationId: string; 
             <EyeSlash className="size-3.5" />
             {t("chat")}
           </span>
-          <button
-            type="button"
-            aria-label={t("close")}
-            onClick={() => openPanel(null)}
-            className="ms-auto rounded text-text-muted hover:text-text-strong"
-          >
-            <Add className="size-4 rotate-45" />
-          </button>
+          <PanelControls />
         </div>
         <div className="flex items-center gap-2.5">
           <h2 className="min-w-0 flex-1 truncate font-sans text-base font-semibold text-text-strong">
@@ -91,46 +86,19 @@ export function ChatPanel({ conversationId, chatId }: { conversationId: string; 
         ))}
       </ol>
 
-      <form onSubmit={submit} className="relative px-3 pt-2.5 pb-3">
-        {input.picker.open && (
-          <MentionPicker
-            id={input.picker.id}
-            options={input.picker.options}
-            active={input.picker.active}
-            onPick={input.picker.pick}
-            onHover={input.picker.setActive}
-            className="absolute start-3 bottom-full"
-          />
-        )}
-        <div className="flex items-center gap-2 rounded-2xl border border-teal-200 px-3 py-2.5 focus-within:ring-2 focus-within:ring-teal-200/60 dark:border-teal-600 dark:focus-within:ring-teal-600/40">
-          <label className="sr-only" htmlFor={`chat-${chatId}`}>
-            {t("chatInput")}
-          </label>
-          <input
-            id={`chat-${chatId}`}
-            placeholder={t("chatInput")}
-            autoComplete="off"
-            {...input.inputProps}
-            onKeyDown={(e) => input.onKeyDown(e)}
-            className="min-w-0 flex-1 bg-transparent text-xs text-text-strong outline-none placeholder:text-text-muted"
-          />
-          <button
-            type="button"
-            aria-label={t("mention")}
-            onClick={input.openPicker}
-            className="text-sm text-text-muted hover:text-text-strong"
-          >
-            @
-          </button>
-          <button
-            type="submit"
-            aria-label={t("send")}
-            disabled={!input.value.trim()}
-            className="flex size-[30px] items-center justify-center rounded-lg bg-indigo-500 text-white hover:bg-indigo-500/90 disabled:opacity-50"
-          >
-            <Send2 className="size-3.5 rtl:-scale-x-100" />
-          </button>
-        </div>
+      {/* Same pill input as the main composer in Internal chat mode (Figma 2499:64882). */}
+      <form onSubmit={submit} className="flex items-end gap-1 px-3 pt-2.5 pb-3">
+        <AddMenu inputId={`chat-${chatId}`} onEmoji={input.insertText} />
+        <MessageField
+          id={`chat-${chatId}`}
+          label={t("chatInput")}
+          sendLabel={t("send")}
+          input={input}
+          onSubmit={submit}
+          canSend={!!input.value.trim()}
+          fieldClassName={chatFieldStyle.field}
+          sendClassName={chatFieldStyle.send}
+        />
       </form>
     </PanelShell>
   );

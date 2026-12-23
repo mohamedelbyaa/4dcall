@@ -6,7 +6,7 @@ import { ChannelIcon } from "@/components/icons/channel-icon";
 import { formatPhone } from "@/lib/phone";
 import { cn } from "@/lib/utils";
 import type { Channel, Contact } from "../../lib/types";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 const channels: Channel[] = ["call", "whatsapp", "instagram", "messenger"];
 
@@ -18,10 +18,12 @@ export function ChannelsSection({
   contact,
   selected = null,
   onSelect,
+  onAddConnection,
 }: {
   contact: Contact;
   selected?: Channel | null;
   onSelect?: (channel: Channel) => void;
+  onAddConnection?: (channel: Channel) => void;
 }) {
   const t = useTranslations("Chat.contact");
   return (
@@ -48,14 +50,19 @@ export function ChannelsSection({
           );
           if (!handle) {
             return (
-              <li key={ch} className="flex items-center gap-3 px-2">
+              // Same box as a connected row (1px border + p-1 ps-2) so rows line up.
+              <li key={ch} className="flex items-center gap-3 border border-transparent p-1 ps-2">
                 {label}
                 <button
                   type="button"
-                  className="inline-flex h-7 items-center gap-1 rounded-full border border-line px-2 text-[13px] text-text-muted hover:bg-surface-muted"
+                  title={t("addConnection")}
+                  disabled={!onAddConnection}
+                  onClick={() => onAddConnection?.(ch)}
+                  className="inline-flex h-7 min-w-0 items-center gap-1 rounded-full border border-line px-2 text-[13px] whitespace-nowrap text-text-muted transition-colors outline-none hover:bg-surface-muted focus-visible:ring-2 focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-50"
                 >
-                  <Add className="size-4" />
-                  {t("addConnection")}
+                  <Add className="size-4 shrink-0" />
+                  <span className="truncate">{t("addConnection")}</span>{" "}
+                  <span className="sr-only">{t(`channel.${ch}`)}</span>
                 </button>
               </li>
             );

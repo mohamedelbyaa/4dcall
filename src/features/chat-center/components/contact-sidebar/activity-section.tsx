@@ -3,12 +3,12 @@
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
 import type { ContactActivity } from "../../lib/types";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 export function ActivitySection({ activity }: { activity: ContactActivity[] }) {
   const t = useTranslations("Chat.contact");
   return (
-    <SidebarSection title={t("activity")}>
+    <SidebarSection title={t("activity")} empty={activity.length === 0 && t("empty.activity")}>
       <ul className="pt-1">
         {activity.map((a, i) => (
           <li key={i} className="flex gap-3 pt-3">

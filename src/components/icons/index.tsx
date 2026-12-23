@@ -104,3 +104,67 @@ export const ArrowLeft = icon(Iconsax.ArrowLeft, "ArrowLeft");
 export const Back = icon(Iconsax.Back, "Back");
 export const Stickynote = icon(Iconsax.Stickynote, "Stickynote");
 export const MessageText = icon(Iconsax.MessageText, "MessageText");
+export const Note1 = icon(Iconsax.Note1, "Note1");
+export const EmojiHappy = icon(Iconsax.EmojiHappy, "EmojiHappy");
+export const Menu = icon(Iconsax.Menu, "Menu");
+
+// Home (2.1 Admin home)
+export const Message = icon(Iconsax.Message, "Message");
+export const Shield = icon(Iconsax.Shield, "Shield");
+export const CloudCross = icon(Iconsax.CloudCross, "CloudCross");
+
+// Channels (11.1)
+export const Electricity = icon(Iconsax.Electricity, "Electricity");
+
+// Contacts (7.x)
+export const Import = icon(Iconsax.Import, "Import");
+export const ExportIcon = icon(Iconsax.Export, "Export");
+export const ArrowUp = icon(Iconsax.ArrowUp, "ArrowUp");
+export const Slash = icon(Iconsax.Slash, "Slash");
+
+// Tickets (6.x)
+export const Copy = icon(Iconsax.Copy, "Copy");
+export const Kanban = icon(Iconsax.Kanban, "Kanban");
+export const RowVertical = icon(Iconsax.RowVertical, "RowVertical");
+// Call flows (AI automation)
+export const Clock = icon(Iconsax.Clock, "Clock");
+export const Hierarchy = icon(Iconsax.Hierarchy, "Hierarchy");
+export const Grid8 = icon(Iconsax.Grid8, "Grid8");
+export const Routing2 = icon(Iconsax.Routing2, "Routing2");
+export const CalendarTick = icon(Iconsax.CalendarTick, "CalendarTick");
+export const People = icon(Iconsax.People, "People");
+export const Forward = icon(Iconsax.Forward, "Forward");
+export const VolumeLow1 = icon(Iconsax.VolumeLow1, "VolumeLow1");
+export const RecordCircle = icon(Iconsax.RecordCircle, "RecordCircle");
+export const CallSlash = icon(Iconsax.CallSlash, "CallSlash");
+export const UserSearch = icon(Iconsax.UserSearch, "UserSearch");
+export const UserEdit = icon(Iconsax.UserEdit, "UserEdit");
+export const Star1 = icon(Iconsax.Star1, "Star1");
+export const Tag2 = icon(Iconsax.Tag2, "Tag2");
+export const Trash = icon(Iconsax.Trash, "Trash");
+export const Maximize4 = icon(Iconsax.Maximize4, "Maximize4");
+export const Minus = icon(Iconsax.Minus, "Minus");
+
+/** The Figma cloud with an arrow (627:45770); Iconsax has no such icon. */
+export function CloudUpload({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48.2315 48"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
+      className={className}
+    >
+      <path d="M20.0965 41.2174V29.2174M24.1158 33.2174L20.0965 29.2174L16.0772 33.2174" />
+      <path d="M28.1351 39.9997C34.164 40.9997 38.6651 39.0196 40.6546 37.2196C47.2262 31.4996 43.7093 20.0196 35.0477 18.9396C31.9529 0.259643 4.8829 7.33964 11.2937 25.1196" />
+      <path d="M14.6309 25.9403C13.5658 25.4003 12.3801 25.1203 11.1944 25.1403C1.82949 25.8003 1.84958 39.3603 11.1944 40.0203" />
+      <path d="M31.7932 19.7799C32.8383 19.2599 33.9637 18.9799 35.1293 18.9599" />
+    </svg>
+  );
+}
+export const Flash = icon(Iconsax.Flash, "Flash");
+export const MessageProgramming = icon(Iconsax.MessageProgramming, "MessageProgramming");

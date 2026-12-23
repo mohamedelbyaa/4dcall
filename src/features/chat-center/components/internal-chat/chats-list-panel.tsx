@@ -2,14 +2,15 @@
 
 import { useTranslations } from "next-intl";
 import { Add, EyeSlash } from "@/components/icons";
-import { useInternal } from "../../lib/internal-store";
+import { EmptyLine } from "@/components/shared/empty-state";
+import { useConversationChats, useInternal } from "../../lib/internal-store";
 import { InternalChatRow } from "./internal-chat-row";
-import { PanelShell } from "./panel-shell";
+import { PanelControls, PanelShell } from "./panel-shell";
 
 /** All internal chats of this conversation (Figma IC4, 674:22680), plus "New internal chat". */
-export function ChatsListPanel() {
+export function ChatsListPanel({ conversationId }: { conversationId: string }) {
   const t = useTranslations("Chat.internal");
-  const chats = useInternal((s) => s.chats);
+  const chats = useConversationChats(conversationId);
   const openPanel = useInternal((s) => s.openPanel);
   const setMode = useInternal((s) => s.setComposerMode);
 
@@ -20,16 +21,10 @@ export function ChatsListPanel() {
         <h2 className="min-w-0 flex-1 font-sans text-base font-semibold text-text-strong">
           {t("chats")}
         </h2>
-        <button
-          type="button"
-          aria-label={t("close")}
-          onClick={() => openPanel(null)}
-          className="rounded text-text-muted hover:text-text-strong"
-        >
-          <Add className="size-4 rotate-45" />
-        </button>
+        <PanelControls />
       </header>
       <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto px-3 pt-1 pb-3">
+        {chats.length === 0 && <EmptyLine>{t("noChats")}</EmptyLine>}
         {chats.map((c) => (
           <InternalChatRow
             key={c.id}

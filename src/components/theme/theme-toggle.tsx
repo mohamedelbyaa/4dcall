@@ -3,7 +3,7 @@
 import { Moon, Sun1 } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useSyncExternalStore } from "react";
-import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange);
@@ -13,7 +13,7 @@ function subscribe(onChange: () => void) {
 
 const isDark = () => document.documentElement.classList.contains("dark");
 
-export function ThemeToggle({ className }: { className?: string }) {
+export function ThemeToggle() {
   const t = useTranslations("Shell");
   const dark = useSyncExternalStore(subscribe, isDark, () => false);
 
@@ -25,17 +25,14 @@ export function ThemeToggle({ className }: { className?: string }) {
   }
 
   return (
-    <button
-      type="button"
+    <Button
+      variant="quiet"
+      size="icon"
       onClick={toggle}
       aria-label={dark ? t("lightMode") : t("darkMode")}
       title={dark ? t("lightMode") : t("darkMode")}
-      className={cn(
-        "inline-flex size-9 items-center justify-center rounded-lg text-text-muted transition-colors hover:bg-surface-muted hover:text-text-strong",
-        className,
-      )}
     >
       {dark ? <Sun1 className="size-[18px]" /> : <Moon className="size-[18px]" />}
-    </button>
+    </Button>
   );
 }

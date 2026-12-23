@@ -1,7 +1,7 @@
 "use client";
 
 import { useSoftphone } from "../../lib/store";
-import { useCallSimulator } from "../../lib/use-call-simulator";
+import { useCallSimulator } from "../../hooks/use-call-simulator";
 import type { View } from "../../lib/types";
 import { CallButton } from "./call-button";
 import { DemoMenu } from "./demo-menu";

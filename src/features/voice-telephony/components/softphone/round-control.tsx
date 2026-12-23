@@ -1,30 +1,24 @@
 import type { ComponentProps } from "react";
 import type { AppIcon } from "@/components/icons";
+import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/utils";
 
-/** In-call control: 38px round button with a label under it (Mute, Hold, Keypad …). */
-export function RoundControl({
+const shell =
+  "group flex w-[52px] flex-col items-center gap-[5px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50";
+
+function Face({
   icon: Icon,
   label,
   active = false,
   tone = "default",
-  pressed,
-  ...props
-}: Omit<ComponentProps<"button">, "children"> & {
+}: {
   icon: AppIcon;
   label: string;
   active?: boolean;
-  /** "hold" turns the button amber while the call is on hold. */
   tone?: "default" | "hold";
-  pressed?: boolean;
 }) {
   return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      {...props}
-      className="group flex w-[52px] flex-col items-center gap-[5px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-    >
+    <>
       <span
         className={cn(
           "flex size-[38px] items-center justify-center rounded-full bg-page text-text-strong transition-colors group-hover:bg-surface-muted",
@@ -47,6 +41,46 @@ export function RoundControl({
       >
         {label}
       </span>
+    </>
+  );
+}
+
+/** In-call control: 38px round button with a label under it (Mute, Hold, Keypad …). */
+export function RoundControl({
+  icon,
+  label,
+  active,
+  tone,
+  pressed,
+  ...props
+}: Omit<ComponentProps<"button">, "children"> & {
+  icon: AppIcon;
+  label: string;
+  active?: boolean;
+  /** "hold" turns the button amber while the call is on hold. */
+  tone?: "default" | "hold";
+  pressed?: boolean;
+}) {
+  return (
+    <button type="button" aria-pressed={pressed} {...props} className={shell}>
+      <Face icon={icon} label={label} active={active} tone={tone} />
     </button>
+  );
+}
+
+/** Same look as RoundControl, but opens a page (Notes). */
+export function RoundControlLink({
+  icon,
+  label,
+  href,
+}: {
+  icon: AppIcon;
+  label: string;
+  href: string;
+}) {
+  return (
+    <Link href={href} className={shell}>
+      <Face icon={icon} label={label} />
+    </Link>
   );
 }

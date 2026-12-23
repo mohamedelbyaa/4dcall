@@ -126,7 +126,8 @@ export type View =
     }
   | { kind: "voicemail"; voicemail: Voicemail };
 
-export type ViewKind = View["kind"];
+/** The connected-call view: controls, keypad and transfer panel share it. */
+export type ActiveView = Extract<View, { kind: "active" }>;
 
 export interface Reconnect {
   attempt: number;

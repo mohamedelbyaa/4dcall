@@ -1,3 +1,4 @@
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { cn } from "@/lib/utils";
 
 type Ring = "neutral" | "accept" | "brand" | "hold";
@@ -62,13 +63,10 @@ export function StateIcon({
 /** 32px initials circle for list rows (recent, contacts, transfer targets). */
 export function RowAvatar({ initials, className }: { initials: string; className?: string }) {
   return (
-    <span
-      className={cn(
-        "flex size-8 shrink-0 items-center justify-center rounded-full bg-page font-heading text-micro font-semibold text-text-strong",
-        className,
-      )}
-    >
-      {initials}
-    </span>
+    <InitialsAvatar
+      initials={initials}
+      size="sm"
+      className={cn("bg-page font-heading text-micro text-text-strong", className)}
+    />
   );
 }

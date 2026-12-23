@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { TickCircle } from "@/components/icons";
+import { CountBadge } from "@/components/ui/count-badge";
 import { cn } from "@/lib/utils";
 import type { InternalChat } from "../../lib/types";
 import { SelectCard } from "../contact-sidebar/select-card";
@@ -34,14 +35,7 @@ export function InternalChatRow({
           {c.title}
         </p>
         <TeamAvatarStack members={chatMembers(c)} size={c.unread > 0 ? "md" : "sm"} />
-        {c.unread > 0 && (
-          <span
-            aria-label={t("unread", { count: c.unread })}
-            className="flex size-[18px] items-center justify-center rounded-full bg-unread text-[11px] font-medium text-white"
-          >
-            {c.unread}
-          </span>
-        )}
+        <CountBadge count={c.unread} label={t("unread", { count: c.unread })} />
       </div>
       <div className="flex items-baseline gap-1.5">
         <p className="min-w-0 flex-1 truncate text-xs text-accent-text">

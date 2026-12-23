@@ -17,6 +17,11 @@ const badgeVariants = cva(
           "border-border text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         ghost: "[a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
         link: "text-primary underline-offset-4 [a&]:hover:underline",
+        // 4DCall status badges (Figma "Badge / Success|Danger|Neutral").
+        positive: "border-positive-line bg-positive-bg font-normal text-positive",
+        warning: "border-warning-line bg-warning-bg font-normal text-warning",
+        negative: "border-negative-line bg-negative-bg font-normal text-negative",
+        neutral: "border-line bg-surface-muted font-normal text-text-muted",
       },
     },
     defaultVariants: {

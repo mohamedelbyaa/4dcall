@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import Image from "next/image";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { Link, usePathname } from "@/i18n/navigation";
 import { useDirection } from "@/components/ui/direction";
@@ -9,6 +10,7 @@ import { navGroups } from "./nav-items";
 
 export function AppSidebar() {
   const t = useTranslations("Nav");
+  const app = useTranslations("App");
   const pathname = usePathname();
   const dir = useDirection();
 
@@ -16,9 +18,13 @@ export function AppSidebar() {
     <div className="sticky top-0 flex h-dvh w-rail shrink-0 py-4 ps-0">
       <nav aria-label={t("label")} className="flex w-16 flex-col gap-4 rounded-3xl px-3 py-4">
         <div className="flex h-8 items-center justify-center">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-text-strong text-xs font-medium text-surface">
-            4D
-          </span>
+          <Image
+            src="/images/4d-company.webp"
+            width={40}
+            height={40}
+            alt={app("name")}
+            className="size-8 object-contain"
+          />
         </div>
 
         <div className="flex flex-col gap-2">

@@ -2,13 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { formatPhone } from "@/lib/phone";
+import { formatDuration } from "@/lib/format";
 import { callerLines } from "../../../data/mock-data";
 import { OUTBOUND_TIMEOUT_SEC } from "../../../lib/machine";
-import { formatDuration, secondsSince } from "../../../lib/format";
+import { secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
 import type { View } from "../../../lib/types";
-import { useNow } from "../../../lib/use-now";
+import { useNow } from "../../../hooks/use-now";
 import { CallerAvatar } from "../caller-avatar";
 import { CardShell, Eyebrow, FooterLine, PartyText, ProgressLine } from "../card-shell";
 import { EndCallButton } from "../round-icon-button";

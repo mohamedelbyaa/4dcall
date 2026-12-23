@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { SearchNormal1 } from "@/components/icons";
+import { SearchInput } from "@/components/shared/search-input";
 import { useDirection } from "@/components/ui/direction";
 import {
   Select,
@@ -24,17 +24,12 @@ export function ListFilters({
   const dir = useDirection();
   return (
     <>
-      <label className="relative mt-3 block">
-        <span className="sr-only">{t("list.search")}</span>
-        <SearchNormal1 className="pointer-events-none absolute start-3 top-1/2 size-3.5 -translate-y-1/2 text-text-muted" />
-        <input
-          type="search"
-          value={filters.query}
-          onChange={(e) => onChange({ query: e.target.value })}
-          placeholder={t("list.search")}
-          className="h-10 w-full rounded-xl border border-line bg-surface-raised ps-8 pe-3 text-sm text-text-strong outline-none placeholder:text-text-muted focus-visible:ring-2 focus-visible:ring-ring/40"
-        />
-      </label>
+      <SearchInput
+        label={t("list.search")}
+        value={filters.query}
+        onChange={(e) => onChange({ query: e.target.value })}
+        containerClassName="mt-3"
+      />
 
       {/* Figma "Chat center 1": the channel filter is the view chips, so only status here. */}
       <div className="pt-3">
@@ -44,7 +39,7 @@ export function ListFilters({
         >
           <SelectTrigger
             aria-label={t("list.status")}
-            className="h-10! w-full gap-1 rounded-xl border-line bg-surface-raised ps-4 pe-3 text-text-strong *:data-[slot=select-value]:line-clamp-none"
+            className="h-10! w-full gap-1 rounded-xl border-line bg-surface-raised ps-3 pe-3 text-[13px] text-text-muted transition-colors hover:bg-surface-muted *:data-[slot=select-value]:line-clamp-none [&>svg]:size-3 [&>svg]:opacity-100"
           >
             <SelectValue />
           </SelectTrigger>

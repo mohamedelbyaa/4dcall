@@ -18,22 +18,21 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Link } from "@/i18n/navigation";
+import { formatDuration } from "@/lib/format";
 import { HOLD_WARNING_SEC } from "../../../lib/machine";
-import { formatClock, formatDuration, secondsSince } from "../../../lib/format";
+import { formatClock, secondsSince } from "../../../lib/format";
 import { partyLabel } from "../../../lib/party";
 import { useDispatch } from "../../../lib/store";
-import type { View } from "../../../lib/types";
-import { useNow } from "../../../lib/use-now";
+import type { ActiveView } from "../../../lib/types";
+import { useNow } from "../../../hooks/use-now";
 import { ActionButton } from "../action-button";
 import { CallerAvatar } from "../caller-avatar";
 import { CardShell, FooterLine, PartyText } from "../card-shell";
 import { KeypadGrid } from "../keypad-grid";
 import { Note } from "../note";
-import { RoundControl } from "../round-control";
+import { RoundControl, RoundControlLink } from "../round-control";
 import { EndCallButton } from "../round-icon-button";
 import { TransferPanel } from "./transfer-panel";
-
-type ActiveView = Extract<View, { kind: "active" }>;
 
 /** Figma "State=Active" (663:3161) and "State=On hold" (663:3231), plus the in-call keypad and transfer panel. */
 export function ActiveCard({ view }: { view: ActiveView }) {
@@ -146,15 +145,7 @@ function Controls({ view }: { view: ActiveView }) {
         label={t("active.transfer")}
         onClick={() => dispatch({ type: "setPanel", panel: "transfer", now: Date.now() })}
       />
-      <Link
-        href="/chat"
-        className="group flex w-[52px] flex-col items-center gap-[5px] rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-      >
-        <span className="flex size-[38px] items-center justify-center rounded-full bg-page text-text-strong transition-colors group-hover:bg-surface-muted">
-          <DocumentText className="size-4" />
-        </span>
-        <span className="text-micro font-medium text-text-muted">{t("active.notes")}</span>
-      </Link>
+      <RoundControlLink href="/chat" icon={DocumentText} label={t("active.notes")} />
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <RoundControl icon={More} label={t("active.more")} />

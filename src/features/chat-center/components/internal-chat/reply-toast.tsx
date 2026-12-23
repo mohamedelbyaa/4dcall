@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { conversations, teammateById } from "../../data/mock-data";
 import { useInternal } from "../../lib/internal-store";
@@ -16,8 +16,11 @@ export function useReplyToast(onOpen: (conversationId: string, chatId: string) =
   const event = useInternal((s) => s.lastReply);
   const chats = useInternal((s) => s.chats);
 
+  // An answer from before this screen opened was already announced.
+  const seen = useRef(event?.key);
+
   useEffect(() => {
-    if (!event) return;
+    if (!event || event.key === seen.current) return;
     const author = teammateById(event.authorId);
     const chat = chats.find((c) => c.id === event.chatId);
     const customer = conversations.find((c) => c.id === event.conversationId)?.name ?? "";

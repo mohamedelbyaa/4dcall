@@ -2,7 +2,6 @@ import type {
   Contact,
   ContactActivity,
   ContactNote,
-  ContactTicket,
   Conversation,
   InternalChat,
   Message,
@@ -256,7 +255,6 @@ export const conversations: Conversation[] = [
     unread: 2,
     status: "open",
     phone: "+966559876543",
-    ticket: { id: "INC-1042", status: "open" },
     contact: {
       ...contactFor("Ali Abdul Ghaffar", "AA", "Nafeth Safqa", "+966559876543"),
       onlineChannels: ["call", "whatsapp", "instagram", "messenger"],
@@ -339,14 +337,12 @@ export const conversations: Conversation[] = [
   },
 ];
 
-export const contactTickets: ContactTicket[] = [
-  { id: "INC-1042", priority: "high", title: "Review Ticket Support & Operations", current: true },
-  { id: "INC-1042", priority: "normal", title: "Review Ticket Support & Operations" },
-];
-
+// Customer sidebar data by conversation id (one contact = one conversation).
+// A customer who isn't listed has none yet.
 export const internalChats: InternalChat[] = [
   {
     id: "ic-refund",
+    conversationId: "c-ali",
     title: "Refund 4418 approval",
     memberIds: ["sara", "omar-k", "mona"],
     unread: 1,
@@ -369,7 +365,13 @@ export const internalChats: InternalChat[] = [
         time: "10:51",
         text: "Checked it. Approved \u2713",
       },
-      { id: "icm3", kind: "system", text: "Sara added Mona Osman (Supervisor)" },
+      {
+        id: "icm3",
+        kind: "system",
+        event: "member-added",
+        actorId: "sara",
+        memberId: "mona",
+      },
       {
         id: "icm4",
         kind: "text",
@@ -382,6 +384,7 @@ export const internalChats: InternalChat[] = [
   },
   {
     id: "ic-escalation",
+    conversationId: "c-ali",
     title: "Escalation \u00b7 wrong charge",
     memberIds: ["sara", "huda"],
     unread: 0,
@@ -408,23 +411,35 @@ export const internalChats: InternalChat[] = [
 
 const sara = { name: "Sara Nasser", initials: "SA", tone: "blue" as const };
 
-export const contactNotes: ContactNote[] = [
-  {
-    text: "Discussed the updated support workflow. Follow up next week with the revised onboarding steps.",
-    author: sara,
-    ago: "2 hours ago",
-    date: "12 Apr 2026",
-    pinned: true,
-  },
-  {
-    text: "Discussed the updated support workflow. Follow up next week with the revised onboarding steps.",
-    author: sara,
-    ago: "2 hours ago",
-    date: "12 Apr 2026",
-  },
-];
+export const contactNotes: Record<string, ContactNote[]> = {
+  "c-ali": [
+    {
+      text: "Discussed the updated support workflow. Follow up next week with the revised onboarding steps.",
+      author: sara,
+      ago: "2 hours ago",
+      date: "12 Apr 2026",
+      pinned: true,
+    },
+    {
+      text: "Discussed the updated support workflow. Follow up next week with the revised onboarding steps.",
+      author: sara,
+      ago: "2 hours ago",
+      date: "12 Apr 2026",
+    },
+  ],
+  "c-noura": [
+    {
+      text: "Prefers a phone call about refunds.",
+      author: sara,
+      ago: "2 hours ago",
+      date: "12 Apr 2026",
+    },
+  ],
+};
 
-export const contactActivity: ContactActivity[] = [
-  { text: "WhatsApp conversation opened", meta: "2 hours ago · Sara Nasser", tone: "brand" },
-  { text: "Voice call completed", meta: "Yesterday · 04:18 duration", tone: "ai" },
-];
+export const contactActivity: Record<string, ContactActivity[]> = {
+  "c-ali": [
+    { text: "WhatsApp conversation opened", meta: "2 hours ago · Sara Nasser", tone: "brand" },
+    { text: "Voice call completed", meta: "Yesterday · 04:18 duration", tone: "ai" },
+  ],
+};

@@ -1,14 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import type {
-  Channel,
-  Contact,
-  ContactActivity,
-  ContactNote,
-  ContactTicket,
-  InternalChat,
-} from "../../lib/types";
+import type { Channel, Contact, ContactActivity, ContactNote, InternalChat } from "../../lib/types";
 import { ActivitySection } from "./activity-section";
 import { ChannelsSection } from "./channels-section";
 import { ContactHeader } from "./contact-header";
@@ -18,20 +11,25 @@ import type { ReactNode } from "react";
 import { NotesSection } from "./notes-section";
 import { RequirementsSection } from "./requirements-section";
 import { TagsSection } from "./tags-section";
-import { TicketsSection } from "./tickets-section";
 
 export interface ContactSidebarProps {
   contact: Contact;
-  tickets: ContactTicket[];
-  internalChats: InternalChat[];
+  /** The customer's tickets, from the Tickets module. */
+  ticketsSlot?: ReactNode;
+  /** For the static internal chat section; not needed with internalChatSlot. */
+  internalChats?: InternalChat[];
   notes: ContactNote[];
   activity: ContactActivity[];
   /** Channel whose messages the thread is showing (highlighted). */
   selectedChannel?: Channel | null;
   /** Click on a connected channel; leave out to make the rows static. */
   onChannelSelect?: (channel: Channel) => void;
+  /** "Add Connection" on a missing channel; leave out to disable the button. */
+  onAddConnection?: (channel: Channel) => void;
   /** Replaces the static internal chat section (the Chat center passes a live one). */
   internalChatSlot?: ReactNode;
+  /** Replaces the header's "More" button (the contact profile adds Unblock and its own menu). */
+  contactActions?: ReactNode;
 }
 
 /**
@@ -40,13 +38,15 @@ export interface ContactSidebarProps {
  */
 export function ContactSidebar({
   contact,
-  tickets,
-  internalChats,
+  ticketsSlot,
+  internalChats = [],
   notes,
   activity,
   selectedChannel = null,
   onChannelSelect,
+  onAddConnection,
   internalChatSlot,
+  contactActions,
 }: ContactSidebarProps) {
   const t = useTranslations("Chat.contact");
   return (
@@ -54,10 +54,15 @@ export function ContactSidebar({
       aria-label={t("title")}
       className="flex min-h-0 flex-col overflow-y-auto rounded-[20px] bg-surface"
     >
-      <ContactHeader contact={contact} />
+      <ContactHeader contact={contact} actions={contactActions} />
       <div className="flex flex-col px-5 pb-6">
-        <ChannelsSection contact={contact} selected={selectedChannel} onSelect={onChannelSelect} />
-        <TicketsSection tickets={tickets} />
+        <ChannelsSection
+          contact={contact}
+          selected={selectedChannel}
+          onSelect={onChannelSelect}
+          onAddConnection={onAddConnection}
+        />
+        {ticketsSlot}
         <DetailsSection contact={contact} />
         <RequirementsSection contact={contact} />
         {internalChatSlot ?? <InternalChatSection chats={internalChats} />}

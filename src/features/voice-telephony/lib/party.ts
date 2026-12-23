@@ -1,5 +1,5 @@
 import { parsePhoneNumberFromString } from "libphonenumber-js";
-import { formatPhone } from "@/lib/phone";
+import { formatPhone, phoneMatches } from "@/lib/phone";
 import type { Party } from "./types";
 
 /** Name, or the formatted number for unknown callers. */
@@ -21,13 +21,8 @@ const digitsOf = (s: string) => s.replace(/\D/g, "");
 export function searchContacts(contacts: Party[], query: string): Party[] {
   const q = query.trim().toLowerCase();
   if (!q) return contacts;
-  const qDigits = digitsOf(q);
-  // "055…" should match "+96655…".
-  const local = qDigits.startsWith("0") ? qDigits.slice(1) : qDigits;
   return contacts.filter(
-    (c) =>
-      (c.name ?? "").toLowerCase().includes(q) ||
-      (local.length >= 3 && digitsOf(c.phone).includes(local)),
+    (c) => (c.name ?? "").toLowerCase().includes(q) || phoneMatches(c.phone, q),
   );
 }
 

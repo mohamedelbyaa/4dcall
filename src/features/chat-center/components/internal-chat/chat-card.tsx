@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { EyeSlash } from "@/components/icons";
+import { CountBadge } from "@/components/ui/count-badge";
 import { cn } from "@/lib/utils";
 import { useInternal } from "../../lib/internal-store";
 import { TeamAvatarStack } from "../contact-sidebar/team-avatar";
@@ -39,14 +40,7 @@ export function ChatCard({ chatId }: { chatId: string }) {
           </span>
           <span className="flex-1" />
           <TeamAvatarStack members={chatMembers(chat)} size="md" />
-          {chat.unread > 0 && (
-            <span
-              aria-label={t("unread", { count: chat.unread })}
-              className="flex size-[18px] items-center justify-center rounded-full bg-unread text-[11px] font-medium text-white"
-            >
-              {chat.unread}
-            </span>
-          )}
+          <CountBadge count={chat.unread} label={t("unread", { count: chat.unread })} />
         </span>
         <span className="flex items-baseline gap-1.5">
           {last && (

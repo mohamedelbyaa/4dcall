@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { SidebarSection } from "./sidebar-section";
+import { SidebarSection } from "@/components/shared/sidebar-section";
 
 export function TagsSection({ tags }: { tags: string[] }) {
   const t = useTranslations("Chat.contact");

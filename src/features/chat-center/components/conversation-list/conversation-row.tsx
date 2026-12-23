@@ -2,12 +2,14 @@
 
 import { useTranslations } from "next-intl";
 import { ChannelIcon } from "@/components/icons/channel-icon";
+import { CountBadge } from "@/components/ui/count-badge";
+import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { cn } from "@/lib/utils";
 import type { Conversation } from "../../lib/types";
 
 /**
- * One row of the list. States (Figma 2408:78236): default = divider line,
- * hover = soft fill and no lines, selected = rounded fill + border.
+ * One row of the list. States (Figma 2490:221880): default = divider line,
+ * hover = soft fill and no lines, selected = rounded (16px) fill, no border.
  */
 export function ConversationRow({
   conversation: c,
@@ -36,20 +38,29 @@ export function ConversationRow({
           "flex w-full gap-3 border border-transparent p-4 text-start transition-[background-color]",
           divider && "border-b-line",
           selected
-            ? "rounded-3xl border-line bg-surface-muted"
-            : "hover:rounded-3xl hover:border-transparent hover:bg-surface-muted/60",
+            ? "rounded-2xl bg-surface-muted"
+            : "hover:rounded-2xl hover:border-transparent hover:bg-surface-muted/60",
         )}
       >
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-semibold text-avatar-text">
-          {c.initials}
-        </span>
+        <InitialsAvatar initials={c.initials} />
         <span className="flex min-w-0 flex-1 flex-col">
+          {/* dir="auto": English names and previews keep their own direction in the Arabic UI;
+              self-start keeps each line on the page's start side. */}
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-sm font-semibold text-text-strong">{c.name}</span>
-            <span className="shrink-0 text-[11px] text-text-muted">{c.time}</span>
+            <span dir="auto" className="truncate text-[13px] font-medium text-text-strong">
+              {c.name}
+            </span>
+            <bdi className="shrink-0 text-[11px] text-text-muted">{c.time}</bdi>
           </span>
-          <span className="truncate pt-0.5 text-xs text-text-muted">{c.company}</span>
-          <span className="truncate pt-2 text-xs text-text-muted">{c.preview}</span>
+          <span
+            dir="auto"
+            className="max-w-full self-start truncate pt-0.5 text-xs text-text-muted"
+          >
+            {c.company}
+          </span>
+          <span dir="auto" className="max-w-full self-start truncate pt-2 text-xs text-text-muted">
+            {c.preview}
+          </span>
           <span className="flex items-center justify-between gap-2 pt-2">
             <span className="flex min-w-0 gap-1 overflow-hidden">
               {(c.ai ? (["ai"] as const) : c.channels).map((ch) => (
@@ -62,14 +73,7 @@ export function ConversationRow({
                 </span>
               ))}
             </span>
-            {c.unread > 0 && (
-              <span
-                aria-label={t("list.unread", { count: c.unread })}
-                className="flex size-5 shrink-0 items-center justify-center rounded-full bg-red-600 text-[11px] font-semibold text-white"
-              >
-                {c.unread}
-              </span>
-            )}
+            <CountBadge size="md" count={c.unread} label={t("list.unread", { count: c.unread })} />
           </span>
         </span>
       </button>

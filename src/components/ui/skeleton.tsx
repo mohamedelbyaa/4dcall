@@ -4,7 +4,8 @@ function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="skeleton"
-      className={cn("animate-pulse rounded-md bg-accent", className)}
+      // bg-accent is the page colour in light mode, so blocks on the page would not show.
+      className={cn("animate-pulse rounded-md bg-line", className)}
       {...props}
     />
   )

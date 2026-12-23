@@ -1,18 +1,18 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { SearchNormal1 } from "@/components/icons";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { EmptyLine } from "@/components/shared/empty-state";
+import { SearchInput } from "@/components/shared/search-input";
 import { cn } from "@/lib/utils";
+import { formatDuration } from "@/lib/format";
 import { transferTargets } from "../../../data/mock-data";
-import { formatDuration, secondsSince, timestamp } from "../../../lib/format";
+import { secondsSince, timestamp } from "../../../lib/format";
 import { useDispatch } from "../../../lib/store";
-import type { TransferMode, TransferTarget, View } from "../../../lib/types";
+import type { ActiveView, TransferTarget } from "../../../lib/types";
 import { ActionButton, ActionRow } from "../action-button";
 import { RowAvatar } from "../caller-avatar";
 import { CardShell, CardTitleRow } from "../card-shell";
-
-type ActiveView = Extract<View, { kind: "active" }>;
+import { SegmentedTabs } from "../segmented-tabs";
 
 /** Figma "State=Transfer" (663:3350). The customer is on hold while the agent picks someone. */
 export function TransferPanel({ view, now }: { view: ActiveView; now: number }) {
@@ -35,19 +35,14 @@ export function TransferPanel({ view, now }: { view: ActiveView; now: number }) 
           </span>
         }
       />
-      <label className="relative w-full">
-        <span className="sr-only">{t("transfer.search")}</span>
-        <SearchNormal1 className="pointer-events-none absolute start-3 top-1/2 size-3.5 -translate-y-1/2 text-text-muted" />
-        <input
-          type="search"
-          autoFocus
-          value={query}
-          onChange={(e) => dispatch({ type: "setTransferQuery", query: e.target.value })}
-          placeholder={t("transfer.search")}
-          className="h-10 w-full rounded-[10px] bg-page ps-8 pe-3 text-body-xxs text-text-strong outline-none placeholder:text-text-muted focus-visible:ring-2 focus-visible:ring-ring/40"
-        />
-      </label>
-      <ul role="listbox" aria-label={t("transfer.title")} className="flex w-full flex-col gap-1">
+      <SearchInput
+        variant="filled"
+        label={t("transfer.search")}
+        autoFocus
+        value={query}
+        onChange={(e) => dispatch({ type: "setTransferQuery", query: e.target.value })}
+      />
+      <ul aria-label={t("transfer.title")} className="flex w-full flex-col gap-1">
         {targets.map((x) => (
           <TargetRow
             key={x.id}
@@ -57,29 +52,19 @@ export function TransferPanel({ view, now }: { view: ActiveView; now: number }) 
           />
         ))}
         {targets.length === 0 && (
-          <li className="py-3 text-center text-xs text-text-muted">{t("transfer.empty")}</li>
+          <li>
+            <EmptyLine>{t("transfer.empty")}</EmptyLine>
+          </li>
         )}
       </ul>
-      <Tabs
+      <SegmentedTabs
         value={mode}
-        onValueChange={(m) => dispatch({ type: "setTransferMode", mode: m as TransferMode })}
-        className="w-full"
-      >
-        <TabsList className="h-10 w-full rounded-[10px] bg-page p-1">
-          <TabsTrigger
-            value="warm"
-            className="rounded-lg text-xs data-[state=active]:bg-surface-muted"
-          >
-            {t("transfer.warm")}
-          </TabsTrigger>
-          <TabsTrigger
-            value="cold"
-            className="rounded-lg text-xs data-[state=active]:bg-surface-muted"
-          >
-            {t("transfer.cold")}
-          </TabsTrigger>
-        </TabsList>
-      </Tabs>
+        onChange={(m) => dispatch({ type: "setTransferMode", mode: m })}
+        options={[
+          { value: "warm", label: t("transfer.warm") },
+          { value: "cold", label: t("transfer.cold") },
+        ]}
+      />
       <ActionRow>
         <ActionButton tone="quiet" onClick={() => dispatch({ type: "cancelTransfer" })}>
           {t("cancel")}
@@ -116,10 +101,11 @@ function TargetRow({
       : t("transfer.agentAvailable", { count: target.count ?? 0 })
     : t("transfer.busy");
   return (
-    <li role="option" aria-selected={selected} aria-disabled={!target.available}>
+    <li>
       <button
         type="button"
         onClick={onSelect}
+        aria-pressed={selected}
         disabled={!target.available}
         className={cn(
           "flex w-full items-center gap-2.5 rounded-[10px] p-2.5 text-start transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring/50",

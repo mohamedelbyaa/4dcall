@@ -80,16 +80,16 @@
     },
     "thread": {
       "assign": "Assign",
-      "createTicket": "Create ticket",
       "more": "More actions",
       "today": "Today",
-      "ticketOpen": "Ticket {id} open",
       "noneTitle": "Pick a conversation",
       "noneBody": "Choose a conversation from the list to see the thread.",
       "yesterday": "Yesterday",
       "filtered": "Showing {channel} only",
       "showAll": "Show all",
-      "emptyChannel": "No {channel} messages in this conversation yet."
+      "emptyChannel": "No {channel} messages in this conversation yet.",
+      "emptyTitle": "No conversations yet",
+      "emptyBody": "Calls and messages with this customer will show here."
     },
     "call": {
       "play": "Play recording",
@@ -99,13 +99,17 @@
     "composer": {
       "placeholder": "Write a reply…",
       "add": "Add",
-      "attach": "Attach a file",
-      "send": "Send reply"
+      "attach": "Attach a file or image",
+      "send": "Send reply",
+      "noChannel": "No written messages yet",
+      "more": "More options",
+      "quickReplies": "Quick replies",
+      "template": "WhatsApp template",
+      "emoji": "Emoji"
     },
     "contact": {
       "title": "Contact",
       "call": "Call",
-      "tickets": "Tickets",
       "details": "Contact Detail",
       "requirements": "Requirements",
       "tags": "Tags",
@@ -123,10 +127,6 @@
       "segment": "Segment",
       "createdDate": "Created Date",
       "budget": "Budget",
-      "priority": {
-        "high": "High",
-        "normal": "Normal"
-      },
       "channels": "Channels",
       "addConnection": "Add Connection",
       "internalChat": "Internal Chat",
@@ -138,7 +138,12 @@
         "instagram": "Instagram",
         "messenger": "Messenger"
       },
-      "filterChannel": "Show only {channel} messages"
+      "filterChannel": "Show only {channel} messages",
+      "empty": {
+        "internalChat": "No internal chats yet",
+        "notes": "No notes yet",
+        "activity": "No activity yet"
+      }
     },
     "internal": {
       "button": "Internal",
@@ -183,12 +188,23 @@
       "chatPanel": "Internal chat: {title}",
       "messagesOpen": "{count, plural, one {# message} other {# messages}} · Open →",
       "backToList": "Back to internal chats",
+      "movePanel": "Move panel. Drag it anywhere, or use the arrow keys. Double-click to put it back at its usual size.",
+      "resizePanel": "Resize panel",
       "close": "Close",
       "newChat": "New internal chat",
+      "noChats": "No internal chats yet",
       "chatInput": "Write to the team… @ to add someone",
       "send": "Send",
       "replied": "<b>{name}</b> replied in internal chat",
-      "open": "Open"
+      "open": "Open",
+      "mentionShort": "Mention",
+      "memberAdded": "{actor} added {member}",
+      "memberAddedWithRole": "{actor} added {member} ({role})"
+    },
+    "link": {
+      "done": "{channel} linked to <bdi>{name}</bdi>",
+      "moved": "{count, plural, one {# conversation} other {# conversations}} moved into this conversation",
+      "undo": "Undo"
     }
   },
   "Softphone": {
@@ -374,6 +390,1451 @@
       "targetAnswers": "Target answers",
       "targetNoAnswer": "Target doesn’t answer",
       "status": "My status"
+    }
+  },
+  "Home": {
+    "page": {
+      "title": "Home",
+      "subtitle": "Admin · Organization overview · {timeZone}",
+      "invite": "Invite people",
+      "addChannel": "Add channel"
+    },
+    "kpi": {
+      "openConversations": {
+        "label": "Open conversations",
+        "note": "{count} unassigned"
+      },
+      "callsToday": {
+        "label": "Calls today",
+        "note": "answer rate {rate}"
+      },
+      "slaBreach": {
+        "label": "SLA breach rate",
+        "note": "target under {target}"
+      },
+      "agentsOnline": {
+        "label": "Agents online",
+        "note": "{count} on break"
+      },
+      "openTickets": {
+        "label": "Open tickets",
+        "note": "{count} overdue"
+      }
+    },
+    "plan": {
+      "title": "Plan & usage",
+      "renews": "Renews {date}",
+      "billing": "Billing",
+      "active": "Active",
+      "usage": "{used} of {limit}",
+      "meters": {
+        "agentSeats": "Agent seats",
+        "supervisorSeats": "Supervisor seats",
+        "callMinutes": "Call minutes",
+        "whatsappConversations": "WhatsApp conversations"
+      }
+    },
+    "setup": {
+      "title": "Organization setup",
+      "progress": "{done} of {total} essential steps complete",
+      "configure": "Configure",
+      "done": "Done",
+      "notDone": "Not done yet",
+      "steps": {
+        "profile": {
+          "title": "Organization profile",
+          "detail": "Business details and regional settings"
+        },
+        "number": {
+          "title": "Configure a phone number",
+          "detail": "One number requires a destination"
+        },
+        "callFlow": {
+          "title": "Publish a call flow",
+          "detail": "{flow} is published"
+        },
+        "team": {
+          "title": "Create a team",
+          "detail": "{count, plural, one {{countText} team is active} other {{countText} teams are active}}"
+        },
+        "inviteAgent": {
+          "title": "Invite an agent",
+          "detail": "Your first agent has joined"
+        },
+        "whatsapp": {
+          "title": "Connect WhatsApp",
+          "detail": "Complete connection verification"
+        }
+      }
+    },
+    "channels": {
+      "title": "Channel health",
+      "subtitle": "Connection and delivery",
+      "link": "Channels",
+      "names": {
+        "voice": "Voice",
+        "whatsapp": "WhatsApp Business",
+        "webchat": "Web chat",
+        "instagram": "Instagram",
+        "email": "Email"
+      },
+      "details": {
+        "uptime": "Connected · {uptime} uptime",
+        "quality": "Quality rating: High",
+        "sites": "Connected · {count, plural, one {{countText} site} other {{countText} sites}}",
+        "tokenExpired": "{days, plural, one {Token expired yesterday} other {Token expired {daysText} days ago}}",
+        "notConnected": "Not connected",
+        "tokenExpires": "Token expires in {days, plural, one {{daysText} day} other {{daysText} days}}"
+      },
+      "state": {
+        "healthy": "Healthy",
+        "reconnect": "Reconnect",
+        "notConnected": "Set up",
+        "expiring": "Expiring"
+      }
+    },
+    "activity": {
+      "title": "Recent admin activity",
+      "subtitle": "Last 24 hours",
+      "link": "Audit log",
+      "system": "System",
+      "yesterday": "Yesterday {time}",
+      "empty": "No admin changes in the last 24 hours.",
+      "role": "{role, select, admin {Admin} supervisor {Supervisor} agent {Agent} other {{role}}}",
+      "items": {
+        "addedUser": "added {user} as {role}",
+        "changedSla": "changed the SLA target for {team} to {target} s",
+        "createdQueue": "created the queue “{queue}”",
+        "templateApproved": "WhatsApp template “{template}” approved"
+      }
+    },
+    "team": {
+      "title": "Team & seats",
+      "subtitle": "{seats} seats on the {plan} plan",
+      "link": "Users",
+      "admins": "Admins",
+      "supervisors": "Supervisors",
+      "agents": "Agents",
+      "invited": "Invited, not accepted",
+      "seatWarning": "{left} seats left. Adding a {next, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} agent moves you to the next plan tier."
+    },
+    "queues": {
+      "title": "Queue performance",
+      "subtitle": "Live operational summary",
+      "link": "View queues",
+      "columns": {
+        "queue": "Queue",
+        "available": "Available",
+        "waiting": "Waiting",
+        "avgWait": "Avg. wait",
+        "sla": "SLA"
+      },
+      "noWait": "No wait",
+      "empty": "No queues yet. Create one to route calls and chats to a team."
+    },
+    "alerts": {
+      "title": "Operational alerts",
+      "open": "{count} open",
+      "empty": "No open alerts. Everything is running.",
+      "items": {
+        "numberNeedsRouting": {
+          "title": "Number needs routing",
+          "body": "<num>{number}</num> has no call flow assigned."
+        },
+        "whatsappCheckFailed": {
+          "title": "WhatsApp check failed",
+          "body": "Reconnect the demo account to restore status checks."
+        }
+      }
+    },
+    "error": {
+      "title": "We couldn't load the home page",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    }
+  },
+  "Channels": {
+    "soon": "Coming soon",
+    "names": {
+      "voice": "Voice",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "email": "Email",
+      "livechat": "Live chat",
+      "sms": "SMS",
+      "telegram": "Telegram"
+    },
+    "about": {
+      "voice": "Phone calls to your business numbers",
+      "whatsapp": "Messages to your WhatsApp number",
+      "instagram": "Direct messages to your Instagram account",
+      "messenger": "Messages sent to your Facebook page",
+      "email": "Forward support@ into the Chat center",
+      "livechat": "A widget on your website",
+      "sms": "One-way notifications and OTP",
+      "telegram": "Popular with some KSA segments"
+    },
+    "status": {
+      "healthy": "Healthy",
+      "expiring": "Expiring",
+      "notConnected": "Not connected",
+      "later": "Later"
+    },
+    "details": {
+      "voice": "{numbers, plural, one {{numbersText} number} other {{numbersText} numbers}} · {flows, plural, one {{flowsText} call flow} other {{flowsText} call flows}} · {uptime} uptime",
+      "whatsapp": "{numbers, plural, one {{numbersText} number} other {{numbersText} numbers}} · quality High · {templates, plural, one {{templatesText} template} other {{templatesText} templates}}",
+      "tokenExpires": "<bdi>{handle}</bdi> · token expires in {days, plural, one {{daysText} day} other {{daysText} days}}",
+      "connectedAs": "Connected as <bdi>{name}</bdi>"
+    },
+    "actions": {
+      "add": "Add channel",
+      "analytics": "Channel analytics",
+      "manage": "Manage",
+      "connect": "Connect",
+      "reconnect": "Reconnect",
+      "readPlan": "Read the plan",
+      "cancel": "Cancel",
+      "saveDraft": "Save as draft"
+    },
+    "hub": {
+      "title": "Channels",
+      "subtitle": "Every way customers reach you · all of them land in the Chat center",
+      "connected": "Connected",
+      "connectedNote": "{count, plural, =0 {No channel is live yet} one {{countText} channel is live and reaching the Chat center} other {{countText} channels are live and reaching the Chat center}}",
+      "available": "Available",
+      "availableNote": "Add any of these. They all land in the same Chat center.",
+      "noneConnected": "No channels connected yet. Connect one below to start receiving messages.",
+      "allConnected": "Every available channel is connected."
+    },
+    "stats": {
+      "live": "Channels live",
+      "liveNote": "of {total} available",
+      "interactions": "Interactions today",
+      "interactionsNote": "across all channels",
+      "coverage": "Identity coverage",
+      "coverageNote": "social-only contacts cannot be matched to a call",
+      "coverageFull": "every contact has a phone number",
+      "incidents": "Incidents, 30 days",
+      "incidentsNote": "{channel} token, {days, plural, =0 {today} one {yesterday} other {{daysText} days ago}}",
+      "noIncidents": "no incidents"
+    },
+    "add": {
+      "title": "Add a channel",
+      "subtitle": "Every channel you connect lands in the same Chat center, on the same contact",
+      "pick": "Pick a channel",
+      "pickNote": "What it needs before it can go live"
+    },
+    "connect": {
+      "status": {
+        "form": "Not connected",
+        "connecting": "Connecting…",
+        "connected": "Connected",
+        "failed": "Failed"
+      },
+      "name": "Channel name",
+      "namePlaceholder": "e.g. Northstar · {channel}",
+      "nameHint": "Agents see this name on every conversation",
+      "pageId": "Page ID",
+      "pageIdPlaceholder": "Paste the Facebook Page ID",
+      "token": "Page access token",
+      "tokenPlaceholder": "Paste the token",
+      "tokenHint": "Stored encrypted. Only admins can see or change it.",
+      "tokenHelp": "How do I get the token?",
+      "connectedTitle": "{page} page is connected",
+      "connectedBody": "New messages now land in the Chat center. Default team: {team} · routing: round robin.",
+      "failedTitle": "Could not connect",
+      "failedToken": "The token is wrong or has expired. Create a new one in Meta Business settings and paste it again.",
+      "failedNetwork": "The connection dropped. Your details are still here. Check your internet and try again.",
+      "errors": {
+        "required": "This field is required",
+        "pageIdDigits": "The Page ID is numbers only",
+        "tokenExpired": "Token expired on {date}",
+        "tokenWrong": "Meta did not accept this token"
+      },
+      "back": "Back to channels",
+      "openChat": "Open in Chat center",
+      "retry": "Try again"
+    },
+    "link": {
+      "title": "Link a {channel} account",
+      "body": "Find {name}'s {channel} account. Its conversations will move into this conversation.",
+      "label": "{channel} account",
+      "placeholder": "@username",
+      "continue": "Continue",
+      "searching": "Searching…",
+      "linked": "Linked",
+      "failed": "Couldn't link",
+      "taken": "This account is already linked to <bdi>{name}</bdi>. An account can belong to one contact only.",
+      "notFound": "No {channel} account with this username. Check the spelling and try again.",
+      "network": "The connection dropped. Check your internet and try again.",
+      "close": "Close"
+    },
+    "noAccess": {
+      "title": "You don't have access to this",
+      "body": "Ask an admin."
+    },
+    "error": {
+      "title": "Couldn't load your channels",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    }
+  },
+  "Contacts": {
+    "title": "Contacts",
+    "subtitle": "Manage customer context, tags, and interaction history preferences.",
+    "counts": "{contacts, plural, one {# contact} other {# contacts}} · {blocked} blocked",
+    "soon": "Soon",
+    "unknownNumber": "Unknown number",
+    "roleAt": "<bdi>{role}</bdi> at <bdi>{company}</bdi>",
+    "actions": {
+      "export": "Export",
+      "import": "Import",
+      "add": "New contact",
+      "blockNumber": "Block number",
+      "cancel": "Cancel",
+      "close": "Close",
+      "retry": "Try again"
+    },
+    "stages": {
+      "new": "New",
+      "salesLead": "Sales lead",
+      "qualified": "Qualified",
+      "proposal": "Proposal",
+      "activation": "Activation",
+      "activeCustomer": "Active customer",
+      "returning": "Returning",
+      "priority": "Priority"
+    },
+    "channels": {
+      "call": "Phone",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    },
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "email": "Email",
+      "company": "Company",
+      "role": "Role",
+      "address": "Address",
+      "stage": "Stage",
+      "tags": "Tags",
+      "channels": "Channels",
+      "segment": "Segment",
+      "creator": "Created by",
+      "created": "Created on",
+      "interactions": "Interactions"
+    },
+    "filters": {
+      "search": "Search by name, phone, email or company…",
+      "creator": "Creator",
+      "allCreators": "All creators",
+      "company": "Company",
+      "allCompanies": "All companies",
+      "more": "More filters",
+      "moreActive": "More filters, {count} active",
+      "any": "Any",
+      "clear": "Clear filters"
+    },
+    "list": {
+      "label": "Contacts",
+      "search": "Search contacts, companies…",
+      "more": "More options",
+      "openBlocked": "Blocked contacts · {count}",
+      "select": "Select",
+      "selectRow": "Select {name}",
+      "menu": "Actions",
+      "rowMenu": "Actions for {name}",
+      "interactions": "{count, plural, =0 {No interactions} one {# interaction} other {# interactions}}",
+      "noChannels": "No channels",
+      "blocked": "Blocked",
+      "showing": "Showing {from}–{to} of {total}",
+      "selected": "{count, plural, other {# selected}}",
+      "clearSelection": "Clear selection",
+      "previous": "Previous",
+      "next": "Next",
+      "emptyTitle": "No contacts yet",
+      "emptyBody": "Add your first customer, or import your list from a CSV file.",
+      "noResultsTitle": "No contacts match",
+      "noResultsBody": "Try another name or number, or clear the filters."
+    },
+    "menu": {
+      "edit": "Edit contact",
+      "merge": "Merge with…",
+      "block": "Block contact",
+      "unblock": "Unblock contact",
+      "delete": "Delete contact"
+    },
+    "form": {
+      "addTitle": "New contact",
+      "addBody": "A phone number or an email is enough to start.",
+      "editTitle": "Edit contact",
+      "editBody": "Changes show for the whole team.",
+      "optional": "Optional",
+      "phoneHint": "Any format works. We save it as +966.",
+      "tagsHint": "Separate tags with a comma",
+      "add": "Add contact",
+      "save": "Save changes",
+      "saving": "Saving…",
+      "failed": "Couldn't save. Your details are still here, try again.",
+      "errors": {
+        "nameRequired": "Write the customer's name",
+        "tooLong": "This is too long",
+        "tooShort": "This number is too short",
+        "invalid": "This isn't a valid phone number",
+        "emailInvalid": "This isn't a valid email",
+        "phoneOrEmail": "Add a phone number or an email",
+        "phoneTaken": "This number belongs to <link>{name}</link>"
+      }
+    },
+    "blocked": {
+      "title": "Blocked contacts",
+      "back": "Back to all contacts",
+      "subtitle": "{count} blocked · calls rejected, messages saved but not routed",
+      "label": "Blocked contacts",
+      "contact": "Contact",
+      "phone": "Phone",
+      "reason": "Reason",
+      "by": "Blocked by",
+      "date": "Date",
+      "expires": "Expires",
+      "never": "Never",
+      "action": "Action",
+      "unblock": "Unblock",
+      "unblockName": "Unblock {name}",
+      "allReasons": "Reason",
+      "allPeople": "Blocked by",
+      "allChannels": "Channel",
+      "channel": "Channel",
+      "emptyTitle": "No one is blocked",
+      "emptyBody": "Numbers you block show here, and you can unblock them any time.",
+      "noResultsTitle": "No blocked numbers match"
+    },
+    "reasons": {
+      "spam": "Spam",
+      "abusive": "Abusive",
+      "wrongNumber": "Wrong number",
+      "other": "Other"
+    },
+    "block": {
+      "title": "Block a number",
+      "contactTitle": "Block <bdi>{name}</bdi>?",
+      "body": "Calls are stopped. Messages are saved on the profile but not routed to the team.",
+      "phone": "Phone number",
+      "reason": "Reason",
+      "onCall": "When they call",
+      "reject": "Reject the call",
+      "message": "Play a short message, then hang up",
+      "duration": "Block for",
+      "forever": "Forever",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "submit": "Block number",
+      "submitContact": "Block contact",
+      "submitting": "Blocking…",
+      "done": "<bdi>{name}</bdi> is blocked",
+      "required": "Write a phone number",
+      "taken": "This number is already blocked",
+      "failed": "Couldn't block the number. Try again."
+    },
+    "unblock": {
+      "title": "Unblock <bdi>{name}</bdi>?",
+      "body": "Calls and messages from <bdi>{phone}</bdi> will reach your team again. Messages saved while blocked stay on the profile.",
+      "bodyNoPhone": "Their messages will reach your team again. Messages saved while blocked stay on the profile.",
+      "submit": "Unblock",
+      "submitting": "Unblocking…",
+      "done": "<bdi>{name}</bdi> is unblocked",
+      "failed": "Couldn't unblock. Try again."
+    },
+    "delete": {
+      "title": "Delete <bdi>{name}</bdi>?",
+      "body": "The contact's details are removed and this can't be undone. Conversations and tickets stay, and show \"Deleted contact\".",
+      "submit": "Delete contact",
+      "submitting": "Deleting…",
+      "done": "<bdi>{name}</bdi> was deleted",
+      "failed": "Couldn't delete the contact. Try again."
+    },
+    "saved": {
+      "added": "<bdi>{name}</bdi> was added",
+      "edited": "Changes saved"
+    },
+    "profile": {
+      "open": "Open profile",
+      "notFoundTitle": "This contact isn't here",
+      "notFoundBody": "It was deleted or the link is wrong.",
+      "back": "Back to contacts"
+    },
+    "import": {
+      "title": "Import contacts",
+      "drop": "Drag and drop your CSV file here",
+      "limits": "CSV only · up to 10 MB or 50,000 rows · first row must be column names",
+      "browse": "Browse files",
+      "reading": "Reading the file…",
+      "fileInfo": "<bdi>{size}</bdi> · {rows, plural, one {# row} other {# rows}} · {columns, plural, one {# column} other {# columns}}",
+      "ready": "Ready",
+      "remove": "Remove",
+      "removeFile": "Remove {name}",
+      "problems": {
+        "notCsv": "This isn't a CSV file. In Excel, use Save as and choose CSV.",
+        "empty": "The file has no rows under the column names.",
+        "tooLarge": "The file is over 10 MB or 50,000 rows. Split it and import each part.",
+        "unreadable": "We couldn't read this file. Try saving it again as CSV."
+      },
+      "columns": "Columns",
+      "columnsHint": "We matched them by name. Change any that are wrong.",
+      "skipColumn": "Don't import",
+      "noPhoneColumn": "Choose the column that has the phone numbers",
+      "existing": "If a phone number already exists",
+      "update": "Update the existing contact (recommended)",
+      "skip": "Skip the row",
+      "countNew": "New",
+      "countExisting": "Already in Contacts",
+      "countErrors": "Rows with errors",
+      "converted": "{count, plural, one {# phone number was} other {# phone numbers were}} converted to international format",
+      "errorsTitle": "These rows won't be imported",
+      "errorsMore": "and {count} more",
+      "row": "Row",
+      "problem": "Problem",
+      "errors": {
+        "phoneMissing": "Phone is missing",
+        "tooShort": "Phone is too short",
+        "invalid": "Not a valid phone number",
+        "repeated": "Same phone as row {row}"
+      },
+      "downloadErrors": "Download error rows",
+      "submit": "{count, plural, =0 {Import} one {Import # contact} other {Import # contacts}}",
+      "importing": "Importing contacts…",
+      "progress": "{done} of {total}",
+      "keepOpen": "Keep this window open until it finishes.",
+      "doneTitle": "{count, plural, =0 {No contacts imported} one {# contact imported} other {# contacts imported}}",
+      "doneTag": "Tagged \"{tag}\"",
+      "tag": "Import · {date}",
+      "created": "Created",
+      "updated": "Updated",
+      "skipped": "Skipped",
+      "view": "View imported contacts",
+      "done": "Done",
+      "failed": "The import stopped and nothing was saved. Try again."
+    },
+    "export": {
+      "title": "Export contacts",
+      "body": "Download contacts as a CSV file. It opens in Excel and Google Sheets.",
+      "which": "Which contacts",
+      "all": "All contacts · {count}",
+      "filtered": "Contacts in the current filter · {count}",
+      "selected": "Selected contacts · {count}",
+      "columns": "Which columns",
+      "allFields": "All fields",
+      "tableFields": "Only the columns shown in the table",
+      "note": "Only contacts you're allowed to see are exported.",
+      "submit": "Export CSV",
+      "preparing": "Preparing your export…",
+      "count": "{count, plural, one {# contact} other {# contacts}}",
+      "ready": "Export ready",
+      "download": "Download",
+      "dismiss": "Dismiss"
+    },
+    "noAccess": {
+      "title": "You don't have access to contacts",
+      "body": "Ask an admin."
+    },
+    "error": {
+      "title": "Couldn't load contacts",
+      "body": "Check your connection and try again.",
+      "retry": "Try again"
+    }
+  },
+  "Common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "back": "Back",
+    "continue": "Continue",
+    "retry": "Try again",
+    "soon": "Coming soon",
+    "saving": "Saving…",
+    "failed": "Couldn't save. Check your connection and try again.",
+    "loadErrorBody": "Check your connection and try again.",
+    "list": {
+      "select": "Select",
+      "selectRow": "Select {name}",
+      "selected": "{count, plural, other {# selected}}",
+      "clearSelection": "Clear selection",
+      "clearFilters": "Clear filters",
+      "showing": "Showing {from}–{to} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "noResultsTitle": "No results match",
+      "noResultsBody": "Try another word, or clear the filters."
+    }
+  },
+  "Organization": {
+    "tabsLabel": "Organization pages",
+    "tabs": {
+      "profile": "Profile",
+      "users": "Users",
+      "teams": "Teams",
+      "queues": "Queues",
+      "roles": "Roles & permissions",
+      "audit": "Audit log",
+      "sla": "SLA rules"
+    }
+  },
+  "Numbers": {
+    "crumb": "Phone numbers",
+    "title": "Channels",
+    "subtitle": "{count, plural, one {# number} other {# numbers}} · {live} live · one published flow per number",
+    "addChannel": "Add channel",
+    "loadError": "Couldn't load phone numbers",
+    "noAccess": {
+      "title": "You don't have access to phone numbers",
+      "body": "Ask an admin."
+    },
+    "notice": {
+      "label": "Heads up",
+      "body": "A number runs exactly one published call flow. A number with no flow never reaches an agent."
+    },
+    "stats": {
+      "label": "Numbers at a glance",
+      "total": "Total numbers",
+      "totalNote": "{count, plural, =0 {no local numbers} one {across # city} other {across # cities}}",
+      "live": "Live",
+      "liveNote": "answering right now",
+      "calls": "Calls today",
+      "callsNote": "on all numbers",
+      "noFlow": "Without a flow",
+      "noFlowNote": "will not reach an agent",
+      "noFlowNone": "every number has a flow",
+      "porting": "Porting in",
+      "portingNote": "waiting on the operator",
+      "portingNone": "nothing on its way"
+    },
+    "list": {
+      "title": "All numbers",
+      "subtitle": "{count} shown · sorted by calls today",
+      "search": "Search a number or call flow…",
+      "allTypes": "All types",
+      "allStatuses": "All statuses",
+      "allFlows": "All call flows",
+      "allCities": "All cities",
+      "emptyTitle": "No phone numbers yet",
+      "emptyBody": "Add a number so customers can call you."
+    },
+    "columns": {
+      "number": "Number",
+      "calls": "Calls",
+      "type": "Type",
+      "flow": "Call flow",
+      "rings": "Where it rings",
+      "status": "Status",
+      "recording": "Recording",
+      "missed": "Missed",
+      "added": "Added"
+    },
+    "city": "City",
+    "cities": {
+      "riyadh": "Riyadh",
+      "jeddah": "Jeddah",
+      "dammam": "Dammam"
+    },
+    "localIn": "{city} local",
+    "types": {
+      "unified": "Unified 9200",
+      "local": "Local",
+      "tollFree": "Toll free 800",
+      "mobile": "Mobile"
+    },
+    "statuses": {
+      "live": "Live",
+      "paused": "Paused",
+      "noFlow": "No flow",
+      "porting": "Porting"
+    },
+    "on": "On",
+    "off": "Off",
+    "pending": "Pending",
+    "notAttached": "Not attached",
+    "portingIn": "Porting in",
+    "voicemail": "Voicemail",
+    "callerId": "Set caller ID",
+    "flow": {
+      "open": "Attach a flow",
+      "title": "{count, plural, one {Attach a flow to <bdi>{phone}</bdi>} other {Attach a flow to # numbers}}",
+      "body": "It replaces the current flow, starting with the next call.",
+      "submit": "Attach flow",
+      "done": "{count, plural, one {Flow attached to <bdi>{phone}</bdi>} other {Flow attached to # numbers}}"
+    },
+    "recording": {
+      "open": "Change recording",
+      "label": "Call recording",
+      "title": "{count, plural, one {Recording on <bdi>{phone}</bdi>} other {Recording on # numbers}}",
+      "body": "The change starts with the next call. Past recordings stay.",
+      "submit": "Save",
+      "done": "Recording updated"
+    },
+    "pause": {
+      "open": "Pause",
+      "title": "{count, plural, one {Pause <bdi>{phone}</bdi>?} other {Pause # numbers?}}",
+      "body": "New calls won't reach your team until you resume. History stays.",
+      "submit": "Pause",
+      "done": "{count, plural, one {<bdi>{phone}</bdi> paused} other {# numbers paused}}"
+    },
+    "resume": {
+      "open": "Resume",
+      "title": "{count, plural, one {Resume <bdi>{phone}</bdi>?} other {Resume # numbers?}}",
+      "body": "New calls go to each number's flow again.",
+      "submit": "Resume",
+      "done": "{count, plural, one {<bdi>{phone}</bdi> resumed} other {# numbers resumed}}"
+    },
+    "release": {
+      "open": "Release",
+      "title": "{count, plural, one {Release <bdi>{phone}</bdi>?} other {Release # numbers?}}",
+      "body": "The number goes back to the provider and stops taking calls. You may not get it back. Call history stays.",
+      "submit": "Release",
+      "done": "{count, plural, one {<bdi>{phone}</bdi> released} other {# numbers released}}"
+    },
+    "add": {
+      "open": "Add a number",
+      "howTitle": "How do you want this number?",
+      "howBody": "Buying a new number is ready now. Porting your own is coming soon.",
+      "buy": "Buy a new number from the provider",
+      "buyBody": "A brand-new number that you pick from the available ones.",
+      "port": "Port the number you already advertise",
+      "portBody": "Move your existing number onto 4DCall and keep it.",
+      "pickTitle": "Available numbers",
+      "pickBody": "Pick a type, then a number.",
+      "price": "SAR {price} a month",
+      "noOffers": "No numbers of this type are available now. Try another type.",
+      "offersFailed": "Couldn't load the available numbers. Check your connection and try again.",
+      "taken": "That number is no longer available. Pick another one.",
+      "reviewTitle": "Review the number",
+      "reviewBody": "Nothing is charged until you confirm.",
+      "cost": "Cost",
+      "flow": "What happens when someone calls it?",
+      "flowLater": "Attach a flow later",
+      "submit": "Buy number",
+      "submitting": "Buying…",
+      "done": "<bdi>{phone}</bdi> added",
+      "doneNoFlow": "Attach a call flow so it reaches your team."
+    }
+  },
+  "Queues": {
+    "crumb": "Queues",
+    "title": "Organization",
+    "subtitle": "{count, plural, one {# queue} other {# queues}} · {agents, plural, one {# agent} other {# agents}} assigned · changes apply to the next call or chat",
+    "routingRules": "Routing rules",
+    "separator": ", ",
+    "loadError": "Couldn't load queues",
+    "noAccess": {
+      "title": "You don't have access to queues",
+      "body": "Ask an admin."
+    },
+    "membersOnly": {
+      "label": "Your team's queues",
+      "body": "You can change members. An admin changes rules and overflow."
+    },
+    "stats": {
+      "label": "Queues at a glance",
+      "total": "Total queues",
+      "totalNote": "{count, plural, one {across # team} other {across # teams}}",
+      "agents": "Agents in queues",
+      "agentsNote": "{count, plural, one {of # agent} other {of # agents}}",
+      "waiting": "Waiting now",
+      "longestWait": "longest wait {time}",
+      "noWait": "nobody is waiting",
+      "serviceLevel": "Service level today",
+      "serviceLevelNote": "answered in time",
+      "short": "Understaffed",
+      "shortNone": "every queue is covered",
+      "online": "Agents online",
+      "onlineNote": "of {count} in this queue",
+      "target": "target {value}",
+      "abandon": "Abandon rate",
+      "abandonNote": "last 7 days",
+      "avgWait": "Avg. wait",
+      "avgWaitNote": "answered calls"
+    },
+    "list": {
+      "title": "All queues",
+      "subtitle": "{count} shown · sorted by waiting now",
+      "search": "Search queues…",
+      "allTeams": "All teams",
+      "allChannels": "All channels",
+      "allStatuses": "All statuses",
+      "allStrategies": "All strategies",
+      "emptyTitle": "No queues yet",
+      "emptyBody": "Add one to route calls and chats to a team."
+    },
+    "columns": {
+      "name": "Queue",
+      "agents": "Agents",
+      "team": "Team",
+      "channels": "Channels",
+      "routing": "Strategy and overflow",
+      "status": "Status",
+      "waiting": "Waiting",
+      "serviceLevel": "SL met",
+      "longestWait": "Longest wait"
+    },
+    "channels": {
+      "voice": "Voice",
+      "whatsapp": "WhatsApp",
+      "webchat": "Web chat"
+    },
+    "strategies": {
+      "ringAll": "Ring all",
+      "roundRobin": "Round robin"
+    },
+    "strategyHints": {
+      "ringAll": "Ring all: every available agent rings at once",
+      "roundRobin": "Round robin: one agent after another, in turn"
+    },
+    "statuses": {
+      "healthy": "Healthy",
+      "fewAgents": "Few agents",
+      "understaffed": "Understaffed",
+      "paused": "Paused"
+    },
+    "states": {
+      "available": "Available",
+      "onCall": "On call",
+      "busy": "Busy",
+      "break": "Break",
+      "away": "Away",
+      "offline": "Offline"
+    },
+    "overflowTo": "then <bdi>{name}</bdi>",
+    "voicemail": "Voicemail",
+    "hours": "Hours",
+    "seconds": "{count, plural, =0 {None} one {# second} other {# seconds}}",
+    "agents": {
+      "open": "Add agents",
+      "title": "Add agents",
+      "body": "They join with priority P2. You can change it on the queue's page.",
+      "search": "Search a name or skill…",
+      "noResults": "No agent matches.",
+      "allIn": "Every agent is already in.",
+      "submit": "{count, plural, =0 {Add agents} one {Add # agent} other {Add # agents}}",
+      "done": "{count, plural, one {Agents added to <bdi>{name}</bdi>} other {Agents added to # queues}}"
+    },
+    "strategy": {
+      "open": "Change strategy",
+      "title": "{count, plural, one {Strategy of <bdi>{name}</bdi>} other {Strategy of # queues}}",
+      "body": "The change starts with the next call or chat.",
+      "submit": "Save",
+      "done": "{count, plural, one {Strategy changed for <bdi>{name}</bdi>} other {Strategy changed for # queues}}"
+    },
+    "overflow": {
+      "open": "Set overflow",
+      "title": "{count, plural, one {Overflow of <bdi>{name}</bdi>} other {Overflow of # queues}}",
+      "body": "Where a call goes when the wait gets too long.",
+      "submit": "Save",
+      "done": "{count, plural, one {Overflow changed for <bdi>{name}</bdi>} other {Overflow changed for # queues}}"
+    },
+    "pause": {
+      "open": "Pause",
+      "title": "{count, plural, one {Pause <bdi>{name}</bdi>?} other {Pause # queues?}}",
+      "body": "No new calls or chats enter it until you resume.",
+      "submit": "Pause",
+      "done": "{count, plural, one {<bdi>{name}</bdi> paused} other {# queues paused}}"
+    },
+    "resume": {
+      "open": "Resume",
+      "title": "{count, plural, one {Resume <bdi>{name}</bdi>?} other {Resume # queues?}}",
+      "body": "New calls and chats enter it again.",
+      "submit": "Resume",
+      "done": "{count, plural, one {<bdi>{name}</bdi> resumed} other {# queues resumed}}"
+    },
+    "add": {
+      "open": "Add queue",
+      "title": "Add a queue",
+      "body": "Add agents and set the other rules on the queue's page.",
+      "name": "Name",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "A queue already has this name.",
+      "channelRequired": "Pick at least one channel.",
+      "submit": "Add queue",
+      "done": "<bdi>{name}</bdi> added",
+      "doneBody": "Add agents so it can take calls.",
+      "openQueue": "Open queue"
+    },
+    "detail": {
+      "subtitle": "{team} · {count, plural, one {# agent} other {# agents}} · {channels} · open {hours}",
+      "test": "Test a route",
+      "discard": "Discard changes",
+      "save": "Save changes",
+      "saved": "Changes saved",
+      "savedBody": "They start with the next call or chat."
+    },
+    "notFound": {
+      "title": "Queue not found",
+      "body": "It may have been deleted, or it isn't in your team.",
+      "back": "Back to queues"
+    },
+    "members": {
+      "title": "Members",
+      "subtitle": "{count, plural, one {# agent} other {# agents}} · {online} online · highest priority gets the next call",
+      "agent": "Agent",
+      "priority": "Priority",
+      "priorityOf": "Priority of {name}",
+      "priorityValue": "P{value}",
+      "state": "Status",
+      "remove": "Remove",
+      "removeOf": "Remove {name}",
+      "empty": "No agents in this queue. Add some so it can take calls.",
+      "showAll": "{count, plural, one {Show # more agent} other {Show # more agents}}",
+      "showLess": "Show less"
+    },
+    "rules": {
+      "title": "Rules and overflow",
+      "subtitle": "How calls and chats are offered",
+      "adminOnly": "Admin can edit",
+      "strategy": "Strategy",
+      "ringTime": "Ring time per agent",
+      "wrapUpTime": "Wrap-up time",
+      "holdAudio": "Hold audio",
+      "maxWait": "Max wait before overflow",
+      "overflow": "Overflow to",
+      "ifNobodyOnline": "If nobody is online"
+    }
+  },
+  "Tickets": {
+    "title": "Tickets",
+    "subtitle": "Follow up on customer requests until they are solved",
+    "loadError": "We couldn't load tickets",
+    "unassigned": "Unassigned",
+    "separator": ", ",
+    "noAccess": {
+      "title": "You don't have access to tickets",
+      "body": "Ask an admin to change your role."
+    },
+    "fields": {
+      "ticket": "Ticket",
+      "description": "Description",
+      "customer": "Customer",
+      "name": "Name",
+      "company": "Company",
+      "phone": "Phone",
+      "email": "Email",
+      "channel": "Channel",
+      "status": "Status",
+      "priority": "Priority",
+      "category": "Category",
+      "assignee": "Assignee",
+      "team": "Team",
+      "sla": "SLA",
+      "created": "Created",
+      "updated": "Updated"
+    },
+    "status": {
+      "new": "New",
+      "open": "Open",
+      "inProgress": "In progress",
+      "waiting": "Waiting on customer",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "priority": {
+      "urgent": "Urgent",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "channel": {
+      "call": "Phone",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger"
+    },
+    "sla": {
+      "onTrack": "{time} left",
+      "atRisk": "{time} left",
+      "overdue": "{time} late",
+      "paused": "Paused",
+      "met": "Met",
+      "missed": "Missed",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "hours": "{count, plural, one {# hour} other {# hours}}",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "target": {
+        "firstResponse": "First response",
+        "resolution": "Resolution"
+      },
+      "due": "Due {date}, {time}"
+    },
+    "list": {
+      "title": "All tickets",
+      "subtitle": "{count, plural, =0 {No tickets} one {# ticket} other {# tickets}}",
+      "search": "Search by number, subject or customer",
+      "allStatuses": "All statuses",
+      "allPriorities": "All priorities",
+      "allCategories": "All categories",
+      "allAssignees": "All assignees",
+      "empty": "No tickets yet",
+      "emptyBody": "Create a ticket here, or from a conversation in the Chat center.",
+      "allSla": "Any SLA",
+      "overdue": "Overdue",
+      "atRisk": "Due soon",
+      "mine": "Assigned to me",
+      "myTeam": "My team"
+    },
+    "create": {
+      "open": "Create ticket",
+      "title": "Create ticket",
+      "body": "The customer's conversation stays linked to the ticket.",
+      "bodyLinked": "The ticket stays linked to this conversation.",
+      "searchCustomer": "Search by name, company or phone",
+      "noCustomer": "No contact matches. Add the customer in Contacts first.",
+      "changeCustomer": "Change",
+      "pickCategory": "Pick a category",
+      "required": "This field is required",
+      "attach": "Upload a document",
+      "submit": "Create ticket",
+      "done": "Ticket <bdi>{id}</bdi> created",
+      "doneBody": "It is with the {team} team.",
+      "openTicket": "Open",
+      "source": "Source · {channel} · <bdi>{name}</bdi>",
+      "subject": "Ticket",
+      "description": "Ticket description",
+      "contactName": "Contact name",
+      "accountName": "Account name",
+      "assignTo": "Assign to",
+      "descriptionHint": "What does the customer need?"
+    },
+    "customer": {
+      "empty": "No tickets yet"
+    },
+    "detail": {
+      "sidebar": "Ticket details",
+      "number": "Ticket number",
+      "copy": "Copy the ticket number",
+      "copied": "Copied",
+      "properties": "Ticket details",
+      "noDescription": "No description",
+      "activity": "Activity",
+      "assignTo": "Assign to",
+      "resolve": "Resolve",
+      "reopen": "Reopen",
+      "call": "Call {name}",
+      "back": "Back to tickets",
+      "readOnly": "You can read this ticket and add notes, but not reply or change it.",
+      "closed": "This ticket is closed. Reopen it to reply.",
+      "notFoundTitle": "Ticket not found",
+      "notFoundBody": "It doesn't exist, or you don't have access to it."
+    },
+    "notes": {
+      "title": "Internal notes",
+      "add": "Add a note",
+      "label": "Note",
+      "empty": "No notes yet",
+      "save": "Save note"
+    },
+    "events": {
+      "created": "Ticket created",
+      "replied": "Replied to the customer",
+      "status": "Status changed to {to}",
+      "priority": "Priority changed to {to}",
+      "category": "Category changed to <bdi>{to}</bdi>",
+      "assigned": "Assigned to <bdi>{to}</bdi>",
+      "unassigned": "Assignee removed"
+    },
+    "layout": {
+      "label": "Show tickets as",
+      "list": "List",
+      "board": "Board"
+    },
+    "board": {
+      "subtitle": "All tickets in your scope · {count, plural, =0 {none past their SLA} one {# is past its SLA} other {# are past their SLA}}",
+      "columns": {
+        "new": "New",
+        "open": "Open",
+        "inProgress": "In progress",
+        "waiting": "Waiting on customer",
+        "done": "Done"
+      },
+      "sort": "Sort by",
+      "sortActivity": "Last activity",
+      "sortSla": "SLA due time",
+      "morePeople": "More people",
+      "createIn": "Create a ticket in {column}",
+      "move": "Move {id}",
+      "moveTo": "Move to",
+      "moved": "{id} moved to {column}"
+    }
+  },
+  "Automation": {
+    "title": "AI automation",
+    "subtitle": "Flows and rules that work for your team",
+    "tabsLabel": "AI automation pages",
+    "tabs": {
+      "automations": "Automations",
+      "macros": "Macros",
+      "chatbots": "Chatbots",
+      "callFlows": "Call flows"
+    },
+    "soon": "Soon"
+  },
+  "Flows": {
+    "crumb": "Call flows",
+    "loadError": "Couldn't load call flows",
+    "separator": ", ",
+    "noAccess": {
+      "title": "You don't have access to call flows",
+      "body": "Ask an admin."
+    },
+    "notFound": {
+      "title": "Call flow not found",
+      "body": "It may have been deleted.",
+      "back": "Back to call flows"
+    },
+    "statuses": {
+      "published": "Published",
+      "changes": "Unpublished changes",
+      "draft": "Draft"
+    },
+    "stats": {
+      "label": "Call flows summary",
+      "published": "Published",
+      "publishedNote": "{count, plural, one {of # flow} other {of # flows}}",
+      "drafts": "Not published yet",
+      "draftsNote": "Drafts and unpublished changes",
+      "numbers": "Numbers assigned",
+      "numbersNote": "{count, plural, =0 {Every number has a flow} one {# number without a flow} other {# numbers without a flow}}",
+      "issues": "Validation issues",
+      "issuesNote": "Fix them before publishing",
+      "noIssues": "Every draft can be published"
+    },
+    "list": {
+      "title": "All call flows",
+      "subtitle": "{count, plural, one {# flow shown} other {# flows shown}} · last edited first",
+      "search": "Search call flows…",
+      "allStatuses": "All statuses",
+      "emptyTitle": "No call flows yet",
+      "emptyBody": "Add a flow to decide what happens when a customer calls."
+    },
+    "columns": {
+      "name": "Call flow",
+      "status": "Status",
+      "version": "Version",
+      "numbers": "Numbers",
+      "issues": "Issues",
+      "edited": "Last edited"
+    },
+    "noNumbers": "No number",
+    "moreNumbers": "+{count}",
+    "noIssues": "None",
+    "add": {
+      "open": "New call flow",
+      "title": "New call flow",
+      "body": "It starts as a draft. No calls use it until you publish it and give it a number.",
+      "name": "Name",
+      "nameRequired": "Enter a name.",
+      "nameTaken": "A call flow with this name already exists.",
+      "submit": "Create flow"
+    },
+    "editor": {
+      "subtitle": "Inbound · v{version} draft",
+      "live": "Inbound · v{version}",
+      "unsaved": "Unsaved changes",
+      "saved": "Draft saved",
+      "test": "Test flow",
+      "save": "Save draft",
+      "publish": "Publish",
+      "published": "Published",
+      "fixFirst": "Fix the errors before publishing",
+      "errors": "{count, plural, one {# error} other {# errors}}",
+      "warnings": "{count, plural, one {# warning} other {# warnings}}",
+      "infos": "{count, plural, one {# note} other {# notes}}",
+      "ready": "Ready to publish",
+      "checks": "Check the flow: {result}",
+      "removed": "{name} removed",
+      "undo": "Undo",
+      "cantMove": "This step can't move there",
+      "cantMoveBody": "It has paths of its own, or it doesn't fit in that place."
+    },
+    "publish": {
+      "title": "Publish v{version}?",
+      "body": "New calls use this version right away. Calls in progress finish on the old one.",
+      "first": "Give the flow a number after publishing, so it gets calls.",
+      "warnings": "{count, plural, one {There is # warning. You can publish with it.} other {There are # warnings. You can publish with them.}}",
+      "done": "v{version} is live",
+      "doneBody": "New calls use it from now on."
+    },
+    "remove": {
+      "open": "Delete step",
+      "title": "Delete {name}?",
+      "body": "{count, plural, one {The step that only it leads to is deleted too.} other {The # steps that only it leads to are deleted too.}}"
+    },
+    "canvas": {
+      "label": "Flow canvas",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "fit": "Show the whole flow",
+      "addAt": "Add a step after {name}: {exit}",
+      "drag": "Drag to another + to move",
+      "jump": "Jumps to · {name}",
+      "unconnected": "Not connected",
+      "tools": "Canvas tools",
+      "find": "Find a step",
+      "undo": "Undo",
+      "redo": "Redo",
+      "zoom": "Zoom"
+    },
+    "panel": {
+      "title": "Node properties",
+      "more": "Step actions",
+      "name": "Node name",
+      "flowName": "Flow name",
+      "nameRequired": "Enter a name for the flow.",
+      "numbers": "Numbers",
+      "noNumbers": "No number runs this flow yet.",
+      "changeNumbers": "Change in Phone numbers",
+      "outputs": "Outputs",
+      "keys": "Keys and exits",
+      "key": "Key",
+      "keyLabel": "Name of key {key}",
+      "addKey": "Add a key",
+      "removeKey": "Remove key {key}",
+      "exitTo": "{exit} goes to",
+      "hangUp": "Hang up",
+      "endHere": "End here",
+      "pick": "Choose",
+      "checks": "Validation",
+      "openQueue": "Open the queue",
+      "close": "Close properties",
+      "advanced": "Advanced settings",
+      "editKey": "Edit key {key}"
+    },
+    "checks": {
+      "eyebrow": "Validation",
+      "title": "Check before publish",
+      "close": "Close the checks",
+      "error": "Errors",
+      "warning": "Warnings",
+      "info": "Notes",
+      "clear": "No errors or warnings. The flow is ready to publish.",
+      "goTo": "Go to step"
+    },
+    "groups": {
+      "conditions": "Call conditions",
+      "routing": "Call routing",
+      "audio": "Audio & call handling",
+      "customer": "Customer & messages",
+      "ai": "AI"
+    },
+    "types": {
+      "start": "Incoming call",
+      "workingHours": "Working hours",
+      "ivr": "IVR menu",
+      "collect": "Collect input",
+      "condition": "Condition",
+      "shift": "Shift",
+      "team": "Connect to team",
+      "agent": "Connect to agent",
+      "queue": "Queue",
+      "transfer": "Transfer",
+      "forward": "External forwarding",
+      "audio": "Audio message",
+      "voicemail": "Voicemail",
+      "recording": "Call recording",
+      "end": "End call",
+      "lookup": "Customer lookup",
+      "update": "Update customer",
+      "message": "Send message",
+      "survey": "Satisfaction survey",
+      "aiAgent": "AI agent",
+      "classify": "Classify"
+    },
+    "about": {
+      "start": "Where every call begins",
+      "workingHours": "Open, closed or holiday",
+      "ivr": "The caller presses a key",
+      "collect": "Digits such as an account number",
+      "condition": "Two paths: yes or no",
+      "shift": "The shift that is active now",
+      "team": "Rings a team",
+      "agent": "Rings one person",
+      "queue": "The caller waits for an agent",
+      "transfer": "Moves the call to another flow",
+      "forward": "Calls a number outside",
+      "audio": "Plays a message",
+      "voicemail": "The caller leaves a message",
+      "recording": "Starts or stops recording",
+      "end": "Hangs up",
+      "lookup": "Finds the caller in Contacts",
+      "update": "Changes a field of the contact",
+      "message": "Sends a WhatsApp template",
+      "survey": "Rates the call",
+      "aiAgent": "Answers the caller",
+      "classify": "Finds the reason of the call"
+    },
+    "hints": {
+      "start": "Every call to the flow's numbers starts here.",
+      "workingHours": "Times follow the organization's time zone.",
+      "ivr": "All keys and exits connected.",
+      "collect": "The digits are saved for the next steps.",
+      "condition": "Both paths are connected.",
+      "shift": "Shifts come from Agent management.",
+      "team": "Every exit is connected.",
+      "agent": "Every exit is connected.",
+      "queue": "Members, ringing and the longest wait are set on the queue's page.",
+      "transfer": "This flow ends here. 5 transfers at most in one call.",
+      "forward": "Outbound minutes apply.",
+      "audio": "Ready to publish.",
+      "voicemail": "The message lands in Chat center as a card.",
+      "recording": "The caller hears the notice set in the recording policy.",
+      "end": "Hangs up and ends the flow.",
+      "lookup": "Searches 4DCall contacts only.",
+      "update": "Runs in the background. The call does not wait.",
+      "message": "Sent in the background. Shows in the thread."
+    },
+    "fields": {
+      "language": "Language",
+      "schedule": "Schedule",
+      "holidaysClosed": "Holidays count as closed",
+      "prompt": "Welcome prompt",
+      "timeout": "Input timeout",
+      "retries": "Retries",
+      "extensions": "Extension dialing",
+      "saveAs": "Save as",
+      "minDigits": "Shortest",
+      "maxDigits": "Longest",
+      "finishKey": "Finish key",
+      "sensitive": "Hide the digits in recordings and logs",
+      "field": "Customer field",
+      "operator": "Operator",
+      "value": "Value",
+      "team": "Team",
+      "agent": "Agent",
+      "strategy": "Strategy",
+      "ringTime": "Ring timeout",
+      "lastAgent": "Try the last agent first",
+      "whisper": "Tell the agent who is calling",
+      "queue": "Queue",
+      "priority": "Priority",
+      "flow": "Flow",
+      "passVariables": "Pass what was collected",
+      "phone": "Phone number",
+      "maxDuration": "Max duration",
+      "keyPress": "Ask for a key press to accept",
+      "source": "Audio source",
+      "voice": "Voice",
+      "text": "Text",
+      "file": "Audio file",
+      "repeat": "Repeat",
+      "interruptible": "The caller can skip it",
+      "greeting": "Greeting",
+      "deliverTo": "Deliver to",
+      "maxLength": "Max length",
+      "silence": "Silence ends",
+      "transcribe": "Turn into text",
+      "action": "Action",
+      "reason": "End reason",
+      "findBy": "Find by",
+      "searchTime": "Give up after",
+      "onlyIfEmpty": "Only if it is empty",
+      "template": "Template"
+    },
+    "options": {
+      "both": "Arabic + English",
+      "ar": "Arabic",
+      "en": "English",
+      "hash": "#",
+      "star": "*",
+      "none": "None",
+      "tier": "Tier",
+      "language": "Language",
+      "city": "City",
+      "is": "is",
+      "isNot": "is not",
+      "ringAll": "Ring all",
+      "roundRobin": "Round robin",
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low",
+      "tts": "Text to speech",
+      "file": "Audio file",
+      "arFemale": "Arabic · female",
+      "arMale": "Arabic · male",
+      "enFemale": "English · female",
+      "enMale": "English · male",
+      "start": "Start",
+      "pause": "Pause",
+      "stop": "Stop",
+      "completed": "Completed",
+      "closedHours": "Closed hours",
+      "noAgents": "No agents",
+      "wrongNumber": "Wrong number",
+      "phone": "Phone number",
+      "accountNo": "Account number"
+    },
+    "units": {
+      "seconds": "{count, plural, one {# second} other {# seconds}}",
+      "minutes": "{count, plural, one {# minute} other {# minutes}}",
+      "times": "{count, plural, one {Once} other {# times}}",
+      "digits": "{count, plural, one {# digit} other {# digits}}"
+    },
+    "exits": {
+      "next": "Next",
+      "open": "Open",
+      "closed": "Closed",
+      "holiday": "Holiday",
+      "invalid": "Invalid",
+      "noInput": "No input",
+      "collected": "Collected",
+      "yes": "Yes",
+      "no": "No",
+      "morning": "Morning",
+      "evening": "Evening",
+      "noShift": "No shift",
+      "afterCall": "After call",
+      "noAnswer": "No answer",
+      "unavailable": "Unavailable",
+      "timeout": "Timeout",
+      "full": "Queue full",
+      "noAgents": "No agents",
+      "failed": "Failed",
+      "completed": "Completed",
+      "recorded": "Recorded",
+      "empty": "Empty",
+      "done": "Done",
+      "optedOut": "Opted out",
+      "found": "Found",
+      "notFound": "Not found",
+      "several": "Several found",
+      "updated": "Updated",
+      "noCustomer": "No customer",
+      "sent": "Sent",
+      "key": "{key} {label}"
+    },
+    "issues": {
+      "noSteps": "The flow has no steps. Add the first one after the incoming call.",
+      "noNumber": "No number runs this flow, so it gets no calls.",
+      "unreachable": "Nothing leads to this step. Connect it or delete it.",
+      "loop": "The call goes round in circles here. Send it through an IVR menu or somewhere else.",
+      "wrongPhase": "This step needs a caller on the line, but it runs after the call ends.",
+      "noKeys": "The menu has no keys.",
+      "required": "{field} is missing.",
+      "phone": "{field} is not a valid number.",
+      "gone": "{field}: what was chosen no longer exists.",
+      "pending": "{field} is waiting for Meta approval. It won't be sent until then.",
+      "digits": "The shortest input is longer than the longest.",
+      "openKeys": "{count, plural, one {Key {exits} goes nowhere.} other {These keys go nowhere: {exits}.}}",
+      "hangsUp": "The call hangs up on: {exits}."
+    },
+    "addStep": {
+      "title": "Add a step",
+      "search": "Search steps",
+      "empty": "No step matches."
+    },
+    "library": {
+      "title": "Nodes",
+      "inbound": "Inbound",
+      "search": "Search nodes",
+      "addAfter": "{type}: add after {name}",
+      "notHere": "This step doesn't fit after the selected one",
+      "after": "After",
+      "notHereBody": "Select another step, or drag this one onto a +."
     }
   }
 }

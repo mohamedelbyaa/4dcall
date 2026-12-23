@@ -28,6 +28,7 @@ export function CallCard({ message: m }: { message: CallMessage }) {
             <div
               className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface"
               role="progressbar"
+              aria-label={t("call.recording")}
               aria-valuenow={Math.round(m.progress * 100)}
               aria-valuemin={0}
               aria-valuemax={100}
@@ -45,7 +46,9 @@ export function CallCard({ message: m }: { message: CallMessage }) {
             <MagicStar className="size-3.5 text-ai" />
             {t("call.summary")}
           </p>
-          <p className="pt-2 text-xs text-text-muted">{m.summary}</p>
+          <p dir="auto" className="pt-2 text-xs text-text-muted">
+            {m.summary}
+          </p>
         </div>
         <div className="flex justify-end pt-2">
           <MessageMeta channel="call" time={m.time} />

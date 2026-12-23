@@ -17,8 +17,9 @@ export function MessageBubble({ message: m }: { message: TextMessage }) {
       )}
       <div className={cn("flex max-w-[448px] flex-col gap-1", out && "items-end")}>
         <p
+          dir="auto"
           className={cn(
-            "p-4 text-sm",
+            "p-4 text-[13px]",
             out
               ? "rounded-2xl rounded-se-sm border border-line bg-surface-muted text-text-strong"
               : "rounded-2xl rounded-ss-sm border border-line bg-surface-raised text-text-strong dark:border-transparent",

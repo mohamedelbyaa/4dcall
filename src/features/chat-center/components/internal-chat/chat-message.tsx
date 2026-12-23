@@ -20,10 +20,15 @@ export function ChatMessage({
 }) {
   const t = useTranslations("Chat.internal");
   if (m.kind === "system") {
+    const member = teammateById(m.memberId);
     return (
       <li className="flex justify-center">
         <span className="rounded-full bg-line px-2.5 py-1 text-[11px] font-medium text-accent-text">
-          {m.text}
+          {t(member?.role ? "memberAddedWithRole" : "memberAdded", {
+            actor: teammateById(m.actorId)?.name.split(" ")[0] ?? "",
+            member: member?.name ?? "",
+            role: member?.role ?? "",
+          })}
         </span>
       </li>
     );

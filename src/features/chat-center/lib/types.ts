@@ -28,14 +28,6 @@ export interface TeamAvatar {
   tone: AvatarTone;
 }
 
-export interface ContactTicket {
-  id: string;
-  priority: "high" | "normal";
-  title: string;
-  /** The ticket linked to the open conversation (highlighted). */
-  current?: boolean;
-}
-
 /** Where a teammate is right now (dot in the mention picker). */
 export type PresenceStatus = "available" | "on-call" | "break" | "offline";
 
@@ -60,11 +52,14 @@ export type InternalChatMessage =
       /** Customer message quoted at the start of the chat. */
       quote?: { label: string; text: string };
     }
-  | { id: string; kind: "system"; text: string };
+  /** System line: someone was added to the chat. The text is translated when shown. */
+  | { id: string; kind: "system"; event: "member-added"; actorId: string; memberId: string };
 
 /** Private team chat about one customer (Flow 05, IC1–IC5). Never sent to the customer. */
 export interface InternalChat {
   id: string;
+  /** The customer conversation this chat is about. */
+  conversationId: string;
   title: string;
   memberIds: string[];
   unread: number;
@@ -141,7 +136,6 @@ export interface Conversation {
   unread: number;
   status: ConversationStatus;
   phone: string;
-  ticket?: { id: string; status: string };
   contact: Contact;
   messages: Message[];
 }

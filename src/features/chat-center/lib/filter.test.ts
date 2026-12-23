@@ -28,5 +28,9 @@ describe("filterConversations", () => {
     expect(filterConversations(conversations, { ...none, query: "0123" })[0]?.name).toBe(
       "Khalid Yasser",
     );
+    // Local KSA format finds the E.164 number.
+    expect(filterConversations(conversations, { ...none, query: "0501234567" })[0]?.name).toBe(
+      "Khalid Yasser",
+    );
   });
 });

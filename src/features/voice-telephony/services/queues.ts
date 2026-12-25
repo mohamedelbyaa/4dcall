@@ -84,3 +84,18 @@ export async function addAgents(queueIds: string[], agentIds: string[]) {
       .map((q) => ({ ...q, members: addMembers(q.members, agentIds) })),
   );
 }
+
+/** Puts the agent in exactly these queues, out of the ones in `among`. */
+export async function setAgentQueues(agentId: string, queueIds: string[], among: string[]) {
+  await wait(500);
+  save(
+    allQueues()
+      .filter((q) => among.includes(q.id))
+      .map((q) => ({
+        ...q,
+        members: queueIds.includes(q.id)
+          ? addMembers(q.members, [agentId])
+          : q.members.filter((m) => m.agentId !== agentId),
+      })),
+  );
+}

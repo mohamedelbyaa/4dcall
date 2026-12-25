@@ -1,5 +1,6 @@
 // Public entry of the Voice & telephony module (MOD-03). Pages import from "@/features/voice-telephony".
 export { Softphone } from "./components/softphone";
+export { toE164 } from "./lib/party";
 export { useSoftphone } from "./lib/store";
 export { useStartCall, type CallTarget } from "./hooks/use-start-call";
 export {
@@ -17,4 +18,7 @@ export { QueuesPage } from "./components/queues/queues-page";
 export { getFlows } from "./services/get-flows";
 export { getNumbers } from "./services/get-numbers";
 export { getQueue, getQueues } from "./services/get-queues";
+export { useQueues } from "./hooks/use-queue-list";
+export { addAgents, setAgentQueues } from "./services/queues";
+export type { AgentState, Queue, QueueAgent } from "./lib/queues";
 export type * from "./lib/types";

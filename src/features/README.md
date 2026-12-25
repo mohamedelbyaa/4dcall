@@ -33,7 +33,7 @@ Rules:
 | tickets | MOD-04 Tickets | /tickets (6.x) |
 | contacts | MOD-05 Contacts & CRM | /contacts (7.x) |
 | ai-automation | MOD-06 AI automation | /automation (12.x): the tabs. Call flows are in voice-telephony |
-| supervisor-quality | MOD-07 Supervisor & quality | /live (8.x, 9.x) |
+| supervisor-quality | MOD-07 Supervisor & quality | /live (8.x, 9.x), /agents (17.x) |
 | analytics | MOD-08 Analytics shell | /analytics (10.x) |
 | organization | MOD-09 Organization & access | /organization (15.x) |
 | settings | MOD-10 Settings shell | /settings (14.x) |

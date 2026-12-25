@@ -67,7 +67,7 @@ export function DataTable<Row>({
           {columns.map((c, i) => (
             <TableHead
               key={c.key}
-              className={cn("h-9 text-mini text-text-muted", cellEdge(i), c.className)}
+              className={cn(cellEdge(i), c.className, "h-9 text-mini font-medium text-text-muted")}
             >
               {c.header}
             </TableHead>

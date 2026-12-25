@@ -70,3 +70,13 @@ export function formatAgo(iso: string, now: number, locale: string): string {
   if (seconds > -86_400) return relative.format(Math.ceil(seconds / 3600), "hour");
   return relative.format(Math.ceil(seconds / 86_400), "day");
 }
+
+/** "14 – 20 Nov" for two ISO days. Browsers and the server disagree on the thin spaces, so they become normal ones. */
+export function formatDayRange(from: string, to: string, locale: string): string {
+  const format = new Intl.DateTimeFormat(intlLocale(locale), {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+  });
+  return format.formatRange(new Date(from), new Date(to)).replace(/[\u2009\u202f]/g, " ");
+}

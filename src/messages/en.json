@@ -966,6 +966,17 @@
       "next": "Next",
       "noResultsTitle": "No results match",
       "noResultsBody": "Try another word, or clear the filters."
+    },
+    "units": {
+      "sec": "{s}s",
+      "minSec": "{m}m {s}s",
+      "min": "{m}m",
+      "hourMin": "{h}h {m}m",
+      "hour": "{h}h",
+      "points": "{count, plural, one {# point} other {# points}}",
+      "same": "no change",
+      "up": "up {amount}",
+      "down": "down {amount}"
     }
   },
   "Organization": {
@@ -2430,6 +2441,761 @@
       "notHere": "This step doesn't fit after the selected one",
       "after": "After",
       "notHereBody": "Select another step, or drag this one onto a +."
+    }
+  },
+  "Agents": {
+    "title": "Agents",
+    "separator": ", ",
+    "loadError": "Couldn't load agents",
+    "noAccess": {
+      "title": "You don't have access to agents",
+      "body": "Ask an admin."
+    },
+    "tabs": {
+      "label": "Agent pages",
+      "all": "All agents",
+      "live": "Live now",
+      "compare": "Compare"
+    },
+    "statuses": {
+      "available": "Available",
+      "onCall": "On call",
+      "busy": "After-call work",
+      "break": "Break",
+      "away": "Away",
+      "offline": "Offline",
+      "invited": "Invited",
+      "deactivated": "Suspended"
+    },
+    "channels": {
+      "voice": "Voice",
+      "whatsapp": "WhatsApp",
+      "instagram": "Instagram",
+      "messenger": "Messenger",
+      "webchat": "Web chat"
+    },
+    "skillNames": {
+      "Arabic": "Arabic",
+      "English": "English",
+      "Billing": "Billing",
+      "Refunds": "Refunds",
+      "Technical": "Technical",
+      "Sales": "Sales"
+    },
+    "levels": {
+      "basic": "Basic",
+      "good": "Good",
+      "expert": "Expert",
+      "native": "Native"
+    },
+    "timeUses": {
+      "available": "Available",
+      "calls": "On calls",
+      "chats": "In chats",
+      "break": "Break",
+      "wrapUp": "After-call work"
+    },
+    "list": {
+      "title": "All agents",
+      "subtitle": "All teams · {count, plural, one {# agent} other {# agents}} · {online} online now · {used} of {seats} seats used",
+      "subtitleTeam": "{team} · {count, plural, one {# agent} other {# agents}} · {online} online now",
+      "export": "Export",
+      "add": "Add agent",
+      "never": "Never",
+      "needsRouting": "Needs routing",
+      "selectAgent": "Select {name}",
+      "shown": "{count, plural, one {# agent} other {# agents}} shown · sorted by last active",
+      "search": "Search by name, extension or email",
+      "allTeams": "All teams",
+      "allStatuses": "All statuses",
+      "allQueues": "All queues",
+      "allSkills": "All skills",
+      "emptyTitle": "No agents yet",
+      "emptyBody": "Add an agent and they show up here.",
+      "columns": {
+        "agent": "Agent",
+        "email": "Email",
+        "ext": "Ext.",
+        "team": "Team",
+        "queue": "Queue",
+        "skill": "Skill",
+        "role": "Role",
+        "status": "Status",
+        "csat": "CSAT",
+        "open": "Open tickets",
+        "lastActive": "Last active"
+      },
+      "stats": {
+        "label": "Agents summary",
+        "total": "Total agents",
+        "totalNote": "of {seats} seats",
+        "inTeam": "in your team",
+        "online": "Online now",
+        "onlineNote": "{share} of the team",
+        "onCall": "On call",
+        "onCallNote": "{count} in after-call work",
+        "csat": "Average CSAT",
+        "csatNote": "last 30 days",
+        "unrouted": "In no queue",
+        "unroutedNote": "these agents get no work",
+        "allRouted": "everyone gets work"
+      }
+    },
+    "bulk": {
+      "pick": "Choose",
+      "level": "Level",
+      "queue": {
+        "open": "Add to queue",
+        "title": "Add {count, plural, one {# agent} other {# agents}} to a queue?",
+        "body": "They start getting its calls and chats at once.",
+        "submit": "Add",
+        "done": "{count, plural, one {# agent} other {# agents}} added to the queue"
+      },
+      "skill": {
+        "open": "Add skill",
+        "title": "Add a skill to {count, plural, one {# agent} other {# agents}}?",
+        "body": "If the skill is already there, its level changes.",
+        "submit": "Save skill",
+        "done": "Skill saved for {count, plural, one {# agent} other {# agents}}"
+      },
+      "team": {
+        "open": "Change team",
+        "title": "Change the team of {count, plural, one {# agent} other {# agents}}?",
+        "body": "The supervisor of the new team sees their work.",
+        "submit": "Change team",
+        "done": "Team changed for {count, plural, one {# agent} other {# agents}}"
+      },
+      "role": {
+        "open": "Change role",
+        "title": "Change the role of {count, plural, one {# agent} other {# agents}}?",
+        "body": "The new permissions apply at once. Only agents appear on this page.",
+        "submit": "Change role",
+        "done": "Role changed for {count, plural, one {# agent} other {# agents}}"
+      },
+      "suspend": {
+        "open": "Suspend",
+        "title": "Suspend {count, plural, one {# agent} other {# agents}}?",
+        "body": "They are signed out and give back their seat. Their history stays, and you can restore them in Users.",
+        "submit": "Suspend",
+        "done": "{count, plural, one {# agent} other {# agents}} suspended"
+      }
+    },
+    "profile": {
+      "ext": "Ext. {ext}",
+      "expert": "{skill} expert",
+      "message": "Message",
+      "listen": "Listen",
+      "whisper": "Whisper",
+      "tabs": {
+        "label": "Agent details",
+        "overview": "Overview",
+        "performance": "Performance",
+        "channels": "Channels and queues",
+        "schedule": "Schedule",
+        "activity": "Activity"
+      },
+      "notFound": {
+        "title": "Agent not found",
+        "body": "They may have changed role, or belong to another team.",
+        "back": "Back to agents"
+      },
+      "noReport": {
+        "title": "No activity yet",
+        "body": "Numbers appear here after the first shift."
+      }
+    },
+    "overview": {
+      "stats": {
+        "label": "Today",
+        "calls": "Calls today",
+        "callsNote": "{answered} answered · {missed} missed",
+        "chats": "Chats today",
+        "chatsNote": "first reply {time}",
+        "all": "All channels",
+        "allNote": "across {count, plural, one {# channel} other {# channels}}",
+        "tickets": "Tickets closed today",
+        "ticketsNote": "{count} still open",
+        "csat": "CSAT (7 days)",
+        "sla": "SLA compliance"
+      },
+      "volume": {
+        "title": "Daily volume",
+        "subtitle": "Calls and conversations per day",
+        "series": "Handled"
+      },
+      "csat": {
+        "title": "CSAT trend",
+        "subtitle": "Score from 1 to 5, last 30 days",
+        "agent": "This agent",
+        "team": "Team average",
+        "now": "Now",
+        "daysAgo": "{days}d ago"
+      },
+      "time": {
+        "title": "Availability today",
+        "subtitle": "Where the shift went"
+      },
+      "channels": {
+        "title": "Today by channel",
+        "subtitle": "{count} handled · full split in Performance"
+      },
+      "topics": {
+        "title": "Top topics",
+        "subtitle": "What customers asked about, last 30 days",
+        "name": "Topic",
+        "count": "Conversations",
+        "csat": "CSAT",
+        "time": "Avg. handle time",
+        "trend": "Trend",
+        "trends": {
+          "rising": "Rising",
+          "steady": "Steady",
+          "falling": "Falling"
+        },
+        "names": {
+          "Refunds and returns": "Refunds and returns",
+          "Delivery delays": "Delivery delays",
+          "Invoice copies": "Invoice copies",
+          "Plan upgrades": "Plan upgrades"
+        }
+      }
+    },
+    "performance": {
+      "period": "Last {days} days · {from} to {to} · compared with the {days} days before",
+      "periodLabel": "Period",
+      "lastDays": "Last {days} days",
+      "allChannels": "All channels",
+      "export": "Export",
+      "stats": {
+        "label": "Results",
+        "calls": "Calls",
+        "callsNote": "{share} answered · in {time}",
+        "chats": "Chats",
+        "chatsNote": "{count} messaging channels",
+        "all": "All channels",
+        "tickets": "Tickets closed",
+        "fixedFirst": "First-time fix",
+        "csat": "CSAT",
+        "teamAverage": "team average {value}",
+        "qa": "QA score",
+        "reviews": "{count, plural, one {# review} other {# reviews}}"
+      },
+      "byChannel": {
+        "title": "By channel",
+        "subtitle": "Volume, speed and results on each channel",
+        "channel": "Channel",
+        "handled": "Handled",
+        "share": "Share",
+        "speed": "Speed",
+        "answeredIn": "Answered in {time}",
+        "repliedIn": "First reply in {time}",
+        "handleTime": "Avg. handle time",
+        "fixedFirst": "Fixed first time",
+        "csat": "CSAT"
+      },
+      "voice": {
+        "title": "Voice",
+        "subtitle": "Calls in and out",
+        "answered": "Inbound answered",
+        "answeredValue": "{answered} of {offered}",
+        "missed": "Missed",
+        "outbound": "Outbound",
+        "outboundNote": "callbacks and follow-ups",
+        "talkTime": "Avg. talk time",
+        "holdTime": "Avg. hold time",
+        "wrapUp": "After-call work",
+        "transfers": "Transfers",
+        "ofCalls": "{share} of calls"
+      },
+      "messaging": {
+        "title": "Messaging",
+        "subtitle": "WhatsApp, Instagram, Messenger and web chat",
+        "handled": "Conversations handled",
+        "atOnce": "Chats at once",
+        "limit": "limit {count}",
+        "sent": "Messages sent",
+        "templates": "WhatsApp templates",
+        "templatesNote": "outside the 24-hour window",
+        "stopped": "Customer stopped replying",
+        "reopened": "Reopened within 24 hours",
+        "firstReply": "Avg. wait before first reply"
+      },
+      "tickets": {
+        "title": "Tickets",
+        "subtitle": "Created and closed in this period",
+        "chart": "Tickets per week",
+        "created": "Created",
+        "closed": "Closed",
+        "reopened": "Reopened",
+        "overdue": "Overdue now",
+        "timeToClose": "Avg. time to close",
+        "withinSla": "Within SLA"
+      },
+      "open": {
+        "title": "Open tickets",
+        "subtitle": "Closest due date first",
+        "empty": "No open tickets.",
+        "viewAll": "View all tickets",
+        "overdue": "overdue by {days, plural, one {# day} other {# days}}",
+        "hours": "due in {hours}h",
+        "tomorrow": "due tomorrow",
+        "priorities": {
+          "high": "High",
+          "medium": "Medium",
+          "low": "Low"
+        },
+        "subjects": {
+          "Refund not received": "Refund not received",
+          "Invoice copy for October": "Invoice copy for October",
+          "Change delivery address": "Change delivery address",
+          "Downgrade plan": "Downgrade plan"
+        }
+      },
+      "quality": {
+        "title": "Quality",
+        "subtitle": "Average of {count, plural, one {# review} other {# reviews}}, out of 100",
+        "note": "Amber bars are below 90 and worth coaching.",
+        "parts": {
+          "greeting": "Greeting and verification",
+          "understood": "Understood the problem",
+          "answer": "Correct answer",
+          "tone": "Tone",
+          "closing": "Closing and next steps"
+        }
+      },
+      "sentiment": {
+        "title": "Customer sentiment",
+        "subtitle": "Read by AI from calls and chats",
+        "score": "Score",
+        "scoreValue": "{score} of 5",
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative"
+      }
+    },
+    "routing": {
+      "title": "Channels",
+      "subtitle": "What can reach this agent, and how much at once. Turn a channel off and its work goes to the rest of the queue.",
+      "saved": "Changes saved",
+      "turn": "Receive {channel}",
+      "off": "Not receiving",
+      "rings": "Ext. {ext} · rings for {time}",
+      "receives": "Receiving messages",
+      "atOnce": "At once",
+      "inNoQueue": "In no queue",
+      "edit": "Edit",
+      "editOf": "Edit {channel}",
+      "turnOn": "Turn on",
+      "turnOnOf": "Turn on {channel}",
+      "together": "Messages from all channels together: at most {count} at once. Who gets a conversation inside a queue is set once, on the queue itself.",
+      "openQueues": "Open queues",
+      "max": "Messages at once",
+      "oneCall": "Voice is always one call at a time.",
+      "noQueues": "No queue takes this channel yet.",
+      "queues": "Queues",
+      "addQueue": "Add queue",
+      "removeQueue": "Remove {name}",
+      "dialog": {
+        "title": "{channel} settings",
+        "body": "Applies to {name} only.",
+        "submit": "Save"
+      },
+      "skills": {
+        "title": "Skills",
+        "subtitle": "Queues use these to pick who fits",
+        "add": "Add skill",
+        "empty": "No skills yet.",
+        "name": "Skill",
+        "level": "Level",
+        "by": "Set by",
+        "since": "Since",
+        "system": "System"
+      },
+      "away": {
+        "title": "When there is no answer",
+        "subtitle": "Rules for this agent only",
+        "autoAccept": "Accept calls automatically",
+        "noAnswer": "Counts as no answer",
+        "onMissed": "Then",
+        "ifOffline": "If offline",
+        "after": "After {time}",
+        "never": "Never",
+        "actions": {
+          "queue": "Return to the queue",
+          "voicemail": "Send to voicemail",
+          "next": "Ring the next agent"
+        }
+      },
+      "overflow": {
+        "label": "Take overflow",
+        "hint": "Gets work from other queues when their own are quiet"
+      },
+      "campaigns": {
+        "label": "Take campaign calls",
+        "hint": "Lets outbound campaigns put calls through to this agent"
+      }
+    },
+    "schedule": {
+      "weekOf": "Week of {date} · organization time",
+      "week": "Week",
+      "weeks": {
+        "last": "Last week",
+        "this": "This week",
+        "next": "Next week"
+      },
+      "requestTimeOff": "Request time off",
+      "editShifts": "Edit shifts",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "stats": {
+        "label": "Schedule summary",
+        "scheduled": "Scheduled this week",
+        "shifts": "{count, plural, one {# shift} other {# shifts}}",
+        "worked": "Worked so far",
+        "soFar": "breaks included",
+        "adherence": "Schedule adherence",
+        "team": "team average {value}",
+        "breaks": "Breaks today",
+        "breaksValue": "{taken} of {total}",
+        "lunch": "lunch at {time}",
+        "leave": "Annual leave left",
+        "booked": "{count, plural, one {# day booked} other {# days booked}}"
+      },
+      "grid": {
+        "title": "Shifts",
+        "subtitle": "The plan on top, what happened under it",
+        "shift": "Shift",
+        "worked": "Worked",
+        "break": "Break",
+        "late": "Late",
+        "now": "Now",
+        "off": "Day off",
+        "lateBy": "late {time}",
+        "workedNote": "worked",
+        "planned": "planned"
+      },
+      "timeOff": {
+        "title": "Time off",
+        "subtitle": "Requests and what is left this year",
+        "empty": "No time off yet.",
+        "kinds": {
+          "annual": "Annual",
+          "sick": "Sick",
+          "personal": "Personal"
+        },
+        "statuses": {
+          "approved": "Approved",
+          "waiting": "Waiting",
+          "taken": "Taken"
+        },
+        "left": "{left} of {total} left"
+      },
+      "pattern": {
+        "title": "Shift pattern",
+        "subtitle": "Since {date}",
+        "name": "Pattern",
+        "sunThu": "Sun to Thu",
+        "hours": "Hours",
+        "breaks": "Breaks",
+        "breaksValue": "2 × 15 min and 30 min lunch",
+        "evening": "Evening cover",
+        "eveningValue": "One Thursday a month",
+        "overtime": "Overtime this month",
+        "swap": "Swap a shift",
+        "change": "Change pattern"
+      }
+    },
+    "activity": {
+      "title": "Timeline",
+      "subtitle": "Last {days} days",
+      "subtitleAll": "Everything recorded",
+      "filter": "Show",
+      "export": "Export",
+      "empty": "Nothing here in this period.",
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "older": "Load older activity",
+      "filters": {
+        "all": "Everything",
+        "calls": "Calls",
+        "chats": "Chats",
+        "tickets": "Tickets",
+        "status": "Status",
+        "account": "Account changes"
+      },
+      "subjects": {
+        "Card charged twice": "Card charged twice",
+        "Refund not received": "Refund not received"
+      },
+      "kinds": {
+        "onCall": {
+          "title": "On a call with {subject}",
+          "detail": "Inbound · {queue}"
+        },
+        "missedCall": {
+          "title": "Missed call",
+          "detail": "Rang {ring} · sent back to the queue"
+        },
+        "callReviewed": {
+          "title": "Call reviewed by {by}",
+          "detail": "Quality review"
+        },
+        "ticketClosed": {
+          "title": "Closed {subject} {ticket}",
+          "detail": "{time} after it was opened"
+        },
+        "ticketCreated": {
+          "title": "Created {subject} {ticket}",
+          "detail": "From a conversation"
+        },
+        "chatEnded": {
+          "title": "Chat with {subject} ended",
+          "detail": "{channel} · {count, plural, one {# message} other {# messages}} · first reply {reply}"
+        },
+        "chatReplied": {
+          "title": "Replied to {subject}",
+          "detail": "{channel} · in {reply}"
+        },
+        "chatTransferred": {
+          "title": "Web chat with a visitor on {subject}",
+          "detail": "Moved to {queue}"
+        },
+        "backFromBreak": {
+          "title": "Back from lunch",
+          "detail": "Break → Available"
+        },
+        "signedIn": {
+          "title": "Signed in",
+          "detail": "{device} · {city}"
+        },
+        "signedOut": {
+          "title": "Signed out",
+          "detail": "Worked {time}"
+        },
+        "limitChanged": {
+          "title": "{channel} limit: {from} → {to} chats",
+          "detail": "By {by}"
+        },
+        "skillAdded": {
+          "title": "Skill added: {skill} ({level})",
+          "detail": "By {by}"
+        },
+        "shiftSet": {
+          "title": "Shift pattern set to {subject}",
+          "detail": "By {by}"
+        },
+        "passwordReset": {
+          "title": "Password reset link sent",
+          "detail": "By {by}"
+        }
+      },
+      "badges": {
+        "closed": "Closed",
+        "missed": "Missed",
+        "transferred": "Transferred",
+        "csat": "CSAT {score}",
+        "score": "Score {score}"
+      },
+      "soFar": {
+        "title": "Today so far",
+        "subtitle": "Signed in at {time}"
+      },
+      "account": {
+        "title": "Changes to the account",
+        "subtitle": "Made by admins and supervisors",
+        "empty": "No changes yet."
+      }
+    },
+    "add": {
+      "title": "Add agent",
+      "subtitle": "Invite a teammate and set how work reaches them",
+      "noAccess": {
+        "title": "Only an admin can add agents",
+        "body": "Ask an admin to send the invite."
+      },
+      "saveDraft": "Save as draft",
+      "draftSaved": "Draft saved",
+      "stepsLabel": "Steps",
+      "step": "{number}. {name}",
+      "steps": {
+        "details": "Details",
+        "access": "Role and access",
+        "routing": "Channels and queues",
+        "review": "Review and send"
+      },
+      "send": "Send invite",
+      "sending": "Sending…",
+      "done": "Invite sent",
+      "noSeats": "All seats are taken. Suspend someone or add seats first.",
+      "details": {
+        "who": {
+          "title": "Who they are",
+          "subtitle": "Fields with a star are required"
+        },
+        "name": "Full name",
+        "nameRequired": "Enter a name.",
+        "publicName": "Name customers see",
+        "publicNameHint": "Empty = the full name",
+        "email": "Work email",
+        "emailHint": "The invite goes here",
+        "emailInvalid": "Enter a valid email.",
+        "emailTaken": "Someone already uses this email.",
+        "mobile": "Mobile",
+        "mobilePlaceholder": "05x xxx xxxx",
+        "mobileInvalid": "Enter a valid number.",
+        "jobTitle": "Job title",
+        "languages": "Languages",
+        "addLanguage": "Add language",
+        "removeLanguage": "Remove {name}",
+        "team": "Team",
+        "pickTeam": "Choose a team",
+        "teamRequired": "Choose a team.",
+        "role": {
+          "title": "Team and role",
+          "subtitle": "The role decides what they see and change",
+          "label": "Role",
+          "about": {
+            "agent": "Answers calls and chats, works their own tickets",
+            "supervisor": "Everything an agent does, plus live monitoring and coaching",
+            "admin": "Manages agents, channels, routing and billing"
+          }
+        }
+      },
+      "access": {
+        "can": {
+          "title": "What {name} can do",
+          "subtitle": "Set by the {role} role",
+          "no": "No",
+          "areas": {
+            "conversations": "Conversations",
+            "tickets": "Tickets",
+            "contacts": "Contacts",
+            "reports": "Reports",
+            "live": "Listen and whisper",
+            "settings": "Agents, channels, routing and billing"
+          },
+          "agent": {
+            "conversations": "Own and unassigned",
+            "tickets": "Yes",
+            "contacts": "View and edit",
+            "reports": "Own only",
+            "live": "No",
+            "settings": "No"
+          },
+          "supervisor": {
+            "conversations": "Own team",
+            "tickets": "Own team",
+            "contacts": "View and edit",
+            "reports": "Own team",
+            "live": "Own team",
+            "settings": "No"
+          },
+          "admin": {
+            "conversations": "All",
+            "tickets": "All",
+            "contacts": "View and edit",
+            "reports": "All",
+            "live": "Yes",
+            "settings": "Yes"
+          }
+        },
+        "signIn": {
+          "title": "How they get in",
+          "subtitle": "No password to share",
+          "email": "An invite goes to <b>{email}</b>. The link sets the password and works for 7 days."
+        },
+        "where": {
+          "title": "Where they can work",
+          "subtitle": "Turn off what they shouldn't use",
+          "browser": {
+            "label": "Browser softphone",
+            "hint": "Calls inside 4DCall, with a headset"
+          },
+          "mobile": {
+            "label": "Mobile app",
+            "hint": "Calls and chats on iOS and Android"
+          },
+          "deskPhone": {
+            "label": "Desk phone",
+            "hint": "Rings an office phone with their extension"
+          },
+          "officeOnly": {
+            "label": "Office network only",
+            "hint": "Blocks sign-in from anywhere else"
+          }
+        }
+      },
+      "routing": {
+        "intro": "You only choose where {name} sits here. Which queue a call or chat lands in is decided by the call flow.",
+        "seeHow": "See how it works",
+        "channels": {
+          "title": "Channels",
+          "subtitle": "What they receive, and how much at once",
+          "off": "Off, no {channel} work",
+          "voice": "One call at a time · extension {ext}, next free number",
+          "on": "Receives conversations from their queues",
+          "limitOf": "{channel} at once",
+          "atOnce": "{count} at once",
+          "together": "Even if each channel allows more, there are never more open messages than this.",
+          "max": "All channels together"
+        },
+        "queues": {
+          "title": "Queues",
+          "subtitle": "Pick at least one, or no work reaches them",
+          "label": "Member of",
+          "required": "Pick at least one queue."
+        },
+        "skills": {
+          "title": "Skills",
+          "subtitle": "Queues use these to pick who fits",
+          "add": "Add",
+          "remove": "Remove {name}"
+        },
+        "more": {
+          "title": "Extra work",
+          "subtitle": "You can change this later in their profile"
+        }
+      },
+      "review": {
+        "subtitle": "Check before you send",
+        "edit": "Edit",
+        "editOf": "Edit: {step}",
+        "next": {
+          "title": "What happens when you send",
+          "link": "The link in the email works for 7 days. You can send it again from Users.",
+          "seat": "One seat is taken now.",
+          "queues": "Queues skip them until the first sign-in.",
+          "profile": "You land on their profile, with the status Invited."
+        }
+      },
+      "rail": {
+        "title": "New agent",
+        "subtitle": "Summary",
+        "extension": "Extension",
+        "channels": "Channels",
+        "queues": "Queues",
+        "skills": "Skills",
+        "seat": "Seat",
+        "on": "{count} on",
+        "none": "None yet",
+        "seatValue": "1 of {count} left",
+        "seats": "{count, plural, one {# seat} other {# seats}} left of {seats}. Going past {seats} changes your invoice."
+      },
+      "layers": {
+        "title": "How work reaches them",
+        "subtitle": "Three layers. This step sets only the last one.",
+        "flow": {
+          "title": "Call flow",
+          "body": "Reads the menu choice or language and picks a queue"
+        },
+        "queue": {
+          "title": "Queue",
+          "body": "Holds the conversation until someone is free. Overflow lives here"
+        },
+        "agent": {
+          "title": "Agent (this step)",
+          "body": "What they take, and how much at once"
+        }
+      }
     }
   }
 }

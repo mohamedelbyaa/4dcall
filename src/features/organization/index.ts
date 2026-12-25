@@ -12,4 +12,14 @@ export {
   getRoles,
   getTeams,
 } from "./services/get-organization";
-export type { Person, Role } from "./lib/types";
+export { PersonName } from "./components/person-name";
+export { canEditPerson } from "./lib/access";
+export { useStoredPeople, useStoredTeams } from "./hooks/use-organization";
+export {
+  deactivatePerson,
+  invitePerson,
+  resendInvite,
+  updatePerson,
+} from "./services/organization";
+export { isEmail, seatsUsed } from "./lib/people";
+export type { OrgViewer, Person, Role } from "./lib/types";

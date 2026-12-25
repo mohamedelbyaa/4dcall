@@ -117,7 +117,8 @@ describe("search", () => {
     expect(found.conversations).toEqual([]);
     const open = await searchAll("INC-", false);
     expect(open.tickets.every((t) => !["resolved", "closed"].includes(t.ticket.status))).toBe(true);
-  });
+    // The first search loads every module's list, which is slow while all tests run at once.
+  }, 20000);
 
   it("reads one key, two keys, and keys that mean nothing", () => {
     expect(readKeys(["KeyN"], ["newTicket"])).toBe("partial");

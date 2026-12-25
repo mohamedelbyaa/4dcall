@@ -1,13 +1,11 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useId } from "react";
 import { ChipsField } from "@/components/shared/chips-field";
 import { FormField } from "@/components/shared/form-field";
+import { RadioCards } from "@/components/shared/radio-cards";
 import { SectionCard } from "@/components/shared/section-card";
 import { SelectField } from "@/components/shared/select-field";
-import { useDirection } from "@/components/ui/direction";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import type { AgentDraft, Skill } from "../../lib/types";
 
 const languages = ["Arabic", "English"];
@@ -35,8 +33,6 @@ export function DetailsStep({
   const t = useTranslations("Agents.add.details");
   const role = useTranslations("Organization.roles.names");
   const skillName = useTranslations("Agents.skillNames");
-  const id = useId();
-  const dir = useDirection();
   const { skills } = draft.routing;
 
   // A language is a skill, so step 3 shows it with its level.
@@ -114,27 +110,16 @@ export function DetailsStep({
         </div>
       </SectionCard>
       <SectionCard title={t("role.title")} subtitle={t("role.subtitle")}>
-        <RadioGroup
-          dir={dir}
-          aria-label={t("role.label")}
+        <RadioCards
+          label={t("role.label")}
           value={draft.role}
-          onValueChange={(v) => onChange({ role: v as AgentDraft["role"] })}
-          className="gap-2"
-        >
-          {roles.map((r) => (
-            <label
-              key={r}
-              htmlFor={`${id}-${r}`}
-              className="flex cursor-pointer items-start gap-3 rounded-2xl border border-line p-4 has-data-[state=checked]:border-accent-text"
-            >
-              <RadioGroupItem id={`${id}-${r}`} value={r} className="mt-0.5" />
-              <span className="flex flex-col gap-0.5">
-                <span className="text-body-xxs font-medium text-text-strong">{role(r)}</span>
-                <span className="text-micro text-text-muted">{t(`role.about.${r}`)}</span>
-              </span>
-            </label>
-          ))}
-        </RadioGroup>
+          options={roles.map((r) => ({
+            value: r,
+            title: role(r),
+            description: t(`role.about.${r}`),
+          }))}
+          onChange={(value) => onChange({ role: value })}
+        />
         {draft.role !== "admin" && (
           <SelectField
             label={t("team")}

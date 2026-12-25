@@ -1,3 +1,4 @@
+import { getPlanUsage } from "@/features/account";
 import { getViewer } from "@/features/organization";
 import { getLive } from "@/features/supervisor-quality";
 import { getTickets, isDone, slaOf } from "@/features/tickets";
@@ -8,7 +9,7 @@ import type { AdminHomeData, HomeData } from "../lib/types";
 // receives another role's numbers.
 
 export async function getAdminHome(): Promise<AdminHomeData> {
-  return adminHome;
+  return { ...adminHome, plan: await getPlanUsage(adminHome.timeZone) };
 }
 
 /** `as` = look at another role's page; only a development build listens to it. */
@@ -33,5 +34,5 @@ export async function getHome(as?: unknown): Promise<HomeData> {
     const tickets = mine.sort((a, b) => slaOf(a, now).due.localeCompare(slaOf(b, now).due));
     return { role: "agent", agent: { viewer, timeZone, now, tickets, ...agentHomeAt(now) } };
   }
-  return { role: "admin", admin: adminHome };
+  return { role: "admin", admin: await getAdminHome() };
 }

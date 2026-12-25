@@ -1,3 +1,4 @@
+import type { PlanUsage } from "@/features/account";
 import type { OrgViewer } from "@/features/organization";
 import type { LoadedLive } from "@/features/supervisor-quality";
 import type { Ticket } from "@/features/tickets";
@@ -17,22 +18,6 @@ export interface Kpi {
   /** Message values for the line under the number. */
   note: Record<string, string | number>;
   tone: Tone;
-}
-
-export type UsageKey = "agentSeats" | "supervisorSeats" | "callMinutes" | "whatsappConversations";
-
-export interface UsageMeter {
-  key: UsageKey;
-  used: number;
-  limit: number;
-}
-
-export interface PlanUsage {
-  plan: string;
-  active: boolean;
-  /** ISO date. */
-  renewsOn: string;
-  meters: UsageMeter[];
 }
 
 export type SetupStepKey = "profile" | "number" | "callFlow" | "team" | "inviteAgent" | "whatsapp";
@@ -75,7 +60,6 @@ export interface TeamSeats {
   supervisors: number;
   agents: number;
   invited: number;
-  seatsTotal: number;
 }
 
 export interface QueueRow {

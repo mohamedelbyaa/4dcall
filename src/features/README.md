@@ -37,7 +37,7 @@ Rules:
 | analytics | MOD-08 Analytics shell | /analytics (10.x) |
 | organization | MOD-09 Organization & access | /organization (15.x) |
 | settings | MOD-10 Settings shell | /settings (14.x) |
-| account | MOD-11 Account & platform | (16.x) |
+| account | MOD-11 Account & platform | /billing (B1–B4) |
 | onboarding-home | MOD-12 Onboarding, home & personal | /home, (auth) (1.x, 2.x, 3.x) |
 | sla | MOD-13 SLA manager | /organization SLA tab |
 

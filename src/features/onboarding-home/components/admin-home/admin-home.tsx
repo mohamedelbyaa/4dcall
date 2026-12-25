@@ -29,7 +29,6 @@ export function AdminHome({
   const t = useTranslations("Home.page");
   const locale = useLocale();
   const setupOpen = data.setup.some((s) => !s.done);
-  const agentSeats = data.plan.meters.find((m) => m.key === "agentSeats");
 
   return (
     <div className="flex flex-col gap-7">
@@ -55,7 +54,6 @@ export function AdminHome({
         <div className="grid rounded-[40px] bg-surface lg:grid-cols-3">
           <PlanUsageCard
             plan={data.plan}
-            timeZone={data.timeZone}
             className={setupOpen ? "lg:col-span-2" : "lg:col-span-3"}
           />
           {setupOpen && <SetupCard steps={data.setup} />}
@@ -69,7 +67,7 @@ export function AdminHome({
             timeZone={data.timeZone}
             locale={locale}
           />
-          <TeamSeatsCard team={data.team} plan={data.plan.plan} seatsUsed={agentSeats?.used ?? 0} />
+          <TeamSeatsCard team={data.team} plan={data.plan} />
         </div>
 
         <div className="grid rounded-[40px] bg-surface lg:grid-cols-3">

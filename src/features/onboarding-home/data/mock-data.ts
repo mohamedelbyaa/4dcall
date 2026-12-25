@@ -3,7 +3,7 @@ import type { AdminHomeData, AgentHomeData } from "../lib/types";
 // Mock data copied from the Demo file, "2.1 Admin home — hi-fi" (MOD-12, Flow 05).
 // Replaced by the API client later; screens only depend on the types.
 
-export const adminHome: AdminHomeData = {
+export const adminHome: Omit<AdminHomeData, "plan"> = {
   timeZone: "Asia/Riyadh",
   kpis: [
     { key: "openConversations", value: "148", note: { count: 31 }, tone: "warning" },
@@ -12,17 +12,6 @@ export const adminHome: AdminHomeData = {
     { key: "agentsOnline", value: "7 / 9", note: { count: 2 }, tone: "positive" },
     { key: "openTickets", value: "96", note: { count: 12 }, tone: "negative" },
   ],
-  plan: {
-    plan: "Growth",
-    active: true,
-    renewsOn: "2026-12-01",
-    meters: [
-      { key: "agentSeats", used: 4, limit: 9 },
-      { key: "supervisorSeats", used: 4, limit: 9 },
-      { key: "callMinutes", used: 2340, limit: 5000 },
-      { key: "whatsappConversations", used: 1248, limit: 2000 },
-    ],
-  },
   setup: [
     { key: "profile", done: true, href: "/organization" },
     { key: "number", done: false, href: "/channels" },
@@ -76,7 +65,7 @@ export const adminHome: AdminHomeData = {
       at: "2026-12-21T14:30:00+03:00",
     },
   ],
-  team: { admins: 2, supervisors: 2, agents: 5, invited: 1, seatsTotal: 9 },
+  team: { admins: 2, supervisors: 2, agents: 5, invited: 1 },
   queues: [
     {
       id: "q1",

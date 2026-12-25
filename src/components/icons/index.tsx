@@ -181,3 +181,5 @@ export const UserTag = icon(Iconsax.UserTag, "UserTag");
 export const Timer1 = icon(Iconsax.Timer1, "Timer1");
 export const Lamp = icon(Iconsax.Lamp, "Lamp");
 export const ReceiptText = icon(Iconsax.ReceiptText, "ReceiptText");
+export const Crown = icon(Iconsax.Crown, "Crown");
+export const EmptyWallet = icon(Iconsax.EmptyWallet, "EmptyWallet");

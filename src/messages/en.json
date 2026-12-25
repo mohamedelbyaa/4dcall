@@ -29,7 +29,7 @@
     "channels": "Channels",
     "automation": "AI automation",
     "campaigns": "Campaigns",
-    "billing": "Billing & usage",
+    "billing": "Billing and usage",
     "settings": "Settings",
     "organization": "Organization",
     "account": "Account"
@@ -454,14 +454,7 @@
       "title": "Plan & usage",
       "renews": "Renews {date}",
       "billing": "Billing",
-      "active": "Active",
-      "usage": "{used} of {limit}",
-      "meters": {
-        "agentSeats": "Agent seats",
-        "supervisorSeats": "Supervisor seats",
-        "callMinutes": "Call minutes",
-        "whatsappConversations": "WhatsApp conversations"
-      }
+      "active": "Active"
     },
     "setup": {
       "title": "Organization setup",
@@ -545,7 +538,7 @@
       "supervisors": "Supervisors",
       "agents": "Agents",
       "invited": "Invited, not accepted",
-      "seatWarning": "{left} seats left. Adding a {next, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} agent moves you to the next plan tier."
+      "seatWarning": "{left, plural, one {# seat left} other {# seats left}}. Adding a {next, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} agent moves you to the next plan tier."
     },
     "queues": {
       "title": "Queue performance",
@@ -5331,6 +5324,146 @@
       "cancel": "Cancel",
       "clearing": "Clearing…",
       "clearFailed": "The history couldn't be cleared. Try again."
+    }
+  },
+  "Billing": {
+    "title": "Billing and usage",
+    "subtitle": "{org} · prices in SAR",
+    "money": "SAR {amount}",
+    "topUp": "Top up",
+    "changePlan": "Change plan",
+    "numbers": "Key numbers",
+    "loadError": "Billing couldn't load",
+    "noAccess": {
+      "title": "Only the Owner can open billing",
+      "body": "Plans, invoices and payment details are private to the Owner. Ask them if you need an invoice."
+    },
+    "usage": "{used} of {limit}",
+    "meters": {
+      "agentSeats": "Agent seats",
+      "supervisorSeats": "Supervisor seats",
+      "callMinutes": "Call minutes (pool)",
+      "whatsappConversations": "WhatsApp conversations"
+    },
+    "plans": {
+      "starter": {
+        "name": "Starter",
+        "about": "Calls, WhatsApp, basic reports"
+      },
+      "growth": {
+        "name": "Growth",
+        "about": "Adds queues, service level rules, supervisor tools"
+      },
+      "contactCenter": {
+        "name": "Contact Center",
+        "about": "Adds live monitoring, quality and API"
+      }
+    },
+    "cycles": {
+      "monthly": {
+        "title": "Monthly",
+        "about": "Renews on the 1st"
+      },
+      "annual": {
+        "title": "Annual",
+        "save": "Annual · save 15%",
+        "about": "Billed once a year, bank transfer allowed"
+      }
+    },
+    "kpi": {
+      "plan": "Current plan",
+      "planNote": "{cycle} · renews {date}",
+      "seats": "Seats used",
+      "seatsNote": "{count, plural, =0 {No seats left} one {# seat left} other {# seats left}}",
+      "balance": "Usage balance",
+      "balanceLow": "Below the {amount} alert",
+      "balanceOk": "Above the {amount} alert",
+      "minutes": "Minutes pool",
+      "minutesNote": "{used} of {limit} min",
+      "next": "Next invoice",
+      "nextNote": "Due {date}"
+    },
+    "plan": {
+      "title": "Plan and seats",
+      "subtitle": "Renews {date} · {cycle}",
+      "active": "Active",
+      "planned": "From {date}: {plan}, {cycle}, {count, plural, one {# seat} other {# seats}}."
+    },
+    "payment": {
+      "title": "Payment and billing",
+      "subtitle": "Owner only",
+      "edit": "Edit",
+      "card": "Default card",
+      "backup": "Backup card",
+      "none": "None",
+      "email": "Billing email",
+      "vat": "VAT number"
+    },
+    "documents": {
+      "title": "Invoices and receipts",
+      "last": "Last {count} · VAT included",
+      "link": "All invoices",
+      "all": "All documents",
+      "allSubtitle": "Subscription invoices and balance receipts · 15% VAT included",
+      "export": "Export CSV",
+      "columns": {
+        "document": "Document",
+        "type": "Type",
+        "period": "Period",
+        "total": "Total",
+        "totalSar": "Total (SAR)",
+        "status": "Status"
+      },
+      "types": {
+        "subscription": "Subscription",
+        "topUp": "Balance top-up",
+        "autoTopUp": "Auto top-up",
+        "planChange": "Plan change"
+      },
+      "statuses": {
+        "due": "Due",
+        "paid": "Paid",
+        "failed": "Failed",
+        "refunded": "Refunded"
+      }
+    },
+    "alerts": {
+      "title": "Billing alerts",
+      "open": "{count} open",
+      "none": "Nothing needs your attention",
+      "balance": {
+        "title": "Balance below {amount}",
+        "body": "Outbound calls stop at zero. Top up or turn on auto top-up."
+      },
+      "card": {
+        "title": "Card expires {date}",
+        "body": "Update the card, or add a backup card, so a renewal doesn't fail."
+      }
+    },
+    "change": {
+      "title": "Change plan and seats",
+      "subtitle": "Upgrades apply today. The days left are charged to {card}.",
+      "plan": "Plan",
+      "planPrice": "{plan} · {price} / seat / month",
+      "planPriceCurrent": "{plan} · {price} / seat / month · current",
+      "cycle": "Billing cycle",
+      "seats": "Paid seats",
+      "seatsNote": "{count} in use · up to 3 admins are free",
+      "fewer": "Remove a seat",
+      "more": "Add a seat",
+      "lines": {
+        "seats": "{count, plural, one {# seat} other {# seats}}, {days} of {of} days",
+        "plan": "{plan}, {days} of {of} days",
+        "vat": "VAT 15%",
+        "today": "Charged today",
+        "renewal": "Renewal on {date} · {count, plural, one {# seat} other {# seats}}, VAT included"
+      },
+      "note": "Fewer seats, a smaller plan or another cycle start at renewal. There is no refund for the rest of the period.",
+      "pay": "Confirm and pay {amount}",
+      "confirm": "Confirm",
+      "done": "Plan updated",
+      "doneLater": "Saved. The rest starts on {date}",
+      "paid": "{amount} paid"
     }
   }
 }

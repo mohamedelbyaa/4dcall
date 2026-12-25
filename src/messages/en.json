@@ -1612,7 +1612,15 @@
         "deletionCancelled": "Cancelled the deletion",
         "liveWhispered": "Whispered on a live call",
         "liveBarged": "Joined a live call",
-        "agentStateChanged": "Changed an agent's status"
+        "agentStateChanged": "Changed an agent's status",
+        "hoursSettings": "Changed hours and holidays",
+        "ticketsSettings": "Changed ticket settings",
+        "tagsSettings": "Changed tags",
+        "repliesSettings": "Changed quick replies",
+        "dispositionsSettings": "Changed call dispositions",
+        "fieldsSettings": "Changed data fields",
+        "recordingSettings": "Changed recording and retention",
+        "notificationsSettings": "Changed notification rules"
       },
       "changed": "{target} · {from} → {to}",
       "noted": "{target} · {note}",
@@ -3419,6 +3427,500 @@
       "reason": "Reason",
       "reasonHint": "The agent sees it",
       "submit": "Change status"
+    }
+  },
+  "Settings": {
+    "loadError": "Couldn't load settings",
+    "noAccess": {
+      "title": "You don't have access to this setting",
+      "body": "Ask an admin to change it or give you access."
+    },
+    "nav": "Settings pages",
+    "auditLog": "View audit log",
+    "unsaved": "Unsaved changes",
+    "applies": "Changes apply to everyone right away and are recorded in the audit log.",
+    "save": "Save changes",
+    "saved": "Changes saved",
+    "edit": "Edit",
+    "done": "Done",
+    "delete": "Delete",
+    "required": "Required",
+    "taken": "This name is already used",
+    "addMore": "Add",
+    "remove": "Remove {name}",
+    "separator": ", ",
+    "sections": {
+      "overview": {
+        "title": "Overview",
+        "subtitle": "The shared rules every part of 4DCall reads. Set once by an admin."
+      },
+      "hours": {
+        "title": "Hours and holidays",
+        "subtitle": "When the team is open. Call flows, SLA timers, queues and automations all read this."
+      },
+      "tickets": {
+        "title": "Ticket settings",
+        "subtitle": "Statuses, priorities and categories every ticket uses, and who gets it."
+      },
+      "tags": {
+        "title": "Tags",
+        "subtitle": "One shared list of tags for contacts, conversations and tickets."
+      },
+      "replies": {
+        "title": "Quick replies",
+        "subtitle": "Saved replies agents insert with a slash. Variables fill in the customer details."
+      },
+      "dispositions": {
+        "title": "Call dispositions",
+        "subtitle": "The wrap-up code an agent picks after every call. Reports group calls by these."
+      },
+      "fields": {
+        "title": "Contact and data fields",
+        "subtitle": "Extra fields on contacts, conversations and tickets, beyond the built-in ones."
+      },
+      "recording": {
+        "title": "Recording and transcription",
+        "subtitle": "What is recorded, how it becomes text, who may read it, and how long it is kept."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "subtitle": "Who is told what, and where. People can turn off their own copies in their profile, unless an event is required."
+      }
+    },
+    "overview": {
+      "groups": {
+        "when": "When and how fast",
+        "labels": "How work is labelled",
+        "agents": "How agents work",
+        "kept": "What is kept"
+      },
+      "hours": "{hours} · {count, plural, one {# holiday} other {# holidays}}",
+      "notifications": "SLA breaches, missed calls, channel health",
+      "tickets": "{count, plural, one {# category} other {# categories}} · 4 priorities · 6 statuses",
+      "tags": "{count, plural, one {# tag} other {# tags}} · {unused} unused this month",
+      "dispositions": "{count, plural, one {# wrap-up code} other {# wrap-up codes}}",
+      "fields": "{count, plural, one {# custom field} other {# custom fields}}",
+      "replies": "{count, plural, one {# reply} other {# replies}} · supervisors can edit",
+      "routingTitle": "Routing rules",
+      "routing": "{count, plural, one {# queue} other {# queues}}, each with its own rule",
+      "recordingOn": "On · {languages, select, ar {Arabic} en {English} other {Arabic and English}} · {summary, select, true {summaries on} other {summaries off}}",
+      "recordingOff": "Off",
+      "retentionTitle": "Retention",
+      "retention": "Recordings {recordings, plural, one {# month} other {# months}} · transcripts {transcripts, plural, one {# month} other {# months}}",
+      "legal": "Legal minimum not set",
+      "review": "Review",
+      "set": "Set",
+      "default": "Default",
+      "open": "Open"
+    },
+    "hours": {
+      "summary": "{first} – {last}, {from}–{to}",
+      "closedAll": "Closed all week",
+      "week": "Weekly hours",
+      "weekNote": "Time zone {timeZone}. Applies to every queue unless a queue has its own hours.",
+      "openOn": "Open on {day}",
+      "from": "{day}, shift {shift}: opens",
+      "to": "{day}, shift {shift}: closes",
+      "split": "Split shift",
+      "join": "Join shifts",
+      "joinOf": "Join the shifts of {day}",
+      "closed": "Closed · calls go to the after-hours flow",
+      "fixHours": "Fix the hours marked in red first.",
+      "problems": {
+        "order": "Closing time must be after opening time",
+        "overlap": "The second shift starts before the first ends"
+      },
+      "usedBy": "What uses these hours",
+      "uses": {
+        "flows": {
+          "title": "Call flows",
+          "body": "{count, plural, one {# flow checks} other {# flows check}} business hours"
+        },
+        "sla": {
+          "title": "SLA timers",
+          "body": "Pause outside hours"
+        },
+        "queues": {
+          "title": "Queues",
+          "body": "Close and overflow to voicemail"
+        },
+        "automations": {
+          "title": "Automations",
+          "body": "After-hours reply on WhatsApp"
+        }
+      },
+      "holidays": "Holidays",
+      "holidaysNote": "Closed all day. Preloaded for Saudi Arabia; dates follow the official announcement.",
+      "noHolidays": "No holidays yet.",
+      "add": "Add a holiday",
+      "holiday": "Holiday",
+      "dates": "Dates",
+      "days": "Days",
+      "source": "Source",
+      "editHeader": "Edit",
+      "edit": "Edit",
+      "editOf": "Edit {name}",
+      "approx": "approx. {dates}",
+      "official": {
+        "founding": "Founding Day",
+        "fitr": "Eid al-Fitr",
+        "adha": "Eid al-Adha",
+        "national": "National Day"
+      },
+      "sources": {
+        "moon": "Moon sighting",
+        "official": "Preloaded KSA",
+        "added": "Added by {name}"
+      },
+      "addBody": "The team is closed on these days.",
+      "officialBody": "Change the dates when the official announcement comes out.",
+      "name": "Name",
+      "firstDay": "First day",
+      "lastDay": "Last day",
+      "lastDayHint": "Leave empty for one day",
+      "badRange": "The last day is before the first"
+    },
+    "tickets": {
+      "statuses": "Statuses",
+      "statusesNote": "Fixed set · the SLA reads these",
+      "status": "Status",
+      "clock": "SLA clock",
+      "clocks": {
+        "new": "First response starts",
+        "open": "Running",
+        "inProgress": "Running",
+        "waiting": "Paused",
+        "resolved": "Resolution stops",
+        "closed": "Stopped"
+      },
+      "priorities": "Priorities",
+      "prioritiesNote": "Higher priority tightens the SLA",
+      "priority": "Priority",
+      "target": "SLA target",
+      "targets": {
+        "urgent": "× 0.25",
+        "high": "× 0.5",
+        "normal": "Rule as set",
+        "low": "× 2"
+      },
+      "categories": "Categories",
+      "categoriesNote": "Picked when a ticket is created · drive reporting and routing",
+      "add": "Add a category",
+      "category": "Category",
+      "routesTo": "Routes to",
+      "slaRule": "SLA rule",
+      "count": "Tickets · 30 days",
+      "edit": "Edit",
+      "editOf": "Edit {name}",
+      "pickTeam": "Choose a team",
+      "dialogBody": "New tickets in this category go to its team.",
+      "rules": {
+        "default": "Default",
+        "billing": "Billing tickets",
+        "vip": "VIP customers"
+      },
+      "assignment": "Assignment and escalation",
+      "newTickets": "New tickets go to",
+      "newTicketsHint": "The team that owns the category, in turn among available agents",
+      "roundRobin": "Round robin",
+      "escalate": "Escalate on breach",
+      "escalateHint": "Move to the team supervisor when the resolution SLA is breached",
+      "reopen": "Reopen on reply",
+      "reopenHint": "A customer reply within 7 days reopens a resolved ticket",
+      "autoClose": "Close automatically",
+      "autoCloseHint": "A resolved ticket closes after 3 days with no reply"
+    },
+    "tags": {
+      "all": "All tags",
+      "counts": "{count, plural, one {# tag} other {# tags}} · {unused} not used in the last 30 days",
+      "empty": "No tags yet.",
+      "add": "New tag",
+      "tag": "Tag",
+      "color": "Colour",
+      "usedOn": "Used on",
+      "uses": "Uses · 30 days",
+      "unused": "Unused",
+      "createdBy": "Created by",
+      "editOf": "Edit {name}",
+      "merge": "Merge",
+      "mergeOf": "Merge {name}",
+      "mergeInto": "Merge into",
+      "mergeBody": "Everything with this tag gets the other one. This tag is then removed.",
+      "pickTag": "Choose a tag",
+      "addBody": "Everyone in the organization can use it.",
+      "editBody": "Renaming keeps it everywhere it is used. Deleting removes it everywhere and can't be undone.",
+      "targets": {
+        "contacts": "Contacts",
+        "conversations": "Conversations",
+        "tickets": "Tickets",
+        "calls": "Calls"
+      },
+      "colors": {
+        "1": "Green",
+        "2": "Blue",
+        "3": "Orange",
+        "4": "Purple",
+        "negative": "Red",
+        "context": "Grey"
+      },
+      "rules": "Rules",
+      "rulesNote": "Admins can always create, rename and delete tags.",
+      "supervisors": "Supervisors can create tags",
+      "supervisorsHint": "They get this page too",
+      "agents": "Agents can create tags",
+      "agentsHint": "Off keeps the list short and reports clean"
+    },
+    "replies": {
+      "list": "Replies",
+      "count": "{count, plural, one {# reply} other {# replies}}",
+      "empty": "No quick replies yet.",
+      "add": "New reply",
+      "shortcut": "Shortcut",
+      "title": "Title",
+      "lang": "Language",
+      "channel": "Channel",
+      "allChannels": "All",
+      "uses": "Uses",
+      "editOf": "Edit {name}",
+      "langs": {
+        "ar": "Arabic",
+        "en": "English"
+      },
+      "channels": {
+        "voice": "Voice",
+        "whatsapp": "WhatsApp",
+        "instagram": "Instagram",
+        "messenger": "Messenger",
+        "webchat": "Web chat"
+      },
+      "preview": "Preview · {shortcut}",
+      "variables": {
+        "first_name": "From the contact",
+        "agent_name": "The agent who sends it",
+        "order_id": "Custom field · Last order",
+        "other": "Agent fills it in before sending"
+      },
+      "whatsapp": "Outside the 24-hour window WhatsApp only accepts approved templates, not quick replies.",
+      "dialogBody": "Agents type the shortcut in the chat box to insert it.",
+      "text": "Text",
+      "textHint": "Put variables in braces, like first_name or order_id",
+      "onlyOn": "Only on these channels (empty = all)",
+      "problems": {
+        "format": "Use small English letters, numbers and dashes",
+        "taken": "This shortcut is already used"
+      }
+    },
+    "dispositions": {
+      "codes": "Wrap-up codes",
+      "count": "{count, plural, one {# code} other {# codes}} · in the order agents see them",
+      "add": "New code",
+      "order": "Order",
+      "moveUp": "Move {name} up",
+      "moveDown": "Move {name} down",
+      "code": "Code",
+      "means": "Means",
+      "next": "Next step",
+      "calls": "Calls · 30 days",
+      "editOf": "Edit {name}",
+      "dialogBody": "Agents pick one after every call.",
+      "steps": {
+        "none": "None",
+        "task": "Creates a task",
+        "ticket": "Opens a ticket",
+        "tagContact": "Tags the contact",
+        "tagCall": "Tags the call",
+        "retry": "Retry tomorrow"
+      },
+      "after": "After-call work",
+      "required": "Disposition is required",
+      "requiredHint": "The agent cannot go available again without one",
+      "suggest": "AI suggests a disposition",
+      "suggestHint": "From the call summary · the agent confirms",
+      "max": "Maximum after-call time",
+      "maxHint": "After this the agent returns to Available automatically"
+    },
+    "fields": {
+      "custom": "Custom fields",
+      "count": "{count, plural, one {# field} other {# fields}}",
+      "empty": "No custom fields yet.",
+      "add": "New field",
+      "field": "Field",
+      "on": "On",
+      "type": "Type",
+      "options": "Options",
+      "required": "Required",
+      "inPanel": "In side panel",
+      "yes": "Yes",
+      "no": "No",
+      "editOf": "Edit {name}",
+      "targets": {
+        "contact": "Contact",
+        "conversation": "Conversation",
+        "ticket": "Ticket"
+      },
+      "types": {
+        "text": "Text",
+        "select": "Select",
+        "number": "Number",
+        "date": "Date"
+      },
+      "builtIn": "Built in",
+      "builtInNote": "Cannot be removed",
+      "builtInList": "Name · phone numbers · email · WhatsApp · social identities · tags · owner · created · last contact",
+      "addBody": "It shows on every record of this kind.",
+      "editBody": "Deleting a field removes its values from every record.",
+      "optionsHint": "One option on each line",
+      "twoOptions": "Add at least two options",
+      "hint": "Hint or unit",
+      "hintHint": "For example: 4 digits only, or SAR",
+      "requiredHint": "The record can't be saved without it",
+      "inPanelHint": "Agents see it beside the conversation"
+    },
+    "recording": {
+      "title": "Recording",
+      "record": "Record calls",
+      "recordHint": "Inbound and outbound on every number, unless a number turns it off",
+      "text": "Transcription and summary",
+      "textNote": "Runs after the call ends · usually under 2 minutes",
+      "textOff": "Recording is off, so new calls get no transcript or summary.",
+      "languages": "Languages",
+      "languagesHint": "Arabic (Saudi dialect) and English, detected per call",
+      "languageOptions": {
+        "both": "Arabic and English",
+        "ar": "Arabic only",
+        "en": "English only"
+      },
+      "summary": "AI summary",
+      "summaryHint": "Short summary and suggested disposition on the call card",
+      "voicemail": "Voicemail",
+      "voicemailHint": "Transcribed into the thread like a call",
+      "readers": "Who can read transcripts",
+      "readersHint": {
+        "team": "Admins, supervisors of the team, and the agent who took the call",
+        "admins": "Admins only"
+      },
+      "readerOptions": {
+        "team": "Team scope",
+        "admins": "Admins only"
+      },
+      "retention": "Retention",
+      "retentionNote": "How long data is kept before it is deleted for good",
+      "data": "Data",
+      "keptFor": "Kept for",
+      "keptForOf": "{data}: kept for",
+      "legal": "Legal minimum",
+      "legalOpen": "Not set yet",
+      "then": "Then",
+      "months": "{count, plural, one {# month} other {# months}}",
+      "kinds": {
+        "recordings": "Call recordings",
+        "transcripts": "Transcripts and summaries",
+        "conversations": "Conversations and messages",
+        "audit": "Audit log"
+      },
+      "after": {
+        "recordings": "Deleted, card stays",
+        "transcripts": "Deleted, card stays",
+        "conversations": "Deleted",
+        "audit": "Archived"
+      },
+      "cutTitle": "Keep data for less time?",
+      "cutBody": "Older data than the new limit will be deleted for good after a grace period: {data}."
+    },
+    "notifications": {
+      "events": "Events",
+      "eventsNote": "Turn a channel off here and it's off for everyone.",
+      "event": "Event",
+      "who": "Who gets it",
+      "inApp": "In app",
+      "email": "Email",
+      "optional": "People can turn off",
+      "never": "Not sent there",
+      "switchOf": "{channel}: {name}",
+      "editOf": "Edit who gets: {name}",
+      "whoBody": "Choose who gets this notification.",
+      "required": "Required",
+      "requiredForSupervisors": "Required for supervisors",
+      "groups": {
+        "work": "Conversations and SLA",
+        "calls": "Calls",
+        "team": "Team",
+        "admin": "Admin and account"
+      },
+      "recipients": {
+        "mentioned": "Mentioned person",
+        "assignee": "Assigned agent",
+        "queueMembers": "Queue members",
+        "followers": "Ticket followers",
+        "agent": "The agent",
+        "exporter": "Person who exported",
+        "user": "The user",
+        "supervisor": "Team supervisor",
+        "admins": "Admins",
+        "owner": "Owner"
+      },
+      "list": {
+        "mention": {
+          "title": "Mentions",
+          "when": "Someone is @mentioned in a note"
+        },
+        "assigned": {
+          "title": "Conversation assigned",
+          "when": "A conversation is assigned to an agent"
+        },
+        "slaSoon": {
+          "title": "SLA about to breach",
+          "when": "80% of the first-reply or resolution target used"
+        },
+        "slaMissed": {
+          "title": "SLA breached",
+          "when": "A target was missed"
+        },
+        "missedCall": {
+          "title": "Missed call",
+          "when": "A queue call ended unanswered"
+        },
+        "voicemail": {
+          "title": "New voicemail",
+          "when": "A caller left a voicemail"
+        },
+        "ticketUpdate": {
+          "title": "Ticket updates",
+          "when": "A followed ticket changes status"
+        },
+        "statusChanged": {
+          "title": "Status changed by supervisor",
+          "when": "A supervisor changes an agent's status"
+        },
+        "weeklyStats": {
+          "title": "Weekly stats",
+          "when": "Each agent's weekly summary"
+        },
+        "channelDown": {
+          "title": "Channel degraded or token expiring",
+          "when": "WhatsApp, Instagram or Messenger needs attention"
+        },
+        "numberNoFlow": {
+          "title": "Number without a call flow",
+          "when": "Calls to this number have nowhere to go"
+        },
+        "exportReady": {
+          "title": "Export ready",
+          "when": "A file is ready to download"
+        },
+        "deletionSoon": {
+          "title": "Data about to be deleted",
+          "when": "Retention will delete data in 7 days"
+        },
+        "accountLocked": {
+          "title": "Account locked",
+          "when": "Too many wrong sign-in attempts"
+        }
+      },
+      "quiet": "Quiet hours",
+      "quietLabel": "Hold emails outside working hours",
+      "quietHint": "{hours} ({timeZone}) · from Hours and holidays",
+      "quietNote": "Breaches and required alerts still show in app. The wallboard shows SLA and queue alerts automatically."
     }
   }
 }

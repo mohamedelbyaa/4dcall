@@ -111,7 +111,21 @@ export const auditAreas = [
 ] as const;
 export type AuditArea = (typeof auditAreas)[number];
 
+/** Pages of Settings (MOD-10). Saving one writes one line to the log. */
+export const settingsSections = [
+  "hours",
+  "tickets",
+  "tags",
+  "replies",
+  "dispositions",
+  "fields",
+  "recording",
+  "notifications",
+] as const;
+export type SettingsSection = (typeof settingsSections)[number];
+
 export type AuditAction =
+  | `${SettingsSection}Settings`
   | "userInvited"
   | "inviteResent"
   | "liveListened"

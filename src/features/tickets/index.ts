@@ -7,4 +7,5 @@ export { TicketsPage } from "./components/tickets-page";
 export { TicketDetailSkeleton, TicketsSkeleton } from "./components/tickets-skeleton";
 export { getRequesters, getTicket, getTickets } from "./services/get-tickets";
 export { isDone, slaOf } from "./lib/sla";
+export { priorities, ticketStatuses } from "./lib/types";
 export type * from "./lib/types";

@@ -22,6 +22,7 @@ import type {
   Person,
   Role,
   SaveTeamResult,
+  SettingsSection,
   Team,
   TeamInput,
 } from "../lib/types";
@@ -249,4 +250,11 @@ export function logLive(
   const viewer = me();
   assert(canManage(viewer) || viewer.role === "supervisor");
   log(action, "live", person.name, { note, personId: person.id });
+}
+
+/** Settings are saved by their own module, but logged here. */
+export function logSettings(section: SettingsSection) {
+  const viewer = me();
+  assert(canManage(viewer) || viewer.role === "supervisor");
+  log(`${section}Settings`, "settings", profileNow().name);
 }

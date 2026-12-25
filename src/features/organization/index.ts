@@ -14,14 +14,16 @@ export {
   getViewer,
 } from "./services/get-organization";
 export { PersonName } from "./components/person-name";
-export { canEditPerson } from "./lib/access";
+export { canEditPerson, canManage } from "./lib/access";
 export { useStoredPeople, useStoredTeams } from "./hooks/use-organization";
 export {
   deactivatePerson,
   invitePerson,
   logLive,
+  logSettings,
   resendInvite,
   updatePerson,
 } from "./services/organization";
 export { isEmail, seatsUsed } from "./lib/people";
-export type { OrgViewer, Person, Role } from "./lib/types";
+export { settingsSections } from "./lib/types";
+export type { OrgViewer, Person, Role, SettingsSection } from "./lib/types";

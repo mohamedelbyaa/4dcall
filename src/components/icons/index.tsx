@@ -128,6 +128,7 @@ export const Kanban = icon(Iconsax.Kanban, "Kanban");
 export const RowVertical = icon(Iconsax.RowVertical, "RowVertical");
 // Call flows (AI automation)
 export const Clock = icon(Iconsax.Clock, "Clock");
+export const Lock = icon(Iconsax.Lock1, "Lock");
 export const Hierarchy = icon(Iconsax.Hierarchy, "Hierarchy");
 export const Grid8 = icon(Iconsax.Grid8, "Grid8");
 export const Routing2 = icon(Iconsax.Routing2, "Routing2");

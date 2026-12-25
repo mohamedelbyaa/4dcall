@@ -3,8 +3,7 @@
 import { useTranslations } from "next-intl";
 import { DataTable, type Column } from "@/components/shared/data-table";
 import { formatNumber } from "@/lib/format";
-import { downloadCsv } from "../lib/export";
-import { toCsv } from "../lib/csv";
+import { downloadCsv, toCsv } from "@/lib/csv";
 import {
   importFields,
   type ImportField,

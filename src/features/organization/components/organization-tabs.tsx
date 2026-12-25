@@ -2,12 +2,12 @@ import { useTranslations } from "next-intl";
 import { PageTabs } from "@/components/shared/page-tabs";
 
 const tabs = [
-  { key: "profile" },
-  { key: "users" },
-  { key: "teams" },
+  { key: "profile", href: "/organization/profile" },
+  { key: "users", href: "/organization/users" },
+  { key: "teams", href: "/organization/teams" },
   { key: "queues", href: "/organization/queues" },
-  { key: "roles" },
-  { key: "audit" },
+  { key: "roles", href: "/organization/roles" },
+  { key: "audit", href: "/organization/audit" },
   { key: "sla" },
 ] as const;
 

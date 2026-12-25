@@ -1,4 +1,4 @@
-import { toCsv } from "./csv";
+import { toCsv } from "@/lib/csv";
 import { handlesOf } from "./contact";
 import type { ContactRecord, Stage } from "./types";
 
@@ -64,15 +64,4 @@ export function contactsCsv(
     fields.map((f) => labels.fields[f]),
     ...contacts.map((c) => fields.map((f) => value(c, f))),
   ]);
-}
-
-/** Saves text as a file from the browser. */
-export function downloadCsv(fileName: string, csv: string) {
-  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  // Safari still reads the URL after the click returns.
-  setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { decodeCsv } from "../lib/csv";
+import { decodeCsv } from "@/lib/csv";
 import {
   matchColumns,
   MAX_BYTES,

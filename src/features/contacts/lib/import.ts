@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { formatPhone, parsePhone } from "@/lib/phone";
 import { splitTags } from "./contact-form";
-import { parseCsv, unguard } from "./csv";
+import { parseCsv, unguard } from "@/lib/csv";
 import { stages, type ContactInput, type ContactRecord, type Stage } from "./types";
 
 export const MAX_BYTES = 10 * 1024 * 1024;

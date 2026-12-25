@@ -57,3 +57,16 @@ export function daysAgo(iso: string, now: Date, timeZone: string): number {
 export function formatPercent(n: number): string {
   return `\u2066${numberFormat.format(n)}%\u2069`;
 }
+
+/** "now", "12 min. ago", "2 hr. ago", "yesterday". */
+export function formatAgo(iso: string, now: number, locale: string): string {
+  const seconds = Math.min(0, Math.round((Date.parse(iso) - now) / 1000));
+  const relative = new Intl.RelativeTimeFormat(intlLocale(locale), {
+    numeric: "auto",
+    style: "short",
+  });
+  if (seconds > -60) return relative.format(0, "second");
+  if (seconds > -3600) return relative.format(Math.ceil(seconds / 60), "minute");
+  if (seconds > -86_400) return relative.format(Math.ceil(seconds / 3600), "hour");
+  return relative.format(Math.ceil(seconds / 86_400), "day");
+}

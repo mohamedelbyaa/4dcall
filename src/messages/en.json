@@ -978,6 +978,601 @@
       "roles": "Roles & permissions",
       "audit": "Audit log",
       "sla": "SLA rules"
+    },
+    "title": "Organization",
+    "separator": ", ",
+    "loadError": "Couldn't load this page",
+    "profile": {
+      "crumb": "Profile",
+      "subtitle": "{name} · {country} · {timeZone}",
+      "when": "{day} · {time}",
+      "noAccess": {
+        "title": "You don't have access to the organization profile",
+        "body": "Ask an admin."
+      },
+      "company": {
+        "title": "Company",
+        "subtitle": "How {name} appears in 4DCall and to customers",
+        "line": "Customers see “{name}” · {industry} · {size}"
+      },
+      "fields": {
+        "name": "Organization name",
+        "publicName": "Name customers see",
+        "description": "Description",
+        "industry": "Industry",
+        "size": "Company size",
+        "website": "Website",
+        "supportEmail": "Support email",
+        "country": "Country",
+        "timeZone": "Time zone",
+        "workWeek": "Work week",
+        "currency": "Currency",
+        "language": "Default language",
+        "dateFormat": "Date format"
+      },
+      "values": {
+        "industry": {
+          "retail": "Retail and e-commerce",
+          "healthcare": "Healthcare",
+          "education": "Education",
+          "finance": "Financial services",
+          "logistics": "Logistics and delivery",
+          "other": "Other"
+        },
+        "size": "{range} people",
+        "country": {
+          "sa": "Saudi Arabia",
+          "ae": "United Arab Emirates",
+          "kw": "Kuwait",
+          "qa": "Qatar",
+          "bh": "Bahrain",
+          "om": "Oman"
+        },
+        "timeZone": {
+          "Riyadh": "Riyadh (GMT+3)",
+          "Dubai": "Dubai (GMT+4)",
+          "Kuwait": "Kuwait (GMT+3)",
+          "Qatar": "Doha (GMT+3)",
+          "Bahrain": "Manama (GMT+3)",
+          "Muscat": "Muscat (GMT+4)"
+        },
+        "workWeek": {
+          "sunThu": "Sunday to Thursday",
+          "monFri": "Monday to Friday",
+          "satThu": "Saturday to Thursday"
+        },
+        "language": {
+          "ar": "Arabic",
+          "en": "English"
+        },
+        "dateFormat": {
+          "dmy": "05/11/2026 · day first",
+          "mdy": "11/05/2026 · month first",
+          "ymd": "2026-11-05 · year first"
+        },
+        "channel": {
+          "voice": "Voice",
+          "whatsapp": "WhatsApp",
+          "instagram": "Instagram",
+          "messenger": "Messenger",
+          "email": "Email",
+          "livechat": "Web chat",
+          "webchat": "Web chat",
+          "sms": "SMS",
+          "telegram": "Telegram"
+        }
+      },
+      "areas": {
+        "title": "What is in {name}",
+        "subtitle": "Open an area to manage it",
+        "users": "Users",
+        "teams": "Teams",
+        "queues": "Queues",
+        "roles": "Roles",
+        "channels": "Channels connected",
+        "audit": "Changes this week",
+        "usersNote": "{active} active · {invited} invited",
+        "queuesNote": "{count, plural, =0 {All covered now} one {# understaffed now} other {# understaffed now}}",
+        "rolesNote": "Built-in",
+        "auditNote": "Recorded in the audit log",
+        "open": {
+          "users": "Open users",
+          "teams": "Open teams",
+          "queues": "Open queues",
+          "roles": "Open roles",
+          "channels": "Open channels",
+          "audit": "Open audit log"
+        }
+      },
+      "owner": {
+        "subtitle": "Only the owner can delete the organization or change the plan"
+      },
+      "transfer": {
+        "open": "Transfer ownership",
+        "title": "Transfer ownership?",
+        "body": "The new owner controls billing and can delete the organization. You stay as an admin.",
+        "to": "New owner",
+        "pick": "Pick an admin",
+        "noAdmins": "Make someone an admin first.",
+        "done": "Ownership transferred",
+        "doneBody": "You are now an admin."
+      },
+      "account": {
+        "subtitle": "For support and integrations",
+        "id": "Organization ID",
+        "address": "Address",
+        "plan": "Plan",
+        "planValue": "{plan} · {used} of {seats} agent seats",
+        "created": "Created",
+        "createdValue": "{date} by <bdi>{name}</bdi>"
+      },
+      "recent": {
+        "title": "Recent changes",
+        "subtitle": "From the audit log",
+        "all": "View all"
+      },
+      "danger": {
+        "title": "Danger zone",
+        "subtitle": "Owner only",
+        "delete": "Delete organization",
+        "submit": "Delete",
+        "body": "Removes all conversations, calls and contacts after 30 days. Numbers are released.",
+        "scheduled": "Everything will be deleted on {date}. You can keep the organization until then.",
+        "keep": "Keep organization",
+        "kept": "Deletion cancelled",
+        "confirmTitle": "Delete the organization?",
+        "confirmBody": "All conversations, calls and contacts are deleted after 30 days, and your numbers are released. This can't be undone after that.",
+        "typeName": "Type {name} to confirm"
+      },
+      "edit": {
+        "open": "Edit details",
+        "logo": "Logo",
+        "logoHint": "PNG or SVG, at least 256 px",
+        "upload": "Upload",
+        "company": "Company",
+        "region": "Region and language",
+        "publicNameHint": "Used in WhatsApp replies and the chat widget",
+        "descriptionPlaceholder": "What your company does",
+        "supportEmailHint": "Replies to customer emails come from here",
+        "timeZoneHint": "All reports use this time zone",
+        "languageHint": "New users start in this language",
+        "required": "Enter a name.",
+        "badWebsite": "Enter an address like example.com.",
+        "badEmail": "Enter an email like name@example.com.",
+        "discard": "Discard",
+        "submit": "Save changes",
+        "done": "Profile updated"
+      }
+    },
+    "users": {
+      "crumb": "Users",
+      "subtitle": "{count, plural, one {# person} other {# people}} · {agents, plural, one {# agent} other {# agents}} · {supervisors, plural, one {# supervisor} other {# supervisors}} · {admins, plural, one {# admin} other {# admins}}",
+      "noAccess": {
+        "title": "You don't have access to users",
+        "body": "Ask an admin."
+      },
+      "export": "Export",
+      "email": "Email",
+      "management": "Management",
+      "never": "Never",
+      "statuses": {
+        "active": "Active",
+        "invited": "Invited",
+        "deactivated": "Deactivated"
+      },
+      "stats": {
+        "label": "Users at a glance",
+        "activeNote": "signed in this week: {count}",
+        "noInvites": "no open invites",
+        "oldestInvite": "{days, plural, =0 {oldest sent today} one {oldest sent # day ago} other {oldest sent # days ago}}",
+        "deactivatedNote": "history kept",
+        "seats": "Agent seats",
+        "seatsValue": "{used} of {seats}",
+        "seatsNote": "incl. {pending} invited · {left} left",
+        "seatsTeam": "in your team"
+      },
+      "agentsNote": "Here you manage sign-in, role and team. An agent's channels, queues and skills are set on their profile in Agents.",
+      "openAgents": "Open agents",
+      "list": {
+        "title": "People",
+        "subtitle": "Everyone who can sign in to {name}",
+        "search": "Search by name or email",
+        "allRoles": "All roles",
+        "allTeams": "All teams",
+        "allStatuses": "All statuses",
+        "emptyTitle": "No users yet",
+        "emptyBody": "Invite your first teammate."
+      },
+      "columns": {
+        "name": "Name",
+        "role": "Role",
+        "team": "Team",
+        "status": "Status",
+        "lastActive": "Last active",
+        "action": "Action"
+      },
+      "edit": "Edit",
+      "editOf": "Edit {name}",
+      "editTitle": "Edit <bdi>{name}</bdi>",
+      "editSubmit": "Save",
+      "editDone": "User updated",
+      "resend": "Resend",
+      "resendOf": "Resend the invite to {name}",
+      "resendDone": "Invite sent again",
+      "restore": "Restore",
+      "restoreOf": "Restore {name}",
+      "restoreDone": "User restored",
+      "noSeats": "No agent seats left on your plan.",
+      "deactivate": {
+        "title": "Deactivate <bdi>{name}</bdi>?",
+        "body": "They are signed out and can't sign in. Their open work goes back to the team's queues, and their history stays.",
+        "submit": "Deactivate",
+        "done": "User deactivated",
+        "hint": "Stops sign-in and frees the seat. History is kept."
+      },
+      "invite": {
+        "open": "Invite user",
+        "body": "They get an email with a link to set a password.",
+        "name": "Full name",
+        "email": "Work email",
+        "nameRequired": "Enter a name.",
+        "emailInvalid": "Enter an email like name@example.com.",
+        "emailTaken": "Someone already uses this email.",
+        "seatsLeft": "{count, plural, one {# agent seat left} other {# agent seats left}}",
+        "submit": "Send invite",
+        "sending": "Sending…",
+        "done": "Invite sent"
+      }
+    },
+    "teams": {
+      "crumb": "Teams",
+      "subtitle": "{teams, plural, one {# team} other {# teams}} in {departments, plural, one {# department} other {# departments}}",
+      "noAccess": {
+        "title": "You don't have access to teams",
+        "body": "Ask an admin."
+      },
+      "add": "New team",
+      "addIn": "+ New team in {name}",
+      "addHint": "Group agents for routing and reports",
+      "search": "Search teams",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "departmentLine": "{teams, plural, one {# team} other {# teams}} · {agents, plural, one {# agent} other {# agents}}",
+      "supervisor": "Supervisor · <bdi>{name}</bdi>",
+      "noSupervisor": "No supervisor",
+      "agents": "{count, plural, one {# agent} other {# agents}}",
+      "online": "{count} online now",
+      "queues": "Queues",
+      "channels": "Channels",
+      "open": "Open team",
+      "openOf": "Open {name}",
+      "members": "Members",
+      "membersOf": "Members of {name}",
+      "low": "Low cover now",
+      "emptyTitle": "No teams yet",
+      "emptyBody": "Create one to group agents for routing and reports.",
+      "dialog": {
+        "name": "Team name",
+        "supervisor": "Supervisor",
+        "pick": "Pick a supervisor",
+        "nameRequired": "Enter a name.",
+        "nameTaken": "Another team has this name.",
+        "supervisorRequired": "Pick who leads the team.",
+        "create": "Create team",
+        "save": "Save",
+        "created": "Team created",
+        "saved": "Team updated"
+      },
+      "departments": {
+        "open": "Manage departments",
+        "body": "Rename a department or add a new one.",
+        "name": "Department {number}",
+        "add": "Add department",
+        "required": "Enter a name.",
+        "taken": "Two departments can't share a name.",
+        "submit": "Save",
+        "done": "Departments updated"
+      }
+    },
+    "roles": {
+      "crumb": "Roles & permissions",
+      "subtitle": "{count} built-in roles",
+      "noAccess": {
+        "title": "You don't have access to roles",
+        "body": "Ask an admin."
+      },
+      "add": "New role",
+      "builtIn": "Built-in",
+      "custom": "Custom",
+      "customSoon": "Custom roles are coming soon",
+      "people": "{count, plural, one {# person} other {# people}}",
+      "names": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "supervisor": "Supervisor",
+        "agent": "Agent"
+      },
+      "about": {
+        "owner": "Everything, including billing and deleting the organization",
+        "admin": "Sets up the organization. No billing",
+        "supervisor": "Runs teams: live monitoring, coaching, reports for their teams",
+        "agent": "Handles conversations, calls and their own tickets"
+      },
+      "cardSubtitle": "What this role sees and does · {count, plural, one {# person has it} other {# people have it}}",
+      "locked": "Built-in roles can't be edited. Soon you can duplicate one to make a custom role.",
+      "duplicate": "Duplicate",
+      "viewsLabel": "Permission views",
+      "views": {
+        "summary": "Summary",
+        "pages": "Work pages"
+      },
+      "scopes": {
+        "own": "Own",
+        "team": "Team",
+        "all": "All"
+      },
+      "scopeHints": {
+        "own": "their own work",
+        "team": "their teams",
+        "all": "the whole organization"
+      },
+      "marks": {
+        "yes": "Allowed",
+        "no": "Not allowed",
+        "none": "Doesn't apply"
+      },
+      "columns": {
+        "area": "Area",
+        "page": "Page",
+        "see": "See",
+        "create": "Create",
+        "change": "Change",
+        "delete": "Delete",
+        "export": "Export",
+        "scope": "Scope"
+      },
+      "groups": {
+        "work": "Work",
+        "monitor": "Monitor",
+        "admin": "Build and admin"
+      },
+      "areas": {
+        "conversations": {
+          "name": "Conversations",
+          "hint": "Read, reply, assign, transfer"
+        },
+        "tickets": {
+          "name": "Tickets",
+          "hint": "Create, assign, close, reopen"
+        },
+        "contacts": {
+          "name": "Contacts",
+          "hint": "Customer details and history"
+        },
+        "calls": {
+          "name": "Calls and recordings",
+          "hint": "History, recordings, transcripts"
+        },
+        "live": {
+          "name": "Live monitoring",
+          "hint": "Listen, whisper, barge. Every session is logged"
+        },
+        "agents": {
+          "name": "Agents",
+          "hint": "Profiles, live status, channels and queues"
+        },
+        "quality": {
+          "name": "Quality",
+          "hint": "Score calls, CSAT replies"
+        },
+        "analytics": {
+          "name": "Analytics",
+          "hint": "Reports and exports"
+        },
+        "queues": {
+          "name": "Queues",
+          "hint": "A supervisor changes members only, not rules or overflow"
+        },
+        "tags": {
+          "name": "Tags and quick replies",
+          "hint": "Shared lists for the team"
+        },
+        "channels": {
+          "name": "Channels and automation",
+          "hint": "Numbers, WhatsApp, flows, AI"
+        },
+        "users": {
+          "name": "Users and teams",
+          "hint": "People, roles, teams"
+        },
+        "audit": {
+          "name": "Audit log",
+          "hint": "Who changed what, and when"
+        },
+        "billing": {
+          "name": "Billing",
+          "hint": "Plan and invoices"
+        }
+      },
+      "sections": {
+        "chat": "Chat center",
+        "tickets": "Tickets",
+        "contacts": "Contacts",
+        "softphone": "Softphone"
+      },
+      "pageCount": "{count, plural, one {# page} other {# pages}}",
+      "pages": {
+        "conversations": {
+          "name": "Conversations",
+          "hint": "Read, reply, assign, transfer, close"
+        },
+        "notes": {
+          "name": "Internal notes and @mentions",
+          "hint": "Notes visible to the team only"
+        },
+        "ticketFromMessages": {
+          "name": "Create ticket from messages",
+          "hint": "Select messages, make a ticket"
+        },
+        "transcripts": {
+          "name": "Call transcripts and summaries",
+          "hint": "Player, AI summary, transcript"
+        },
+        "merge": {
+          "name": "Merge conversations",
+          "hint": "Join duplicate threads"
+        },
+        "exportChats": {
+          "name": "Export conversations",
+          "hint": "CSV of threads"
+        },
+        "ticketList": {
+          "name": "Ticket list and board",
+          "hint": "Filter, sort, board view"
+        },
+        "ticketDetail": {
+          "name": "Ticket detail",
+          "hint": "Reply, notes, status, assign, reopen"
+        },
+        "newTicket": {
+          "name": "New ticket",
+          "hint": "Standalone or from a conversation"
+        },
+        "contactList": {
+          "name": "Contact list and profile",
+          "hint": "Customer details and full history"
+        },
+        "duplicates": {
+          "name": "Duplicates and merge",
+          "hint": "Review and merge pairs"
+        },
+        "importExport": {
+          "name": "Import and export",
+          "hint": "CSV in, CSV out"
+        },
+        "block": {
+          "name": "Block a contact",
+          "hint": "Stop a number reaching the team"
+        },
+        "dial": {
+          "name": "Dial, answer, hold, transfer",
+          "hint": "The dock on every screen"
+        },
+        "callHistory": {
+          "name": "Call history and voicemail",
+          "hint": "Calls and voicemails"
+        },
+        "callbacks": {
+          "name": "Callbacks · later",
+          "hint": "Calls to return"
+        }
+      }
+    },
+    "audit": {
+      "crumb": "Audit log",
+      "subtitle": "Every change to people, roles and settings · kept 2 years",
+      "noAccess": {
+        "title": "You don't have access to the audit log",
+        "body": "Ask an admin."
+      },
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "at": "{date} at {time}",
+      "system": "System",
+      "actor": "{name} · {role}",
+      "search": "Search people, users or settings",
+      "anyone": "Anyone",
+      "allAreas": "All areas",
+      "period": "Period",
+      "periods": {
+        "7": "Last 7 days",
+        "30": "Last 30 days",
+        "all": "All time"
+      },
+      "changes": "Changes",
+      "changesNote": "Newest first · {count} · {period}",
+      "columns": {
+        "when": "When",
+        "who": "Who",
+        "what": "What changed",
+        "area": "Area"
+      },
+      "details": "Details",
+      "areas": {
+        "people": "People",
+        "roles": "Roles",
+        "live": "Live",
+        "routing": "Routing",
+        "security": "Security",
+        "settings": "Settings",
+        "channels": "Channels"
+      },
+      "actions": {
+        "userInvited": "Invited a user",
+        "inviteResent": "Sent an invite again",
+        "liveListened": "Listened to a live call",
+        "roleChanged": "Changed a role",
+        "teamChanged": "Moved a user to another team",
+        "routingEdited": "Edited a routing rule",
+        "queueStrategyChanged": "Changed a queue's strategy",
+        "userDeactivated": "Deactivated a user",
+        "userRestored": "Restored a user",
+        "sessionsSignedOut": "Signed out all sessions",
+        "profileUpdated": "Updated the organization profile",
+        "timeZoneChanged": "Changed the time zone",
+        "channelLimitChanged": "Changed a channel limit",
+        "teamCreated": "Created a team",
+        "teamUpdated": "Updated a team",
+        "departmentCreated": "Created a department",
+        "ownershipTransferred": "Transferred ownership",
+        "deletionRequested": "Asked to delete the organization",
+        "deletionCancelled": "Cancelled the deletion"
+      },
+      "changed": "{target} · {from} → {to}",
+      "noted": "{target} · {note}",
+      "words": {
+        "owner": "Owner",
+        "admin": "Admin",
+        "supervisor": "Supervisor",
+        "agent": "Agent",
+        "active": "Active",
+        "invited": "Invited",
+        "deactivated": "Deactivated",
+        "used": "Used",
+        "free": "Free for a new agent",
+        "normal": "Normal",
+        "high": "High",
+        "ringAll": "Ring all",
+        "roundRobin": "Round robin",
+        "passwordChanged": "After a password change"
+      },
+      "fields": {
+        "role": "Role",
+        "team": "Team",
+        "seat": "Agent seat",
+        "priority": "Priority",
+        "strategy": "Strategy",
+        "supportEmail": "Support email",
+        "limit": "Chats at once",
+        "timeZone": "Time zone",
+        "status": "Status"
+      },
+      "changedBy": "Changed by",
+      "person": "Person",
+      "item": "Item",
+      "note": "Note",
+      "from": "From",
+      "before": "Before:",
+      "after": "After:",
+      "openPerson": "Open in users",
+      "copyLink": "Copy link",
+      "copied": "Link copied",
+      "copyFailed": "Couldn't copy the link",
+      "readOnly": "Entries can't be edited or deleted.",
+      "showing": "Showing {shown} of {total} · older entries kept for 2 years",
+      "loadMore": "Load more",
+      "emptyTitle": "No changes yet",
+      "emptyBody": "Changes to people, roles and settings show here."
     }
   },
   "Numbers": {

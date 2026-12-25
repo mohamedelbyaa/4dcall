@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import en from "@/messages/en.json";
 import { contacts } from "../data/mock-data";
 import { contactSchema, formValues } from "./contact-form";
-import { decodeCsv, parseCsv, toCsv, unguard } from "./csv";
+import { decodeCsv, parseCsv, toCsv, unguard } from "@/lib/csv";
 import { allFields, contactsCsv } from "./export";
 import { matchColumns, mergeInput, parseFile, reviewRows, stageLookup } from "./import";
 

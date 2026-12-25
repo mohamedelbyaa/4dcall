@@ -7,10 +7,10 @@ import { ActionToast, ToastButton } from "@/components/shared/action-toast";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Progress } from "@/components/ui/progress";
 import { formatNumber } from "@/lib/format";
+import { downloadCsv } from "@/lib/csv";
 import {
   allFields,
   contactsCsv,
-  downloadCsv,
   tableFields,
   type ExportField,
   type ExportLabels,

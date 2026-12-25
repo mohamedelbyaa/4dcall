@@ -64,3 +64,14 @@ export function toCsv(rows: string[][]): string {
 
 /** Takes the formula guard of `toCsv` off again. */
 export const unguard = (value: string) => value.replace(/^'(?=[=+\-@])/, "");
+
+/** Saves text as a file from the browser. */
+export function downloadCsv(fileName: string, csv: string) {
+  const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  link.click();
+  // Safari still reads the URL after the click returns.
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+}

@@ -1,7 +1,11 @@
 import { useTranslations } from "next-intl";
 import { PageTabs } from "@/components/shared/page-tabs";
 
-const tabs = [{ key: "all", href: "/agents" }, { key: "live" }, { key: "compare" }] satisfies {
+const tabs = [
+  { key: "all", href: "/agents" },
+  { key: "live", href: "/agents/live" },
+  { key: "compare" },
+] satisfies {
   key: string;
   href?: string;
 }[];

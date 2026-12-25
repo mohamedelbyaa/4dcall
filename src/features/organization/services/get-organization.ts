@@ -3,6 +3,7 @@ import { getQueues } from "@/features/voice-telephony";
 import {
   account,
   auditAt,
+  demoViewers,
   departments,
   peopleAt,
   profile,
@@ -31,6 +32,15 @@ async function queuesOfOrg(): Promise<{ queues: TeamQueue[]; short: number }> {
     queues: data.queues.map(({ id, name, team, channels }) => ({ id, name, team, channels })),
     short: data.queues.filter((q) => !q.paused && q.live.health !== "healthy").length,
   };
+}
+
+/**
+ * Who is signed in. Home shows each role its own page; until there is a real sign-in,
+ * a development build can ask to see it as another role.
+ */
+export async function getViewer(as?: unknown): Promise<OrgViewer> {
+  const other = process.env.NODE_ENV === "production" ? undefined : demoViewers[String(as)];
+  return other ?? signedIn;
 }
 
 const context = (viewer: OrgViewer) => ({ viewer, timeZone, now: Date.now() });

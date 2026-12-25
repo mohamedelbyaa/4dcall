@@ -1,9 +1,14 @@
-// Admin home (2.1) data. Screens depend only on these types; the mock in
+import type { OrgViewer } from "@/features/organization";
+import type { LoadedLive } from "@/features/supervisor-quality";
+import type { Ticket } from "@/features/tickets";
+
+// Home data (2.1 Admin, 2.2 Supervisor, 2.3 Agent). Screens depend only on these types; the mock in
 // data/ is replaced by the API client later.
 
 export type Tone = "positive" | "warning" | "negative" | "neutral";
 
-export type KpiKey = "openConversations" | "callsToday" | "slaBreach" | "agentsOnline" | "openTickets";
+export type KpiKey =
+  "openConversations" | "callsToday" | "slaBreach" | "agentsOnline" | "openTickets";
 
 export interface Kpi {
   key: KpiKey;
@@ -106,3 +111,55 @@ export interface AdminHomeData {
   queues: QueueRow[];
   alerts: OperationalAlert[];
 }
+
+export type MessageChannel = "whatsapp" | "instagram" | "messenger" | "webchat";
+
+/** One of the agent's conversations that waits for a reply. */
+export interface WaitingConversation {
+  id: string;
+  name: string;
+  channel: MessageChannel;
+  text: string;
+  since: string;
+  due: string;
+}
+
+export interface CallToReturn {
+  id: string;
+  kind: "missed" | "voicemail";
+  /** Missing = not saved as a contact. */
+  name?: string;
+  /** E.164. */
+  phone: string;
+  at: string;
+  /** Length of the voicemail, in seconds. */
+  seconds?: number;
+}
+
+export interface CallSummary {
+  id: string;
+  /** Name or phone number. */
+  who: string;
+  seconds: number;
+  about: string;
+  ready: boolean;
+}
+
+export interface AgentHomeData {
+  viewer: OrgViewer;
+  timeZone: string;
+  now: number;
+  signedInAt: string;
+  waiting: WaitingConversation[];
+  toReturn: CallToReturn[];
+  /** Mine, still open, the closest due date first. */
+  tickets: Ticket[];
+  handled: { calls: number; chats: number; handleTime: number };
+  summaries: CallSummary[];
+}
+
+/** Each role lands on its own page (D-025). */
+export type HomeData =
+  | { role: "admin"; admin: AdminHomeData }
+  | { role: "supervisor"; live: LoadedLive }
+  | { role: "agent"; agent: AgentHomeData };

@@ -239,3 +239,14 @@ export async function cancelDeletion() {
   store.setState((s) => ({ account: { ...s.account, deleteOn: null } }));
   log("deletionCancelled", "settings", profileNow().name);
 }
+
+/** Monitoring a call and changing an agent's state happen elsewhere, but are logged here. */
+export function logLive(
+  action: "liveListened" | "liveWhispered" | "liveBarged" | "agentStateChanged",
+  person: Pick<Person, "id" | "name">,
+  note: string,
+) {
+  const viewer = me();
+  assert(canManage(viewer) || viewer.role === "supervisor");
+  log(action, "live", person.name, { note, personId: person.id });
+}

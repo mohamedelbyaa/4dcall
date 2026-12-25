@@ -3,16 +3,15 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { toast } from "sonner";
-import { Add, Call, ExportIcon, Profile2User, Routing2, Star1, User } from "@/components/icons";
+import { Call, Profile2User, Routing2, Star1, User } from "@/components/icons";
 import { ActionToast } from "@/components/shared/action-toast";
 import type { Column } from "@/components/shared/data-table";
 import { bulkButton, ListCard } from "@/components/shared/list-card";
 import { NoAccess } from "@/components/shared/no-access";
-import { PageHeader } from "@/components/shared/page-header";
 import { StatCard } from "@/components/shared/stat-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { canEditPerson, PersonName, seatsUsed } from "@/features/organization";
+import { canEditPerson, PersonName } from "@/features/organization";
 import { useListLabels } from "@/hooks/use-list-labels";
 import { Link } from "@/i18n/navigation";
 import { downloadCsv, toCsv } from "@/lib/csv";
@@ -21,10 +20,9 @@ import { useAgentList } from "../../hooks/use-agents";
 import { agentStats, NO_QUEUE, isUnrouted } from "../../lib/agents";
 import { agentStatuses, skillNames, type Agent, type AgentsData } from "../../lib/types";
 import { AgentStatusBadge } from "../agent-status";
+import { AgentsHeader } from "./agents-header";
 import { AgentsTabs } from "./agents-tabs";
 import { BulkDialog, bulkActions, type BulkAction } from "./bulk-dialog";
-
-const action = "h-10 rounded-xl px-4";
 
 /** 17.1 All agents (Figma 628:62453). */
 export function AgentsPage({ data }: { data: AgentsData }) {
@@ -46,7 +44,6 @@ function Agents({ data }: { data: Exclude<AgentsData, { access: "none" }> }) {
 
   const manage = data.access === "manage";
   const stats = agentStats(agents);
-  const used = seatsUsed(people);
   const picked = agents.filter((a) => selected.has(a.id) && canEditPerson(data.viewer, a.person));
 
   const exportCsv = () =>
@@ -136,36 +133,11 @@ function Agents({ data }: { data: Exclude<AgentsData, { access: "none" }> }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <PageHeader
-        title={agentsText("title")}
-        subtitle={t(manage ? "subtitle" : "subtitleTeam", {
-          count: stats.total,
-          online: stats.online,
-          used,
-          seats: data.seats,
-          team: data.viewer.team ?? "",
-        })}
-        actions={
-          manage && (
-            <>
-              <Button
-                variant="outline"
-                className={action}
-                disabled={found.length === 0}
-                onClick={exportCsv}
-              >
-                <ExportIcon />
-                {t("export")}
-              </Button>
-              <Button asChild className={action}>
-                <Link href="/agents/new">
-                  <Add />
-                  {t("add")}
-                </Link>
-              </Button>
-            </>
-          )
-        }
+      <AgentsHeader
+        data={data}
+        agents={agents}
+        people={people}
+        onExport={found.length ? exportCsv : undefined}
       />
       <AgentsTabs active="all" />
       <ul

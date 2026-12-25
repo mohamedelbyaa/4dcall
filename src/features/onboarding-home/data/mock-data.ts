@@ -1,9 +1,9 @@
-import type { AdminHomeData } from "../lib/types";
+import type { AdminHomeData, AgentHomeData } from "../lib/types";
 
 // Mock data copied from the Demo file, "2.1 Admin home — hi-fi" (MOD-12, Flow 05).
 // Replaced by the API client later; screens only depend on the types.
 
-const adminHome: AdminHomeData = {
+export const adminHome: AdminHomeData = {
   timeZone: "Asia/Riyadh",
   kpis: [
     { key: "openConversations", value: "148", note: { count: 31 }, tone: "warning" },
@@ -78,9 +78,33 @@ const adminHome: AdminHomeData = {
   ],
   team: { admins: 2, supervisors: 2, agents: 5, invited: 1, seatsTotal: 9 },
   queues: [
-    { id: "q1", name: "Customer Support", available: 8, staffed: 12, waiting: 3, avgWaitSec: 38, sla: 92 },
-    { id: "q2", name: "Sales Enquiries", available: 5, staffed: 7, waiting: 1, avgWaitSec: 21, sla: 97 },
-    { id: "q3", name: "Priority Support", available: 3, staffed: 4, waiting: 0, avgWaitSec: null, sla: 99 },
+    {
+      id: "q1",
+      name: "Customer Support",
+      available: 8,
+      staffed: 12,
+      waiting: 3,
+      avgWaitSec: 38,
+      sla: 92,
+    },
+    {
+      id: "q2",
+      name: "Sales Enquiries",
+      available: 5,
+      staffed: 7,
+      waiting: 1,
+      avgWaitSec: 21,
+      sla: 97,
+    },
+    {
+      id: "q3",
+      name: "Priority Support",
+      available: 3,
+      staffed: 4,
+      waiting: 0,
+      avgWaitSec: null,
+      sla: 99,
+    },
     { id: "q4", name: "Billing", available: 3, staffed: 4, waiting: 0, avgWaitSec: null, sla: 99 },
   ],
   alerts: [
@@ -95,7 +119,64 @@ const adminHome: AdminHomeData = {
   ],
 };
 
-/** Stand-in for the API call. Async so the route shows its loading state like it will with real data. */
-export async function getAdminHome(): Promise<AdminHomeData> {
-  return adminHome;
+/** "2.3 Agent home — hi-fi" (628:68197). Times are minutes before now. */
+export function agentHomeAt(
+  now: number,
+): Pick<AgentHomeData, "signedInAt" | "waiting" | "toReturn" | "handled" | "summaries"> {
+  const at = (minutes: number) => new Date(now + minutes * 60_000).toISOString();
+  return {
+    signedInAt: at(-214),
+    waiting: [
+      {
+        id: "w1",
+        name: "Mansour Alharthy",
+        channel: "whatsapp",
+        text: "Still waiting on the refund you promised last week.",
+        since: at(-12),
+        due: at(2.5),
+      },
+      {
+        id: "w2",
+        name: "Hessa Aldosari",
+        channel: "instagram",
+        text: "Can I change the delivery date to Thursday?",
+        since: at(-9),
+        due: at(4.5),
+      },
+      {
+        id: "w3",
+        name: "Tariq Binsaleh",
+        channel: "webchat",
+        text: "The line keeps dropping on outbound calls.",
+        since: at(-7),
+        due: at(6.5),
+      },
+      {
+        id: "w4",
+        name: "Layan Alghamdi",
+        channel: "whatsapp",
+        text: "Thanks, one more thing about my invoice.",
+        since: at(-5),
+        due: at(18.5),
+      },
+    ],
+    toReturn: [
+      { id: "r1", kind: "missed", phone: "+966554182207", at: at(-42) },
+      { id: "r2", kind: "missed", phone: "+966509927413", at: at(-85) },
+      {
+        id: "r3",
+        kind: "voicemail",
+        name: "Nawaf Alotaibi",
+        phone: "+966537710986",
+        at: at(-96),
+        seconds: 38,
+      },
+    ],
+    handled: { calls: 11, chats: 16, handleTime: 258 },
+    summaries: [
+      { id: "s1", who: "Mansour Alharthy", seconds: 252, about: "Refund escalation", ready: true },
+      { id: "s2", who: "Reem Alshammari", seconds: 168, about: "Plan upgrade", ready: true },
+      { id: "s3", who: "+966537710986", seconds: 65, about: "Wrong number", ready: false },
+    ],
+  };
 }

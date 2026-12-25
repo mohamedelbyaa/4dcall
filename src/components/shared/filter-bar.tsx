@@ -43,7 +43,6 @@ export function FilterBar({
   children?: ReactNode;
   className?: string;
 }) {
-  const dir = useDirection();
   const outline = variant === "outline";
   return (
     <div className={cn("flex flex-wrap items-center gap-1.5", className)}>
@@ -56,36 +55,47 @@ export function FilterBar({
         className={outline ? "bg-surface ps-9 dark:bg-page" : "rounded-xl"}
       />
       {selects.map((s) => (
-        <Select
-          key={s.key}
-          value={s.value ?? ALL}
-          onValueChange={(v) => s.onChange(v === ALL ? null : v)}
-        >
-          <SelectTrigger
-            aria-label={s.label}
-            className={cn(
-              "h-10! max-w-56 rounded-xl text-text-strong shadow-none dark:bg-page dark:hover:bg-surface-muted",
-              outline
-                ? "gap-5 border-line bg-surface text-sm hover:bg-surface-muted [&>svg]:text-text-strong! [&>svg]:opacity-100"
-                : "gap-3 border-transparent bg-page text-body-xxs",
-            )}
-          >
-            {/* Given here, not only by Radix, so the server-rendered page isn't blank. */}
-            <SelectValue>
-              {s.options.find((o) => o.value === s.value)?.label ?? s.value ?? s.allLabel}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent dir={dir} position="popper" align="end">
-            <SelectItem value={ALL}>{s.allLabel}</SelectItem>
-            {s.options.map((o) => (
-              <SelectItem key={o.value} value={o.value}>
-                {o.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <FilterSelectBox key={s.key} select={s} variant={variant} />
       ))}
       {children}
     </div>
+  );
+}
+
+/** One filter by itself, for a page header. */
+export function FilterSelectBox({
+  select: s,
+  variant = "outline",
+}: {
+  select: FilterSelect;
+  variant?: "filled" | "outline";
+}) {
+  const dir = useDirection();
+  const outline = variant === "outline";
+  return (
+    <Select value={s.value ?? ALL} onValueChange={(v) => s.onChange(v === ALL ? null : v)}>
+      <SelectTrigger
+        aria-label={s.label}
+        className={cn(
+          "h-10! max-w-56 rounded-xl text-text-strong shadow-none dark:bg-page dark:hover:bg-surface-muted",
+          outline
+            ? "gap-5 border-line bg-surface text-sm hover:bg-surface-muted [&>svg]:text-text-strong! [&>svg]:opacity-100"
+            : "gap-3 border-transparent bg-page text-body-xxs",
+        )}
+      >
+        {/* Given here, not only by Radix, so the server-rendered page isn't blank. */}
+        <SelectValue>
+          {s.options.find((o) => o.value === s.value)?.label ?? s.value ?? s.allLabel}
+        </SelectValue>
+      </SelectTrigger>
+      <SelectContent dir={dir} position="popper" align="end">
+        <SelectItem value={ALL}>{s.allLabel}</SelectItem>
+        {s.options.map((o) => (
+          <SelectItem key={o.value} value={o.value}>
+            {o.label}
+          </SelectItem>
+        ))}
+      </SelectContent>
+    </Select>
   );
 }

@@ -86,7 +86,7 @@ export interface Agent {
   queues: Pick<Queue, "id" | "name" | "channels">[];
 }
 
-interface AgentsContext {
+export interface AgentsContext {
   /** view = a Supervisor, own team only. */
   access: "manage" | "view";
   viewer: OrgViewer;

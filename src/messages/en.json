@@ -551,6 +551,78 @@
       "title": "We couldn't load the home page",
       "body": "Check your connection and try again.",
       "retry": "Try again"
+    },
+    "supervisor": {
+      "title": "{team} team, live",
+      "subtitle": "Supervisor · {timeZone}",
+      "wallboard": "Open wallboard",
+      "analytics": "Team analytics",
+      "numbers": "Team numbers",
+      "available": "Agents available",
+      "availableNote": "{calls} on call · {breaks} on break",
+      "unanswered": "Conversations waiting",
+      "unansweredNote": "{count} at SLA risk",
+      "queues": "Queues now",
+      "hours": {
+        "title": "Calls and messages",
+        "subtitle": "Received and answered, by hour",
+        "inbound": "Received",
+        "answered": "Answered"
+      }
+    },
+    "agent": {
+      "title": "Hi {name}, here's your day",
+      "subtitle": "Agent · {team} · signed in since {time}",
+      "myTickets": "My tickets",
+      "openChat": "Open chat center",
+      "numbers": "My numbers",
+      "stats": {
+        "waiting": "Waiting for my reply",
+        "oldest": "oldest {time}",
+        "allDone": "all answered",
+        "tickets": "My open tickets",
+        "late": "{count} overdue",
+        "dueToday": "{count} due today",
+        "toReturn": "Calls to return",
+        "toReturnNote": "{missed} missed · {voicemail} voicemail",
+        "handled": "Handled today",
+        "handledNote": "{calls, plural, one {# call} other {# calls}} · {chats, plural, one {# chat} other {# chats}} · average {time}"
+      },
+      "waiting": {
+        "title": "My conversations",
+        "subtitle": "Waiting for my reply",
+        "due": "{time} left",
+        "breached": "SLA breached",
+        "empty": "Nobody is waiting for you."
+      },
+      "return": {
+        "title": "Calls to return",
+        "subtitle": "Missed calls and voicemail",
+        "kinds": {
+          "missed": "Missed",
+          "voicemail": "Voicemail"
+        },
+        "call": "Call back",
+        "callOf": "Call back {name}",
+        "empty": "No calls to return."
+      },
+      "tickets": {
+        "title": "My tickets due soon",
+        "subtitle": "Closest due date first",
+        "id": "Ticket",
+        "subject": "Subject",
+        "contact": "Contact",
+        "priority": "Priority",
+        "due": "Due",
+        "empty": "No open tickets."
+      },
+      "summaries": {
+        "title": "Recent call summaries",
+        "subtitle": "Written by AI from the transcript",
+        "ready": "Ready",
+        "working": "Transcribing…",
+        "empty": "No calls yet."
+      }
     }
   },
   "Channels": {
@@ -1537,7 +1609,10 @@
         "departmentCreated": "Created a department",
         "ownershipTransferred": "Transferred ownership",
         "deletionRequested": "Asked to delete the organization",
-        "deletionCancelled": "Cancelled the deletion"
+        "deletionCancelled": "Cancelled the deletion",
+        "liveWhispered": "Whispered on a live call",
+        "liveBarged": "Joined a live call",
+        "agentStateChanged": "Changed an agent's status"
       },
       "changed": "{target} · {from} → {to}",
       "noted": "{target} · {note}",
@@ -2584,8 +2659,6 @@
       "ext": "Ext. {ext}",
       "expert": "{skill} expert",
       "message": "Message",
-      "listen": "Listen",
-      "whisper": "Whisper",
       "tabs": {
         "label": "Agent details",
         "overview": "Overview",
@@ -2602,7 +2675,9 @@
       "noReport": {
         "title": "No activity yet",
         "body": "Numbers appear here after the first shift."
-      }
+      },
+      "openCall": "Open live call",
+      "notOnCall": "Not on a call now"
     },
     "overview": {
       "stats": {
@@ -3196,6 +3271,154 @@
           "body": "What they take, and how much at once"
         }
       }
+    }
+  },
+  "Live": {
+    "loadError": "Couldn't load live activity",
+    "noAccess": {
+      "title": "You don't have access to live activity",
+      "body": "Ask an admin."
+    },
+    "wallboard": {
+      "title": "Wallboard",
+      "subtitle": "Live · {scope} · {timeZone}",
+      "allTeams": "All teams",
+      "allQueues": "All queues",
+      "fullScreen": "Full screen",
+      "leaveFull": "Press Esc to leave full screen",
+      "live": "Live",
+      "crowded": "{queue} has {count} waiting, the longest for {time}",
+      "atRisk": "{count, plural, one {# conversation at SLA risk} other {# conversations at SLA risk}}",
+      "openQueue": "Open queue",
+      "openChat": "Open chat center",
+      "numbers": "Live numbers"
+    },
+    "stats": {
+      "waiting": "In queue",
+      "longest": "longest {time}",
+      "nobody": "nobody is waiting",
+      "level": "Service level",
+      "target": "target {target}",
+      "answered": "Answered today",
+      "answerRate": "{rate} answer rate",
+      "abandoned": "Abandoned today",
+      "abandonRate": "{rate} of inbound",
+      "speed": "Speed of answer",
+      "speedNote": "average today"
+    },
+    "queues": {
+      "title": "Queues",
+      "subtitle": "Waiting, longest wait and service level",
+      "link": "Live calls",
+      "empty": "No queues yet.",
+      "queue": "Queue",
+      "waiting": "Waiting",
+      "longest": "Longest",
+      "agents": "Agents",
+      "level": "Service level"
+    },
+    "agents": {
+      "title": "Agents",
+      "subtitle": "{online} online · {available} available",
+      "link": "Live now",
+      "empty": "No agents here."
+    },
+    "risk": {
+      "title": "Conversations at SLA risk",
+      "subtitle": "First reply due within 10 minutes",
+      "link": "Open chat center",
+      "empty": "Nothing at risk right now.",
+      "contact": "Contact",
+      "channel": "Channel",
+      "waiting": "Waiting",
+      "assignee": "Assigned to",
+      "unassigned": "Unassigned",
+      "due": "Due in",
+      "breached": "Breached"
+    },
+    "calls": {
+      "title": "Live calls",
+      "subtitle": "{calls, plural, one {# active call} other {# active calls}} · {waiting} waiting · every action is in the audit log",
+      "log": "Audit log",
+      "show": "Show",
+      "views": {
+        "active": "Active",
+        "waiting": "Waiting"
+      },
+      "activeTitle": "Active calls",
+      "activeSubtitle": "Pick a call to open its controls",
+      "waitingTitle": "Waiting now",
+      "waitingSubtitle": "Longest wait first",
+      "noCalls": "No active calls",
+      "noCallsBody": "Calls show here as soon as an agent answers.",
+      "noWaiting": "Nobody is waiting",
+      "noWaitingBody": "New callers and chats show here first.",
+      "agent": "Agent",
+      "customer": "Customer",
+      "queue": "Queue",
+      "duration": "Duration",
+      "waited": "Waiting for",
+      "sentiment": "Sentiment",
+      "sentiments": {
+        "positive": "Positive",
+        "neutral": "Neutral",
+        "negative": "Negative"
+      },
+      "actions": "Join the call",
+      "actionOn": "{action}: {name}",
+      "modes": {
+        "listen": "Listen",
+        "whisper": "Whisper",
+        "barge": "Barge"
+      },
+      "between": "{agent} and {customer}",
+      "facts": "{queue} · {time} · recording on",
+      "factsNoRecording": "{queue} · {time} · not recorded",
+      "inCall": {
+        "listen": "You're listening. Nobody hears you.",
+        "whisper": "Only the agent hears you.",
+        "barge": "Everyone on the call hears you."
+      },
+      "leave": "Leave",
+      "transcript": "Live transcript",
+      "noTranscript": "Nothing yet. A call that isn't recorded has no transcript.",
+      "help": "Listen is silent. Whisper is heard only by the agent. Barge joins everyone. Every action is written to the audit log."
+    },
+    "now": {
+      "title": "Agents",
+      "shown": "{count, plural, one {# agent} other {# agents}} shown · longest in state first",
+      "search": "Search by name or extension",
+      "numbers": "Agents right now",
+      "online": "Online now",
+      "ofAgents": "of {count, plural, one {# agent} other {# agents}}",
+      "ofOnline": "{share} of those online",
+      "average": "average {time}",
+      "longest": "longest {time}",
+      "nobody": "nobody",
+      "idle": "No work",
+      "idleOver": "No work over {time}",
+      "checkIn": "{name}, check in",
+      "state": "Status",
+      "inState": "In status",
+      "queues": "Queues",
+      "callsToday": "Calls today",
+      "chatsOpen": "Open chats",
+      "actions": "Actions",
+      "change": "Change status",
+      "changeOf": "Change the status of {name}",
+      "then": "then {state}",
+      "changed": "{name} is now: {state}",
+      "changesLater": "{name} changes to {state} after the call",
+      "told": "The agent sees your name and the reason."
+    },
+    "state": {
+      "title": "Change the status of {name}?",
+      "body": "It changes at once, and the agent is told.",
+      "bodyOnCall": "The agent is on a call. The status changes after it ends.",
+      "new": "New status",
+      "reason": "Reason",
+      "reasonHint": "The agent sees it",
+      "submit": "Change status"
     }
   }
 }

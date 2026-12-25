@@ -104,13 +104,21 @@ function Profile({ data }: { data: Loaded }) {
             <MessageText />
             {t("message")}
           </SoonButton>
-          <SoonButton variant="outline" className={action} soonLabel={common("soon")}>
-            <Headphone />
-            {t("listen")}
-          </SoonButton>
-          <SoonButton className={action} soonLabel={common("soon")}>
-            {t("whisper")}
-          </SoonButton>
+          {status === "onCall" ? (
+            <Button asChild variant="outline" className={action}>
+              <Link href={`/live/calls?call=call-${agent.id}`}>
+                <Headphone />
+                {t("openCall")}
+              </Link>
+            </Button>
+          ) : (
+            <span title={t("notOnCall")} className="inline-flex cursor-not-allowed">
+              <Button variant="outline" className={action} disabled>
+                <Headphone />
+                {t("openCall")} <span className="sr-only">({t("notOnCall")})</span>
+              </Button>
+            </span>
+          )}
         </div>
       </div>
       <PageTabs

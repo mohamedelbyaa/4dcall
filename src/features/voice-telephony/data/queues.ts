@@ -32,8 +32,8 @@ const agent = (
 export const agents: QueueAgent[] = [
   agent("nora", "Nora Alshehri", "onCall", "Arabic, English, Billing"),
   agent("ahmed", "Ahmed Alharbi", "available"),
-  agent("reem", "Reem Alqahtani", "available"),
-  agent("sara", "Sara Alotaibi", "available", "Arabic, English, Refunds"),
+  agent("reem", "Reem Alqahtani", "onCall"),
+  agent("sara", "Sara Alotaibi", "onCall", "Arabic, English, Refunds"),
   agent("lina", "Lina Alzahrani", "break", "Arabic"),
   agent("fahad", "Fahad Alshammari", "offline"),
   agent("khalid", "Khalid Almutairi", "available"),

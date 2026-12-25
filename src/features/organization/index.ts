@@ -11,6 +11,7 @@ export {
   getPeople,
   getRoles,
   getTeams,
+  getViewer,
 } from "./services/get-organization";
 export { PersonName } from "./components/person-name";
 export { canEditPerson } from "./lib/access";
@@ -18,6 +19,7 @@ export { useStoredPeople, useStoredTeams } from "./hooks/use-organization";
 export {
   deactivatePerson,
   invitePerson,
+  logLive,
   resendInvite,
   updatePerson,
 } from "./services/organization";

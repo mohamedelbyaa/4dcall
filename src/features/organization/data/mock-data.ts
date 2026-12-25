@@ -29,6 +29,12 @@ export const viewer: OrgViewer = {
   team: null,
 };
 
+/** To look at the other roles' home pages. */
+export const demoViewers: Partial<Record<string, OrgViewer>> = {
+  supervisor: { id: "omar-q", name: "Omar Alqahtani", role: "supervisor", team: "Care" },
+  agent: { id: "ag-sara", name: "Sara Alotaibi", role: "agent", team: "Care" },
+};
+
 export const profile: OrgProfile = {
   name: "Northstar Services",
   publicName: "Northstar",

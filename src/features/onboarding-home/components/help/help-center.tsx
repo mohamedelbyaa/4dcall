@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { parseAsBoolean, parseAsString, parseAsStringLiteral, useQueryStates } from "nuqs";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Call,
   Card,
@@ -33,7 +33,7 @@ const topicIcon: Record<HelpTopic, AppIcon> = {
 };
 
 /** Help center (Figma H1): search, topics and common questions. */
-export function HelpCenter() {
+export function HelpCenter({ children }: { children?: ReactNode }) {
   const t = useTranslations("Help");
   const list = useTranslations("Common.list");
   const [{ q, topic, all }, setQuery] = useQueryStates({
@@ -180,6 +180,7 @@ export function HelpCenter() {
             )}
           </div>
         </section>
+        {children}
       </div>
     </div>
   );

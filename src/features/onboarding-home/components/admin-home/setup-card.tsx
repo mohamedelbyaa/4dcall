@@ -18,6 +18,7 @@ export function SetupCard({ steps, className }: { steps: SetupStep[]; className?
   return (
     <HomeCard
       bare
+      tour="setup"
       className={className}
       title={t("title")}
       subtitle={t("progress", { done: formatNumber(done), total: formatNumber(steps.length) })}
@@ -38,13 +39,20 @@ export function SetupCard({ steps, className }: { steps: SetupStep[]; className?
               )}
               <span className="sr-only">{s.done ? t("done") : t("notDone")}</span>
               <div className="flex min-w-0 flex-1 flex-col">
-                <span className="truncate text-sm text-text-strong">{t(`steps.${s.key}.title`)}</span>
+                <span className="truncate text-sm text-text-strong">
+                  {t(`steps.${s.key}.title`)}
+                </span>
                 <span className="truncate text-mini text-text-muted">
                   {t(`steps.${s.key}.detail`, values)}
                 </span>
               </div>
               {!s.done && (
-                <Button asChild variant="ghost" size="sm" className="shrink-0 text-mini font-semibold">
+                <Button
+                  asChild
+                  variant="ghost"
+                  size="sm"
+                  className="shrink-0 text-mini font-semibold"
+                >
                   <Link href={s.href}>{t("configure")}</Link>
                 </Button>
               )}

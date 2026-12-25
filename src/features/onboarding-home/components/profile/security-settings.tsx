@@ -2,15 +2,15 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
-import { Mobile, Monitor, TickCircle } from "@/components/icons";
+import { Mobile, Monitor } from "@/components/icons";
 import { FormField } from "@/components/shared/form-field";
 import { SectionCard } from "@/components/shared/section-card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { daysAgo, formatAgo, formatTime } from "@/lib/format";
-import { cn } from "@/lib/utils";
-import { passwordRules, strongPassword, type PasswordRule, type Session } from "../../lib/profile";
+import { strongPassword, type Session } from "../../lib/profile";
 import { changePassword, signOutSessions } from "../../services/profile";
+import { PasswordRules } from "../password-rules";
 import { FormActions, useSave } from "./form-actions";
 
 /** Password and signed-in devices (Figma P6). */
@@ -70,15 +70,7 @@ function ChangePassword() {
           {...field("next")}
           error={checked && !strongPassword(draft.next) ? t("weak") : undefined}
         />
-        <ul className="flex flex-col gap-1.5">
-          {(Object.keys(passwordRules) as PasswordRule[]).map((rule) => (
-            <Rule key={rule} met={passwordRules[rule](draft.next)}>
-              {t(`rules.${rule}`)}
-            </Rule>
-          ))}
-          {/* Only the server knows the old ones, so this is never ticked here. */}
-          <Rule met={false}>{t("rules.history")}</Rule>
-        </ul>
+        <PasswordRules password={draft.next} history />
         <FormField {...field("confirm")} error={checked && mismatch ? t("mismatch") : undefined} />
         <FormActions
           state={state}
@@ -87,26 +79,6 @@ function ChangePassword() {
         />
       </form>
     </SectionCard>
-  );
-}
-
-function Rule({ met, children }: { met: boolean; children: string }) {
-  const t = useTranslations("Profile.security");
-  return (
-    <li
-      className={cn(
-        "flex items-center gap-2 text-micro",
-        met ? "text-positive" : "text-text-muted",
-      )}
-    >
-      {met ? (
-        <TickCircle className="size-3.5" />
-      ) : (
-        <span className="mx-[5px] size-1 rounded-full bg-current" />
-      )}
-      {children}
-      {met && <span className="sr-only">({t("met")})</span>}
-    </li>
   );
 }
 

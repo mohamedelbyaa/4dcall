@@ -229,6 +229,7 @@ function AgentsLive({ data }: { data: LoadedLive }) {
         />
       </ul>
       <ListCard
+        tour="live-agents"
         labels={labels}
         title={t("title")}
         subtitle={t("shown", { count: found.length })}

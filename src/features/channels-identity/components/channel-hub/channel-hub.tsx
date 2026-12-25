@@ -44,7 +44,7 @@ export function ChannelHub({ data }: { data: ChannelHubData }) {
               {t("actions.analytics")}
             </SoonButton>
             {canManage && (
-              <Button asChild className="rounded-lg text-body-sm">
+              <Button asChild data-tour="add-channel" className="rounded-lg text-body-sm">
                 <Link href="/channels/add">{t("actions.add")}</Link>
               </Button>
             )}

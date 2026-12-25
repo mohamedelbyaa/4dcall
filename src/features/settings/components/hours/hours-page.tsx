@@ -32,7 +32,11 @@ export function HoursPage({ data, saved }: { data: LoadedSettings; saved: HoursS
       invalid={hoursValid(page.value) ? undefined : t("fixHours")}
     >
       <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-        <SectionCard title={t("week")} subtitle={t("weekNote", { timeZone: data.timeZone })}>
+        <SectionCard
+          tour="hours"
+          title={t("week")}
+          subtitle={t("weekNote", { timeZone: data.timeZone })}
+        >
           <ul className="flex flex-col divide-y divide-line">
             {days.map((d) => (
               <DayRow key={d.day} day={d} onChange={setDay} />

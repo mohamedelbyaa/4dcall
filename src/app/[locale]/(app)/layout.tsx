@@ -10,6 +10,7 @@ import {
   NotificationDemo,
   SearchPalette,
   SearchTrigger,
+  TourHost,
 } from "@/features/onboarding-home";
 import { getViewer } from "@/features/organization";
 import { Softphone } from "@/features/voice-telephony";
@@ -42,6 +43,7 @@ export default async function AppLayout({ children, params }: LayoutProps<"/[loc
       {/* Softphone on every screen (D-026, MOD-03 5.1). */}
       <Softphone demo={<NotificationDemo />} />
       <SearchPalette viewer={viewer} />
+      <TourHost role={viewer.role} />
       <AppToaster />
     </TooltipProvider>
   );

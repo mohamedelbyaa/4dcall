@@ -157,7 +157,7 @@ function Queues({
               <SoonButton variant="outline" className={action} soonLabel={common("soon")}>
                 {t("routingRules")}
               </SoonButton>
-              <Button className={action} onClick={() => setDialog("add")}>
+              <Button data-tour="add-queue" className={action} onClick={() => setDialog("add")}>
                 <Add />
                 {t("add.open")}
               </Button>

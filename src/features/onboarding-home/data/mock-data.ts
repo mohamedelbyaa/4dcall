@@ -1,3 +1,4 @@
+import type { Invite } from "../lib/auth";
 import type { AdminHomeData, AgentHomeData } from "../lib/types";
 
 // Mock data copied from the Demo file, "2.1 Admin home — hi-fi" (MOD-12, Flow 05).
@@ -169,3 +170,12 @@ export function agentHomeAt(
     ],
   };
 }
+
+/** Who opened the link of an invite email. */
+export const invite: Invite = {
+  from: "Layla Alharbi",
+  org: "Northstar Services",
+  role: "supervisor",
+  email: "ops@northstar.sa",
+  fullName: "Omar Alqahtani",
+};

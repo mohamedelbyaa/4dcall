@@ -155,6 +155,7 @@ function Board({ data }: { data: LoadedLive }) {
       </ul>
       <div className="grid gap-3 lg:grid-cols-2">
         <SectionCard
+          tour="live-queues"
           title={t("queues.title")}
           subtitle={t("queues.subtitle")}
           action={!isFull && <CardLink href="/live/calls">{t("queues.link")}</CardLink>}

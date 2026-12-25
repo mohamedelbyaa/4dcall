@@ -60,7 +60,11 @@ export function ThreadHeader({
           <CountBadge count={unread} label={t("internal.unread", { count: unread })} />
         </Button>
         <AssignButton conversation={c} />
-        {tickets?.create}
+        {tickets?.create && (
+          <span data-tour="ticket" className="inline-flex">
+            {tickets.create}
+          </span>
+        )}
       </div>
       <button
         type="button"

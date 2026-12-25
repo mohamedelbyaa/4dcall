@@ -111,7 +111,12 @@ export function Composer({
     <form onSubmit={submit} className="flex flex-col gap-1 px-2.5 pb-4">
       <div className="flex min-h-[42px] items-center gap-1 ps-[54px] pe-4 pt-2 pb-1.5">
         <Tabs value={mode} onValueChange={(v) => setMode(v as ComposerMode)}>
-          <TabsList variant="line" className="h-[33px] gap-1 p-0" aria-label={ti("composerTabs")}>
+          <TabsList
+            data-tour="note"
+            variant="line"
+            className="h-[33px] gap-1 p-0"
+            aria-label={ti("composerTabs")}
+          >
             {(canReply ? (["reply", "note", "chat"] as const) : (["note", "chat"] as const)).map(
               (m) => (
                 <TabsTrigger
@@ -149,7 +154,7 @@ export function Composer({
         )}
       </div>
 
-      <div className="flex items-end gap-1">
+      <div data-tour="reply" className="flex items-end gap-1">
         <AddMenu
           inputId="composer"
           onEmoji={input.insertText}

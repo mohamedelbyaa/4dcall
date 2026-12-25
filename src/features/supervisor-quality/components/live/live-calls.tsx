@@ -236,7 +236,7 @@ function LiveCalls({ data }: { data: LoadedLive }) {
         </SectionCard>
       ) : (
         <div className="grid items-start gap-3 xl:grid-cols-[minmax(0,1fr)_340px]">
-          <SectionCard title={t("activeTitle")} subtitle={t("activeSubtitle")}>
+          <SectionCard tour="live-calls" title={t("activeTitle")} subtitle={t("activeSubtitle")}>
             {data.calls.length ? (
               <DataTable
                 label={t("activeTitle")}

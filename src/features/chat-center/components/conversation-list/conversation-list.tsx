@@ -35,6 +35,7 @@ export function ConversationList({
 
   return (
     <section
+      data-tour="list"
       aria-label={t("list.title")}
       className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >

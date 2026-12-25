@@ -11,8 +11,18 @@ export { NotificationsPage } from "./components/notifications/notifications-page
 export { ProfilePage } from "./components/profile/profile-page";
 export { SearchPalette } from "./components/search/search-palette";
 export { SearchTrigger } from "./components/search/search-trigger";
+export { AcceptInviteForm } from "./components/auth/accept-invite-form";
+export { AuthFrame } from "./components/auth/auth-frame";
+export { ExpiredInvite, ExpiredReset } from "./components/auth/dead-links";
+export { ForgotPasswordForm } from "./components/auth/forgot-password-form";
+export { ResetPasswordForm } from "./components/auth/reset-password-form";
+export { SignInForm } from "./components/auth/sign-in-form";
+export { SignUp } from "./components/sign-up/sign-up";
+export { TourList } from "./components/help/tour-list";
+export { TourHost } from "./components/tour/tour-host";
 export { Home } from "./components/home";
 export { getAdminHome, getHome } from "./services/get-home";
+export { getInvite, isResetTokenValid } from "./services/get-invite";
 export { getProfile } from "./services/get-profile";
 export { getSupportNumbers, getSupportRequests } from "./services/get-support";
 export { profileSections } from "./lib/profile";

@@ -12,6 +12,7 @@ export function SectionCard({
   action,
   bare,
   className,
+  tour,
   children,
 }: {
   title: string;
@@ -21,10 +22,13 @@ export function SectionCard({
   action?: ReactNode;
   bare?: boolean;
   className?: string;
+  /** Name a guided tour points at this card with. */
+  tour?: string;
   children: ReactNode;
 }) {
   return (
     <section
+      data-tour={tour}
       className={cn(
         "flex min-w-0 flex-col gap-4 rounded-[32px] p-5",
         !bare && "bg-surface",

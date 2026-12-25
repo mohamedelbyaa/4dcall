@@ -40,6 +40,7 @@ export function AssignButton({ conversation: c }: { conversation: Conversation }
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button
+            data-tour="assign"
             variant="outline"
             aria-label={to ? t("assign.assignedTo", { name: nameOf(to) }) : undefined}
             className="h-[33px] max-w-40 gap-1 rounded-xl border-line-strong bg-surface px-3 text-[13px] font-normal dark:border-line-strong dark:bg-[#2a2d37]"

@@ -150,7 +150,7 @@ function Numbers({ data }: { data: Exclude<NumbersData, { access: "none" }> }) {
               <Button asChild variant="outline" className={action}>
                 <Link href="/channels/add">{t("addChannel")}</Link>
               </Button>
-              <Button className={action} onClick={() => setDialog("add")}>
+              <Button data-tour="add-number" className={action} onClick={() => setDialog("add")}>
                 <Add />
                 {t("add.open")}
               </Button>

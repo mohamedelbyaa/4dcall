@@ -5465,5 +5465,332 @@
       "doneLater": "Saved. The rest starts on {date}",
       "paid": "{amount} paid"
     }
+  },
+  "Auth": {
+    "language": "Language",
+    "terms": "By continuing, you agree to the Terms of use and Privacy policy.",
+    "email": "Work email",
+    "emailPlaceholder": "name@company.com",
+    "emailInvalid": "Enter an email like name@company.com.",
+    "password": "Password",
+    "passwordRequired": "Enter your password.",
+    "capsLock": "Caps Lock is on.",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm password",
+    "weak": "This password does not meet the rules below.",
+    "mismatch": "The two passwords are not the same.",
+    "fullName": "Full name",
+    "fullNameRequired": "Enter your full name.",
+    "failed": "That did not work. Check your connection and try again.",
+    "backToSignIn": "Back to sign in",
+    "resendIn": "Resend in {time}",
+    "resend": "Resend",
+    "resent": "Sent again.",
+    "promo": {
+      "title": "Calls and WhatsApp in one thread",
+      "body": "One unified number, AI transcripts and a live floor, in Arabic and English.",
+      "number": "Unified number",
+      "transcript": "AI transcript",
+      "languages": "Arabic and English",
+      "trusted": "Trusted by support teams across Saudi Arabia"
+    },
+    "signIn": {
+      "title": "Welcome back",
+      "body": "Sign in to 4DCall.",
+      "remember": "Remember this device",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "new": "New to 4DCall?",
+      "askAdmin": "Ask your admin for an invite",
+      "wrong": "Email or password is incorrect · {count, plural, one {# attempt left} other {# attempts left}}",
+      "checkPassword": "Check your password.",
+      "forgotLong": "Forgot your password?",
+      "resetIt": "Reset it",
+      "joined": "Your account is ready. Sign in to start.",
+      "passwordSaved": "Password saved. Sign in with the new one."
+    },
+    "locked": {
+      "title": "Account locked for {count, plural, one {# minute} other {# minutes}}",
+      "body": "Too many wrong attempts. Try again at {time} (Riyadh), or reset your password now.",
+      "emailed": "We emailed you about this. If it was not you, reset your password.",
+      "reset": "Reset password",
+      "stuck": "Still stuck? Contact your admin."
+    },
+    "forgot": {
+      "title": "Reset your password",
+      "body": "Enter your work email. We will send you a link to set a new password.",
+      "submit": "Send reset link",
+      "sentTitle": "Check your email",
+      "sentBody": "We sent a reset link to {email}. The link works for 30 minutes.",
+      "openMail": "Open email app",
+      "missing": "Did not get it?"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "body": "Use something you do not use anywhere else.",
+      "submit": "Save and sign in",
+      "expiredTitle": "This link no longer works",
+      "expiredBody": "Reset links work once, for 30 minutes. Ask for a new one.",
+      "newLink": "Send a new link"
+    },
+    "invite": {
+      "title": "Join 4DCall",
+      "body": "Set your name and a password. Your admin decides what you can open.",
+      "from": "{name} invited you",
+      "role": "{org} · role {role}",
+      "submit": "Join {org}",
+      "emailNote": "Your email {email} is set by the invite and cannot be changed here.",
+      "expiredTitle": "This invite no longer works",
+      "expiredBody": "It was already used, or it has expired. Ask your admin to send a new one."
+    }
+  },
+  "SignUp": {
+    "createTitle": "Create your account",
+    "setupTitle": "Set up your account",
+    "back": "Back",
+    "progress": "Step {step} of {total}",
+    "continue": "Continue",
+    "haveAccount": "Already have an account?",
+    "logIn": "Sign in",
+    "welcome": {
+      "title": "Welcome to 4DCall!",
+      "body": "Create an account to start your free trial",
+      "google": "Continue with Google",
+      "apple": "Continue with Apple",
+      "email": "Continue with email"
+    },
+    "identity": {
+      "title": "Verify your identity",
+      "body": "Tell us who you are. You will sign in with this email."
+    },
+    "mobile": {
+      "title": "Verify you are real",
+      "body": "Enter your mobile number to receive an SMS verification code. Carrier charges may apply.",
+      "label": "Mobile number",
+      "tooShort": "This number is too short.",
+      "invalid": "Enter a mobile number like 055 123 4567.",
+      "submit": "Get code"
+    },
+    "code": {
+      "title": "Enter the 6-digit code",
+      "body": "We sent it by SMS to {phone}",
+      "label": "6-digit code",
+      "wrong": "This code is not right. Check the SMS and try again.",
+      "incomplete": "Enter all 6 digits.",
+      "submit": "Verify"
+    },
+    "password": {
+      "title": "Add a password",
+      "body": "Lastly, set the password you will sign in with.",
+      "submit": "Save and continue"
+    },
+    "company": {
+      "title": "Identify your company",
+      "body": "What do you want to use 4DCall for?",
+      "label": "Main use",
+      "placeholder": "Select...",
+      "required": "Pick one to continue.",
+      "uses": {
+        "line": "A customer service line",
+        "whatsapp": "WhatsApp for my business",
+        "replace": "Replacing our call center",
+        "other": "Other"
+      }
+    },
+    "questions": {
+      "title": "Welcome, {name} 👋",
+      "body": "3 quick questions so we set up only what you need.",
+      "size": "How big is your support team?",
+      "channels": "Which channels do customers use today?",
+      "priority": "What matters most right now?",
+      "channel": {
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "webchat": "Web chat",
+        "email": "Email",
+        "instagram": "Instagram"
+      },
+      "goal": {
+        "missed": "Never miss a call",
+        "inbox": "One inbox for channels",
+        "team": "See team performance"
+      },
+      "skip": "Skip, I will set up everything myself"
+    },
+    "first": {
+      "title": "What do you want to set up first?",
+      "body": "Your first choice is where we start your setup. You can add the others any time. Nothing is charged now.",
+      "top": "Top interest",
+      "voice": {
+        "title": "Voice and phone numbers",
+        "body": "One unified number, queues and IVR for your support line."
+      },
+      "whatsapp": {
+        "title": "WhatsApp",
+        "body": "Answer WhatsApp in the same thread as calls, with templates."
+      },
+      "ai": {
+        "title": "AI automation",
+        "body": "Build flows that summarize, tag and route for your team."
+      },
+      "skip": "Skip for now, I will set things up myself"
+    },
+    "scene": {
+      "inbox": {
+        "chip": "AI summary ready",
+        "title": "Calls and WhatsApp in one thread",
+        "window": "Chat center",
+        "hello": "Hello, I need help with my recent request.",
+        "reply": "Happy to help. Let me review the details.",
+        "recording": "Call recording",
+        "summary": "Customer asked about the request. An update was promised before the end of the day.",
+        "incoming": "Incoming call",
+        "queue": "Queue: Support",
+        "waited": "Waited {time}",
+        "decline": "Decline",
+        "answer": "Answer",
+        "tags": "Unified number · AI transcript · Arabic and English"
+      },
+      "floor": {
+        "chip": "Service level",
+        "title": "Your live floor, protected",
+        "window": "Wallboard",
+        "waiting": "In queue",
+        "level": "Service level",
+        "answered": "Answered today",
+        "support": "Support · voice",
+        "whatsapp": "Support · WhatsApp",
+        "sales": "Sales · voice",
+        "active": "Active call",
+        "recording": "Recording",
+        "mute": "Mute",
+        "hold": "Hold",
+        "transfer": "Transfer",
+        "end": "End call",
+        "tags": "Roles · Audit log"
+      },
+      "transcript": {
+        "chip": "Transcript ready",
+        "chipValue": "Arabic",
+        "title": "Every call becomes readable text",
+        "window": "Call transcript",
+        "customer": "Customer",
+        "agent": "Agent",
+        "line1": "Good morning. I am calling about an order I returned.",
+        "line2": "May I take the order number, please?",
+        "line3": "It is four eight two one.",
+        "line4": "Thank you. The return was received on Monday.",
+        "wrapUp": "Wrap up",
+        "left": "{time} left",
+        "disposition": "Disposition",
+        "resolved": "Resolved · refund confirmed",
+        "done": "Done",
+        "tags": "Recording · Transcript · AI summary"
+      }
+    }
+  },
+  "Tours": {
+    "step": "Step {step} of {total}",
+    "skip": "Skip tour",
+    "next": "Next",
+    "done": "Done",
+    "helpTitle": "Take a tour",
+    "start": "Start",
+    "startOf": "Start: {name}",
+    "steps": "{count, plural, one {# step} other {# steps}}",
+    "names": {
+      "admin": "Set up your organization",
+      "supervisor": "Follow your team live",
+      "agentHome": "Your day in 4DCall",
+      "agentChat": "Work in the Chat center"
+    },
+    "admin": {
+      "setup": {
+        "title": "Finish your setup",
+        "body": "The checklist tracks the 6 essential steps. Finish them here, and the progress updates as you go."
+      },
+      "channel": {
+        "title": "Add a channel",
+        "body": "Every way customers reach you lands in the Chat center. Connect WhatsApp, Instagram, Messenger or live chat from the channel hub."
+      },
+      "number": {
+        "title": "Add a phone number",
+        "body": "A number runs exactly one published call flow. A number with no flow never reaches an agent, so it is flagged until it is fixed."
+      },
+      "queues": {
+        "title": "Set up your queues",
+        "body": "Choose who answers each queue and its routing rules. Changes apply to the next call or chat."
+      },
+      "users": {
+        "title": "Invite your people",
+        "body": "Invite users, set their role, and deactivate anyone who left. Their history stays in the audit log."
+      },
+      "hours": {
+        "title": "Set your working hours",
+        "body": "Hours and holidays drive call flows, SLA timers, queues and automations. Set them once, then adjust for holidays."
+      },
+      "analytics": {
+        "title": "Read how the day is going",
+        "body": "Overview, Calls, Conversations and Channels show your numbers. Filter by date, channel or queue."
+      }
+    },
+    "supervisor": {
+      "queues": {
+        "title": "Watch your queues live",
+        "body": "Waiting conversations, the longest wait and the service level update every few seconds. Queues at SLA risk are flagged for you."
+      },
+      "calls": {
+        "title": "Listen, whisper or barge in",
+        "body": "Open any active call to listen silently, whisper to the agent, or take over. Every action is written to the audit log."
+      },
+      "agents": {
+        "title": "See who is available",
+        "body": "Agent states update live. Use Change state to move an agent out of break or idle when needed."
+      }
+    },
+    "agentHome": {
+      "status": {
+        "title": "Set yourself Available",
+        "body": "You only get queue calls and chats while you are Available. Change it any time from your photo."
+      },
+      "conversations": {
+        "title": "Every customer, one thread",
+        "body": "Calls, WhatsApp and web chat land here. A call shows up as text when it ends."
+      },
+      "phone": {
+        "title": "Your phone lives here",
+        "body": "Incoming calls ring in this softphone. Answer, transfer or put on hold without leaving the page."
+      }
+    },
+    "agentChat": {
+      "list": {
+        "title": "Your conversations, in one list",
+        "body": "Chats from WhatsApp, Instagram, web chat and calls land here. Pick the oldest waiting one first."
+      },
+      "thread": {
+        "title": "One thread per customer",
+        "body": "A customer’s messages and calls share one thread, with their contact details beside it."
+      },
+      "call": {
+        "title": "Calls show up as cards",
+        "body": "Each call adds a card with the recording, the full transcript and an AI summary."
+      },
+      "reply": {
+        "title": "Reply on WhatsApp",
+        "body": "Type in the reply box and send. Your message goes to the customer’s WhatsApp, in the same thread."
+      },
+      "note": {
+        "title": "Add a note or mention a teammate",
+        "body": "Internal notes and @mentions are for your team. Customers never see them."
+      },
+      "assign": {
+        "title": "Assign or transfer",
+        "body": "Assign a conversation to yourself, reassign it, or transfer it to another team. History stays with the customer."
+      },
+      "ticket": {
+        "title": "Make a ticket from messages",
+        "body": "Select the messages that matter and create a ticket. It keeps a link back to those messages."
+      }
+    }
   }
 }

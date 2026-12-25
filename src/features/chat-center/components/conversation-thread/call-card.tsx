@@ -12,7 +12,7 @@ export function CallCard({ message: m }: { message: CallMessage }) {
   const t = useTranslations("Chat");
   return (
     <li className="flex justify-end pt-4">
-      <div className="w-full max-w-[448px] rounded-xl bg-surface-muted p-4">
+      <div data-tour="call" className="w-full max-w-[448px] rounded-xl bg-surface-muted p-4">
         <div className="flex items-center gap-3">
           <button
             type="button"

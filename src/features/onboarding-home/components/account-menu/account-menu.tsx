@@ -30,12 +30,13 @@ import {
   type AgentStatus,
 } from "@/features/voice-telephony";
 import { useNow } from "@/hooks/use-now";
-import { Link, usePathname } from "@/i18n/navigation";
+import { getPathname, Link, usePathname } from "@/i18n/navigation";
 import { locales } from "@/i18n/routing";
 import { formatDuration } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { statusDot, useMicrophoneBlocked } from "../../hooks/use-status";
 import { useProfileStore } from "../../lib/profile-store";
+import { signOut } from "../../services/auth";
 import { UserAvatar } from "./user-avatar";
 
 const item = "h-10 gap-2.5 rounded-xl px-3 text-body-xxs";
@@ -46,7 +47,6 @@ export function AccountMenu({ viewer }: { viewer: OrgViewer }) {
   const t = useTranslations("AccountMenu");
   const role = useTranslations("Organization.roles.names");
   const statusName = useTranslations("Softphone.status");
-  const common = useTranslations("Common");
   const locale = useLocale();
   const pathname = usePathname();
   const personal = useProfileStore((s) => s.personal);
@@ -57,6 +57,11 @@ export function AccountMenu({ viewer }: { viewer: OrgViewer }) {
   const micBlocked = useMicrophoneBlocked();
   const name = personal?.fullName ?? viewer.name;
   const photo = personal?.photo ?? null;
+  const leave = async () => {
+    await signOut();
+    // A full page load, so nothing this person saw stays in memory for the next one.
+    window.location.assign(getPathname({ href: "/sign-in", locale }));
+  };
 
   const statusItem = (key: AgentStatus, disabled: boolean, hint?: string) => (
     <DropdownMenuItem
@@ -80,6 +85,7 @@ export function AccountMenu({ viewer }: { viewer: OrgViewer }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        data-tour="status"
         aria-label={t("button", { name, status: statusName(status) })}
         className="relative rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
@@ -196,8 +202,12 @@ export function AccountMenu({ viewer }: { viewer: OrgViewer }) {
           </span>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        {/* There is no sign-in yet, so there is nothing to sign out of. */}
-        <DropdownMenuItem className={cn(item, "text-negative")} disabled title={common("soon")}>
+        <DropdownMenuItem
+          className={cn(item, "text-negative")}
+          // Not in the middle of a call.
+          disabled={locked}
+          onSelect={() => void leave()}
+        >
           <LogoutCurve className="text-negative rtl:-scale-x-100" />
           {t("signOut")}
         </DropdownMenuItem>

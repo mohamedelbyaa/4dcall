@@ -38,6 +38,7 @@ export function ListCard<Row extends { id: string }>({
   onClearFilters,
   empty,
   selection,
+  tour,
 }: {
   labels: ListLabels;
   title: string;
@@ -59,6 +60,8 @@ export function ListCard<Row extends { id: string }>({
     rowLabel: (row: Row) => string;
     actions: ReactNode;
   };
+  /** Name a guided tour points at this card with. */
+  tour?: string;
 }) {
   const page = paginate(found, pageNumber);
 
@@ -69,7 +72,7 @@ export function ListCard<Row extends { id: string }>({
   };
 
   return (
-    <SectionCard title={title} subtitle={subtitle}>
+    <SectionCard title={title} subtitle={subtitle} tour={tour}>
       <FilterBar search={search} selects={selects} />
       {found.length > 0 ? (
         <DataTable

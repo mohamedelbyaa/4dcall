@@ -144,6 +144,7 @@ export function AgentHome({ data }: { data: AgentHomeData }) {
       </ul>
       <div className="grid gap-3 lg:grid-cols-2">
         <SectionCard
+          tour="conversations"
           title={t("waiting.title")}
           subtitle={t("waiting.subtitle")}
           action={<CardLink href="/chat">{t("openChat")}</CardLink>}

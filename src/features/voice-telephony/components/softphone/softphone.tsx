@@ -43,7 +43,7 @@ export function Softphone({ demo }: { demo?: ReactNode }) {
       {s.audioOpen && <AudioSettingsCard />}
       {s.missedToast && !s.open && <MissedToast queue={s.missedToast.queue} />}
       {s.open && <ViewCard view={s.view} />}
-      <div className="flex items-center gap-3">
+      <div data-tour="phone" className="flex items-center gap-3">
         {SHOW_DEMO && <DemoMenu>{demo}</DemoMenu>}
         <CallButton
           status={s.status}

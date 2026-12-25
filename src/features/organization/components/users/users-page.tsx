@@ -205,7 +205,11 @@ function Users({ data, tabs }: { data: Exclude<PeopleData, { access: "none" }>; 
                 <ExportIcon />
                 {t("export")}
               </Button>
-              <Button className={action} onClick={() => setDialog("invite")}>
+              <Button
+                data-tour="invite-user"
+                className={action}
+                onClick={() => setDialog("invite")}
+              >
                 <Add />
                 {t("invite.open")}
               </Button>

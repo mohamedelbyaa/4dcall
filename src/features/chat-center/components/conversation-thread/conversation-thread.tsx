@@ -63,6 +63,7 @@ export function ConversationThread({
 
   return (
     <section
+      data-tour="thread"
       aria-label={c.name}
       className="flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-surface"
     >

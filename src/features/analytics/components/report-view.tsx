@@ -79,7 +79,11 @@ export function Metrics({ metrics }: { metrics: Metric[] }) {
   const t = useTranslations("Analytics");
   const words = useReportWords();
   return (
-    <ul aria-label={t("numbers")} className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
+    <ul
+      data-tour="report-numbers"
+      aria-label={t("numbers")}
+      className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6"
+    >
       {metrics.map((m) => {
         const label = words.metric(m.key);
         const note =

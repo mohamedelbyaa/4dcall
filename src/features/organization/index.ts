@@ -14,7 +14,8 @@ export {
   getViewer,
 } from "./services/get-organization";
 export { PersonName } from "./components/person-name";
-export { canEditPerson, canManage } from "./lib/access";
+export { canEditPerson, canManage, isOwner } from "./lib/access";
+export { areaAccessOf } from "./lib/permissions";
 export { useStoredPeople, useStoredTeams } from "./hooks/use-organization";
 export {
   deactivatePerson,

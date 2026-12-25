@@ -4404,5 +4404,933 @@
       "resolve": "Mark as resolved",
       "resolved": "Request marked as resolved"
     }
+  },
+  "Analytics": {
+    "title": "Analytics",
+    "teamTitle": "Analytics · {team}",
+    "subtitle": "{from} – {to} · {timeZone} · changes are against the period before",
+    "weeklySubtitle": "The last full week, Sunday to Saturday",
+    "tabsLabel": "Reports",
+    "numbers": "Key numbers",
+    "howCounted": "How “{metric}” is counted",
+    "noData": "No data in this period",
+    "noRows": "Nothing in this period",
+    "target": "Target {target}",
+    "less": "Less",
+    "more": "More",
+    "stageStart": "Start",
+    "stageOfNew": "{share} of new",
+    "export": "Export",
+    "exportCsv": "Export CSV",
+    "exportCard": "Export “{title}” as CSV",
+    "schedule": "Schedule report",
+    "loadError": "Analytics couldn't load",
+    "noAccess": {
+      "title": "You can't open Analytics",
+      "body": "Owners, Admins and Supervisors can see reports. Ask your Admin if you need them."
+    },
+    "empty": {
+      "title": "No data for this period",
+      "body": "Nothing happened with these filters. Try a longer period or another channel."
+    },
+    "csv": {
+      "metric": "Metric",
+      "value": "Value"
+    },
+    "links": {
+      "openChannels": "Open channel hub"
+    },
+    "units": {
+      "dayHour": "{d}d {h}h",
+      "day": "{d}d"
+    },
+    "filters": {
+      "range": "Period",
+      "channel": "Channel",
+      "queue": "Queue",
+      "allChannels": "All channels",
+      "allQueues": "All queues",
+      "ranges": {
+        "7d": "Last 7 days",
+        "4w": "Last 4 weeks",
+        "12w": "Last 12 weeks"
+      }
+    },
+    "tabs": {
+      "overview": "Overview",
+      "calls": "Calls",
+      "conversations": "Conversations",
+      "channels": "Channels",
+      "tickets": "Tickets",
+      "service-level": "Service level",
+      "team": "Team",
+      "agents": "Agents",
+      "csat": "CSAT",
+      "ai-insights": "AI insights",
+      "reports": "Reports",
+      "weekly": "Weekly report",
+      "customer-stage": "Customer stage"
+    },
+    "notes": {
+      "points": "{change} pts",
+      "faster": "{time} faster",
+      "slower": "{time} slower",
+      "ofChannels": "of {count} channels",
+      "ofMembers": "of {count} agents",
+      "target": "Target {target}%",
+      "ofAll": "{share}% of all",
+      "ofNew": "{share}% of new contacts",
+      "ofActive": "{share}% of active contacts",
+      "busiest": {
+        "voice": "Voice",
+        "whatsapp": "WhatsApp",
+        "webchat": "Web chat",
+        "instagram": "Instagram",
+        "email": "Email"
+      }
+    },
+    "metrics": {
+      "calls": {
+        "label": "Total calls",
+        "hint": "Every inbound and outbound call that started in the period."
+      },
+      "answered": {
+        "label": "Answered",
+        "hint": "Calls connected to a person."
+      },
+      "answerRate": {
+        "label": "Answer rate",
+        "hint": "Answered calls out of answered, missed and abandoned calls."
+      },
+      "missed": {
+        "label": "Missed calls",
+        "hint": "Calls that reached an agent and were not answered. Callers who hung up while waiting are counted as abandoned."
+      },
+      "callTime": {
+        "label": "Avg duration",
+        "hint": "Average length of answered calls."
+      },
+      "wait": {
+        "label": "Avg wait (voice)",
+        "hint": "Average time in the queue, answered or not."
+      },
+      "abandonRate": {
+        "label": "Abandon rate",
+        "hint": "Callers who hung up while waiting, out of all calls."
+      },
+      "conversations": {
+        "label": "Conversations",
+        "hint": "Threads a customer opened or reopened in the period."
+      },
+      "newConversations": {
+        "label": "New",
+        "hint": "Threads a customer opened or reopened in the period."
+      },
+      "resolved": {
+        "label": "Resolved",
+        "hint": "Conversations marked as resolved in the period."
+      },
+      "stillOpen": {
+        "label": "Still open",
+        "hint": "Conversations not resolved at the end of the period."
+      },
+      "reopened": {
+        "label": "Reopened",
+        "hint": "Resolved conversations the customer came back to within 7 days."
+      },
+      "firstReply": {
+        "label": "Avg first reply",
+        "hint": "From the customer's first message to the first reply by a person."
+      },
+      "handleTime": {
+        "label": "Avg handle time",
+        "hint": "Talk, hold and after-call work, on average."
+      },
+      "resolution": {
+        "label": "Avg resolution",
+        "hint": "From open to resolved."
+      },
+      "channelsLive": {
+        "label": "Channels live",
+        "hint": "Channels that can send and receive now."
+      },
+      "interactions": {
+        "label": "Interactions",
+        "hint": "Calls and conversations together."
+      },
+      "busiestShare": {
+        "label": "Busiest channel",
+        "hint": "Its part of all interactions."
+      },
+      "identity": {
+        "label": "Identity coverage",
+        "hint": "Contacts with at least one phone number, out of all contacts."
+      },
+      "incidents": {
+        "label": "Channel incidents",
+        "hint": "Times a channel stopped or slowed down."
+      },
+      "ticketsCreated": {
+        "label": "Created",
+        "hint": "Tickets created in the period."
+      },
+      "ticketsResolved": {
+        "label": "Tickets resolved",
+        "hint": "Tickets marked as resolved in the period."
+      },
+      "ticketsOpen": {
+        "label": "Open tickets",
+        "hint": "Tickets not resolved or closed at the end of the period."
+      },
+      "overdue": {
+        "label": "Overdue",
+        "hint": "Open tickets past their due time."
+      },
+      "ticketResolution": {
+        "label": "Avg resolution",
+        "hint": "From created to resolved, without the time spent waiting on the customer."
+      },
+      "firstContact": {
+        "label": "Solved first time",
+        "hint": "Tickets solved without the customer writing again."
+      },
+      "slaMet": {
+        "label": "Service level met",
+        "hint": "Work answered in time, out of all work with a target."
+      },
+      "breaches": {
+        "label": "Breaches",
+        "hint": "Work with no reply before its target time."
+      },
+      "longestBreach": {
+        "label": "Longest breach",
+        "hint": "The longest time past a target."
+      },
+      "atRisk": {
+        "label": "At risk now",
+        "hint": "Work close to its target with no reply yet."
+      },
+      "members": {
+        "label": "Agents",
+        "hint": "Active agents in this report."
+      },
+      "handled": {
+        "label": "Work handled",
+        "hint": "Calls and conversations together."
+      },
+      "csat": {
+        "label": "Avg CSAT",
+        "hint": "Average rating out of 5."
+      },
+      "busy": {
+        "label": "Utilization",
+        "hint": "Time on calls, chats and after-call work, out of the time available."
+      },
+      "gaps": {
+        "label": "Coverage gaps",
+        "hint": "Hours with fewer agents than the plan."
+      },
+      "active": {
+        "label": "Active agents",
+        "hint": "Agents with at least one call or conversation in the period."
+      },
+      "score": {
+        "label": "Average score",
+        "hint": "Average rating out of 5."
+      },
+      "responses": {
+        "label": "Responses",
+        "hint": "Ratings customers sent."
+      },
+      "responseRate": {
+        "label": "Response rate",
+        "hint": "Ratings received out of surveys sent."
+      },
+      "promoters": {
+        "label": "Promoters",
+        "hint": "Customers who gave 5 stars."
+      },
+      "detractors": {
+        "label": "Detractors",
+        "hint": "Customers who gave 1 or 2 stars."
+      },
+      "unanswered": {
+        "label": "Not followed up",
+        "hint": "Low ratings nobody has replied to."
+      },
+      "analysed": {
+        "label": "Analysed",
+        "hint": "Conversations AI has read in the period."
+      },
+      "topics": {
+        "label": "Topics found",
+        "hint": "Different subjects customers wrote about."
+      },
+      "sentiment": {
+        "label": "Avg sentiment",
+        "hint": "From −1 (very negative) to +1 (very positive)."
+      },
+      "negative": {
+        "label": "Negative",
+        "hint": "Conversations with a negative tone overall."
+      },
+      "riskFlags": {
+        "label": "Risk flags",
+        "hint": "Conversations that mention a complaint, a refund or leaving."
+      },
+      "autoTagged": {
+        "label": "Auto-tagged",
+        "hint": "Conversations AI gave at least one tag."
+      },
+      "newContacts": {
+        "label": "New contacts",
+        "hint": "People who contacted you for the first time."
+      },
+      "becameActive": {
+        "label": "Became active",
+        "hint": "New contacts who came back after the first reply."
+      },
+      "retained": {
+        "label": "Retained",
+        "hint": "Contacts whose request was solved and who stayed active."
+      },
+      "churned": {
+        "label": "Churned",
+        "hint": "Contacts who said they are leaving or stopped answering."
+      },
+      "timeToActive": {
+        "label": "Avg time to active",
+        "hint": "From the first message to becoming active."
+      },
+      "repeatRate": {
+        "label": "Repeat contacts",
+        "hint": "Contacts who wrote or called again about the same request."
+      }
+    },
+    "cards": {
+      "dailyVolume": {
+        "title": "Volume by channel",
+        "subtitle": "Calls, WhatsApp and web chat"
+      },
+      "activity": {
+        "title": "Activity heatmap",
+        "subtitle": "Busiest hours of the week"
+      },
+      "outcomes": {
+        "title": "Call outcomes",
+        "subtitle": "{count, plural, one {# call} other {# calls}}"
+      },
+      "whatsappMessages": {
+        "title": "WhatsApp",
+        "subtitle": "Messages in this period"
+      },
+      "serviceLevel": {
+        "title": "Service level",
+        "subtitle": "Answered in time"
+      },
+      "links": {
+        "title": "Communication links: source",
+        "subtitle": "Which link brought the conversation in"
+      },
+      "callVolume": {
+        "title": "Call volume",
+        "subtitle": "Inbound against outbound"
+      },
+      "answerRate": {
+        "title": "Answer rate",
+        "subtitle": "Share of inbound calls answered"
+      },
+      "peakHours": {
+        "title": "Peak hours",
+        "subtitle": "When the phones ring"
+      },
+      "longestWaits": {
+        "title": "Longest waits",
+        "subtitle": "Longest wait in each queue"
+      },
+      "byNumber": {
+        "title": "By phone number",
+        "subtitle": "Traffic per published number"
+      },
+      "newResolved": {
+        "title": "New and resolved",
+        "subtitle": "Flow over time"
+      },
+      "channelMix": {
+        "title": "Channel mix",
+        "subtitle": "Where conversations start"
+      },
+      "firstReplyTime": {
+        "title": "First reply time",
+        "subtitle": "All replies, by how long they took"
+      },
+      "busiestHours": {
+        "title": "Busiest hours",
+        "subtitle": "When conversations start"
+      },
+      "perAgent": {
+        "title": "Per agent",
+        "subtitle": "Who handled what"
+      },
+      "channelVolume": {
+        "title": "Volume by channel",
+        "subtitle": "Calls and conversations"
+      },
+      "channelShare": {
+        "title": "Share of interactions",
+        "subtitle": "{count, plural, one {# interaction} other {# interactions}}"
+      },
+      "channelPerformance": {
+        "title": "Per-channel performance",
+        "subtitle": "Press a row to filter all of Analytics to that channel"
+      },
+      "identity": {
+        "title": "Identity coverage",
+        "subtitle": "Can we tell who the customer is?"
+      },
+      "switching": {
+        "title": "Where customers switch channels",
+        "subtitle": "{count, plural, one {Started in the row, continued in the column · # journey} other {Started in the row, continued in the column · # journeys}}"
+      },
+      "channelHealth": {
+        "title": "Channel health",
+        "subtitle": "Connection, delivery and provider limits"
+      },
+      "createdResolved": {
+        "title": "Created and resolved",
+        "subtitle": "Flow over time"
+      },
+      "byPriority": {
+        "title": "By priority",
+        "subtitle": "{count, plural, one {# ticket} other {# tickets}}"
+      },
+      "backlog": {
+        "title": "Backlog age",
+        "subtitle": "Open tickets by age"
+      },
+      "ticketSla": {
+        "title": "Service level rules",
+        "subtitle": "Tickets handled in time"
+      },
+      "byCategory": {
+        "title": "By category",
+        "subtitle": "Where the work comes from"
+      },
+      "slaOverTime": {
+        "title": "Service level over time",
+        "subtitle": "Against the 90% target"
+      },
+      "breachesByQueue": {
+        "title": "Breaches by queue",
+        "subtitle": "{count, plural, one {# breach} other {# breaches}}"
+      },
+      "breachHours": {
+        "title": "When targets slip",
+        "subtitle": "Breaches by day and hour"
+      },
+      "breachReasons": {
+        "title": "Breach reasons",
+        "subtitle": "What caused them"
+      },
+      "lateReplies": {
+        "title": "Late replies",
+        "subtitle": "Latest conversations that missed their target"
+      },
+      "teamVolume": {
+        "title": "Team volume",
+        "subtitle": "Calls, chats and tickets"
+      },
+      "csatByTeam": {
+        "title": "CSAT by team",
+        "subtitle": "Average rating out of 5"
+      },
+      "busyHours": {
+        "title": "Utilization by hour",
+        "subtitle": "Where the team is stretched"
+      },
+      "workSplit": {
+        "title": "Work split",
+        "subtitle": "How time is spent"
+      },
+      "perMember": {
+        "title": "Per team member",
+        "subtitle": "Press a row to open the agent"
+      },
+      "topCsat": {
+        "title": "Top CSAT",
+        "subtitle": "Average rating out of 5"
+      },
+      "fastest": {
+        "title": "Fastest first reply",
+        "subtitle": "On average"
+      },
+      "mostHandled": {
+        "title": "Most handled",
+        "subtitle": "Calls, chats and tickets"
+      },
+      "breakdown": {
+        "title": "Per-agent breakdown",
+        "subtitle": "Press a row to open the agent's profile"
+      },
+      "agentVolume": {
+        "title": "Volume per agent",
+        "subtitle": "Calls, chats and tickets"
+      },
+      "csatByAgent": {
+        "title": "CSAT by agent",
+        "subtitle": "Grey is below the {target} target"
+      },
+      "agentHours": {
+        "title": "Utilization by hour",
+        "subtitle": "The pale columns are the coverage holes"
+      },
+      "coaching": {
+        "title": "Needs coaching",
+        "subtitle": "Furthest behind the team median"
+      },
+      "ratings": {
+        "title": "Rating distribution",
+        "subtitle": "{count, plural, one {# response} other {# responses}}"
+      },
+      "csatByChannel": {
+        "title": "CSAT by channel",
+        "subtitle": "Average rating out of 5"
+      },
+      "scoreOverTime": {
+        "title": "Score over time",
+        "subtitle": "Against the 4.5 target"
+      },
+      "lowScores": {
+        "title": "What drives a low score",
+        "subtitle": "Tags on 1 and 2 star responses"
+      },
+      "feedback": {
+        "title": "Recent feedback",
+        "subtitle": "Latest comments left with a rating"
+      },
+      "topTopics": {
+        "title": "Top topics",
+        "subtitle": "What customers talk about"
+      },
+      "riskTopics": {
+        "title": "Risk topics",
+        "subtitle": "Rising and negative"
+      },
+      "negativeHours": {
+        "title": "Negative conversations by weekday",
+        "subtitle": "When customers are least happy"
+      },
+      "sentimentMix": {
+        "title": "Sentiment mix",
+        "subtitle": "{count, plural, one {# conversation} other {# conversations}}"
+      },
+      "noticed": {
+        "title": "What AI noticed this week",
+        "subtitle": "Written from conversation content"
+      },
+      "aiTags": {
+        "title": "AI tags applied",
+        "subtitle": "Conversations with each tag"
+      },
+      "stageFlow": {
+        "title": "Stage flow",
+        "subtitle": "How contacts move from the first message to retained"
+      },
+      "dropOff": {
+        "title": "Where contacts drop off",
+        "subtitle": "Contacts lost between stages"
+      },
+      "stageTime": {
+        "title": "Time in each stage",
+        "subtitle": "Median"
+      },
+      "stageByChannel": {
+        "title": "Stage by channel",
+        "subtitle": "Where retained customers started"
+      },
+      "churnReasons": {
+        "title": "Churn reasons",
+        "subtitle": "{count, plural, one {From the # who left} other {From the # who left}}"
+      },
+      "bySource": {
+        "title": "Conversion by source",
+        "subtitle": "Which source brings customers who stay"
+      },
+      "weekVolume": {
+        "title": "Volume this week"
+      }
+    },
+    "cardNotes": {
+      "identity": "Phone is the identity anchor. A contact known only from social media can't be matched to a call, so this is the ceiling on true omnichannel."
+    },
+    "columns": {
+      "source": "Source",
+      "medium": "Medium",
+      "conversations": "Conversations",
+      "qualified": "Qualified",
+      "tickets": "Tickets",
+      "status": "Status",
+      "number": "Number",
+      "label": "Label",
+      "calls": "Calls",
+      "answered": "Answered",
+      "missed": "Missed",
+      "wait": "Avg wait",
+      "answerRate": "Answer rate",
+      "agent": "Agent",
+      "team": "Team",
+      "handled": "Handled",
+      "resolved": "Resolved",
+      "firstReply": "First reply",
+      "resolution": "Avg resolution",
+      "csat": "CSAT",
+      "channel": "Channel",
+      "interactions": "Interactions",
+      "share": "Share",
+      "sla": "In time",
+      "connection": "Connection",
+      "uptime": "Uptime 30 days",
+      "incident": "Last incident",
+      "rating": "Rating",
+      "templates": "Approved templates",
+      "delivery": "Delivery rate",
+      "category": "Category",
+      "created": "Created",
+      "open": "Open",
+      "overdue": "Overdue",
+      "trend": "Trend",
+      "conversation": "Conversation",
+      "customer": "Customer",
+      "queue": "Queue",
+      "target": "Target",
+      "actual": "Actual",
+      "over": "Over by",
+      "owner": "Owner",
+      "member": "Member",
+      "chats": "Chats",
+      "handleTime": "Handle time",
+      "busy": "Utilization",
+      "weakest": "Weakest metric",
+      "own": "Theirs",
+      "median": "Median",
+      "gap": "Gap",
+      "comment": "Comment",
+      "date": "Date",
+      "topic": "Topic",
+      "volume": "Volume",
+      "sentiment": "Sentiment",
+      "change": "Change",
+      "new": "New",
+      "active": "Active",
+      "retained": "Retained",
+      "conversion": "Conversion",
+      "quality": "Quality"
+    },
+    "badges": {
+      "active": "Active",
+      "low": "Low",
+      "paused": "Paused",
+      "connected": "Connected",
+      "degraded": "Degraded",
+      "notConnected": "Not connected",
+      "healthy": "Healthy",
+      "flat": "Flat",
+      "up": "Up {change}%",
+      "down": "Down {change}%",
+      "breached": "Breached",
+      "atRisk": "Slightly late",
+      "firstReply": "First reply",
+      "handle": "Handle time",
+      "csat": "CSAT",
+      "busy": "Utilization",
+      "strong": "Strong",
+      "average": "Average",
+      "weak": "Weak"
+    },
+    "names": {
+      "voice": "Voice",
+      "whatsapp": "WhatsApp",
+      "webchat": "Web chat",
+      "instagram": "Instagram",
+      "email": "Email",
+      "sms": "SMS",
+      "allChannels": "All channels",
+      "allQueues": "All queues",
+      "answered": "Answered",
+      "missedCalls": "Missed",
+      "voicemail": "Voicemail",
+      "abandoned": "Abandoned",
+      "incoming": "Inbound",
+      "outgoing": "Outbound",
+      "website": "Website: contact page",
+      "googleAds": "Google Ads: brand",
+      "instagramBio": "Instagram bio",
+      "emailSignature": "Email signature",
+      "print": "Print: Riyadh expo",
+      "whatsappLink": "WhatsApp link",
+      "clickToCall": "Click to call",
+      "webChat": "Web chat",
+      "qrCode": "QR code",
+      "answerRate": "Answer rate",
+      "mainLine": "Main line",
+      "sales": "Sales",
+      "billing": "Billing",
+      "tollFree": "Toll free",
+      "whatsappVoice": "WhatsApp voice",
+      "new": "New",
+      "resolved": "Resolved",
+      "created": "Created",
+      "replies": "Replies",
+      "under1m": "< 1m",
+      "1to2m": "1–2m",
+      "2to5m": "2–5m",
+      "5to15m": "5–15m",
+      "15to60m": "15–60m",
+      "over1h": "> 1h",
+      "phoneLinked": "Linked to a phone",
+      "socialOnly": "Social only",
+      "noIdentifier": "No identifier",
+      "none30": "None in 30 days",
+      "apiDelay": "12 min API delay",
+      "tokenFailing": "Token refresh failing",
+      "spf": "SPF setup error",
+      "neverConnected": "Never connected",
+      "high": "High",
+      "medium": "Medium",
+      "urgent": "Urgent",
+      "normal": "Normal",
+      "low": "Low",
+      "openTickets": "Open tickets",
+      "under1d": "< 1d",
+      "1to3d": "1–3d",
+      "3to7d": "3–7d",
+      "7to14d": "7–14d",
+      "over14d": "> 14d",
+      "firstReply": "First reply",
+      "resolution": "Resolution",
+      "urgentTickets": "Urgent tickets",
+      "afterHours": "After hours",
+      "billingQuestion": "Billing question",
+      "serviceDown": "Service not working",
+      "newOrder": "New order",
+      "changeRequest": "Change request",
+      "complaint": "Complaint",
+      "slaMet": "In time",
+      "noAgentFree": "No agent free",
+      "wrongRouting": "Wrong routing",
+      "escalationDelay": "Escalation delay",
+      "calls": "Calls",
+      "chats": "Chats",
+      "tickets": "Tickets",
+      "onCall": "On call",
+      "afterCall": "After-call work",
+      "score": "Score",
+      "stars5": "5 stars",
+      "stars4": "4 stars",
+      "stars3": "3 stars",
+      "stars2": "2 stars",
+      "stars1": "1 star",
+      "waitedLong": "Waited too long",
+      "notSolved": "Issue not solved",
+      "agentTone": "Agent tone",
+      "wrongInfo": "Wrong information",
+      "comments": {
+        "fast": "Fast and clear, sorted my order in minutes.",
+        "polite": "Very polite, explained the charges properly.",
+        "waited": "Waited almost an hour before anyone replied.",
+        "repeat": "Good service but had to repeat my details twice.",
+        "notFixed": "Problem still not fixed after three messages."
+      },
+      "conversations": "Conversations",
+      "order": "Order",
+      "delivery": "Delivery",
+      "stock": "Stock",
+      "refund": "Refund",
+      "tech": "Technical",
+      "orderStatus": "Order status",
+      "deliveryDelay": "Delivery delay",
+      "availability": "Product availability",
+      "refundRequest": "Refund request",
+      "technicalIssue": "Technical issue",
+      "doubleCharged": "Double charged",
+      "appCrash": "App crash",
+      "wrongItem": "Wrong item",
+      "positive": "Positive",
+      "neutral": "Neutral",
+      "negative": "Negative",
+      "engaged": "Engaged",
+      "active": "Active",
+      "retained": "Retained",
+      "steps": {
+        "engaged": "New → Engaged",
+        "active": "Engaged → Active",
+        "resolved": "Active → Resolved",
+        "retained": "Resolved → Retained"
+      },
+      "neverResolved": "Issue never resolved",
+      "price": "Price",
+      "slowReply": "Too slow to reply",
+      "competitor": "Moved to a competitor"
+    },
+    "insights": {
+      "deliveryTripled": {
+        "title": "Delivery delay complaints tripled on Wednesday",
+        "body": "68 conversations mentioned a late shipment, almost all tied to the Riyadh warehouse. Sentiment on this topic is among the lowest of any."
+      },
+      "billingSlow": {
+        "title": "Billing questions resolve slowest",
+        "body": "Average resolution is 6h 24m against 3h 42m overall. Most of the delay is waiting for a supervisor to approve a refund."
+      },
+      "arabicHigher": {
+        "title": "Arabic conversations score higher",
+        "body": "CSAT on Arabic threads is 4.6 against 4.1 on English. Check whether English coverage needs a stronger speaker."
+      }
+    },
+    "weekly": {
+      "none": {
+        "title": "No weekly report for your team",
+        "body": "The weekly report covers the whole organization, so only Owners and Admins can read it."
+      },
+      "title": "Week of {dates}",
+      "subtitle": "{count, plural, one {Written from this week's conversations · sent to # person on Sunday 08:00} other {Written from this week's conversations · sent to # people on Sunday 08:00}}",
+      "generated": "Generated",
+      "download": "Download PDF",
+      "send": "Send now",
+      "summaryTitle": "The week in one paragraph",
+      "summary": "Volume rose across every channel, with Wednesday the busiest day. The team absorbed it: the service level climbed three points to 92% and CSAT reached 4.4. Two things pulled the other way: missed calls were up 9.2%, almost all between 16:00 and 18:00 when only two agents are on shift, and delivery-delay complaints tripled on Wednesday, mostly about the Riyadh warehouse. Billing remains the slowest queue at 6h 24m, held up by refund approvals.",
+      "goodTitle": "What went well",
+      "attentionTitle": "What needs attention",
+      "good": {
+        "sla": {
+          "title": "Service level climbed to 92%",
+          "body": "Third straight week of improvement, now two points above target."
+        },
+        "csat": {
+          "title": "CSAT reached 4.4",
+          "body": "WhatsApp leads at 4.6. Nora Alshehri holds the best score, 4.8."
+        },
+        "handleTime": {
+          "title": "Handle time fell 22s",
+          "body": "Mostly from the new quick replies on order-status questions."
+        }
+      },
+      "attention": {
+        "missed": {
+          "title": "Missed calls up 9.2%",
+          "body": "186 missed, with 71% between 16:00 and 18:00."
+        },
+        "delivery": {
+          "title": "Delivery complaints tripled",
+          "body": "68 conversations on Wednesday, nearly all about the Riyadh warehouse."
+        },
+        "billing": {
+          "title": "Billing is the slowest queue",
+          "body": "6h 24m on average, against 3h 42m overall. Refund approval is the bottleneck."
+        }
+      },
+      "actionsTitle": "Suggested actions",
+      "actionsSubtitle": "Drawn from the patterns above",
+      "columns": {
+        "action": "Action",
+        "why": "Why",
+        "owner": "Owner",
+        "impact": "Impact"
+      },
+      "impact": {
+        "high": "High",
+        "medium": "Medium"
+      },
+      "actions": {
+        "addAgents": {
+          "title": "Add two agents to the 16:00–18:00 shift",
+          "why": "71% of missed calls land in that window"
+        },
+        "refunds": {
+          "title": "Let supervisors approve refunds up to SAR 500",
+          "why": "Removes the main delay in the billing queue"
+        },
+        "warehouse": {
+          "title": "Raise the Riyadh warehouse delay with operations",
+          "why": "68 complaints in one day, sentiment −0.61"
+        },
+        "coachFaisal": {
+          "title": "Coach Faisal on first reply time",
+          "why": "4m 6s, twice the team median"
+        }
+      }
+    },
+    "library": {
+      "saved": "Saved reports",
+      "savedSubtitle": "Reports your team built",
+      "savedEmpty": "You have no saved reports yet",
+      "newReport": "New report",
+      "columns": {
+        "report": "Report",
+        "owner": "Owner",
+        "scope": "Scope",
+        "lastRun": "Last run",
+        "status": "Status",
+        "file": "File",
+        "by": "Requested by",
+        "size": "Size",
+        "when": "When"
+      },
+      "scheduled": "Scheduled",
+      "manual": "Manual",
+      "reports": {
+        "weeklySummary": "Weekly exec summary",
+        "billingHealth": "Billing queue health",
+        "scorecard": "Agent scorecard: Care",
+        "campaigns": "WhatsApp campaign results",
+        "breachLog": "Breach log"
+      },
+      "delivery": "Delivery schedule",
+      "deliverySubtitle": "Who gets what, and when",
+      "deliveryEmpty": "No scheduled deliveries",
+      "deliverySwitch": "Send “{report}” on schedule",
+      "every": {
+        "day": "Daily {time}",
+        "sunday": "Sundays {time}",
+        "monday": "Mondays {time}"
+      },
+      "plan": "{when} · {format} · {count, plural, one {# recipient} other {# recipients}}",
+      "builder": {
+        "heading": "Report builder",
+        "subtitle": "Pick the shape, then the data",
+        "metric": "Metric",
+        "group": "Group by",
+        "output": "Output",
+        "metrics": {
+          "calls": "Calls",
+          "conversations": "Conversations",
+          "csat": "CSAT",
+          "sla": "Service level"
+        },
+        "groups": {
+          "agent": "Agent",
+          "queue": "Queue",
+          "channel": "Channel",
+          "day": "Date"
+        },
+        "outputs": {
+          "chart": "Chart",
+          "table": "Table"
+        },
+        "filterNote": "The period, channel and queue at the top of the page apply here too.",
+        "title": "{metric} by {group}"
+      },
+      "history": "Export history",
+      "historySubtitle": "Recent downloads",
+      "historyEmpty": "No downloads yet",
+      "historyEmptyBody": "Files you export from any report show up here.",
+      "ready": "Ready",
+      "expired": "Expired",
+      "clear": "Clear",
+      "clearTitle": "Clear the export history?",
+      "clearBody": "The list is emptied. Files you already downloaded stay on your computer.",
+      "cancel": "Cancel",
+      "clearing": "Clearing…",
+      "clearFailed": "The history couldn't be cleared. Try again."
+    }
   }
 }

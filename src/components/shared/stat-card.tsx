@@ -1,4 +1,5 @@
-import type { AppIcon } from "@/components/icons";
+import { MessageQuestion, type AppIcon } from "@/components/icons";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 export type StatTone = "positive" | "warning" | "negative" | "neutral";
@@ -25,6 +26,7 @@ export function StatCard({
   note,
   tone,
   icon: Icon,
+  hint,
 }: {
   label: string;
   /** Already formatted for display. */
@@ -32,12 +34,29 @@ export function StatCard({
   note: string;
   tone: StatTone;
   icon: AppIcon;
+  /** How the number is counted, behind a small button next to the label. */
+  hint?: { label: string; text: string };
 }) {
   return (
     <li className="flex min-w-0 flex-col gap-1.5 rounded-3xl bg-surface p-4">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col gap-1.5">
-          <p className="truncate font-heading text-mini leading-6 uppercase">{label}</p>
+          <div className="flex min-w-0 items-center gap-1">
+            <p className="truncate font-heading text-mini leading-6 uppercase" title={label}>
+              {label}
+            </p>
+            {hint && (
+              <Tooltip>
+                <TooltipTrigger
+                  aria-label={hint.label}
+                  className="shrink-0 rounded-full p-0.5 text-text-muted outline-none hover:text-text-strong focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  <MessageQuestion className="size-3.5" />
+                </TooltipTrigger>
+                <TooltipContent className="max-w-60">{hint.text}</TooltipContent>
+              </Tooltip>
+            )}
+          </div>
           <p className="font-heading text-h3 leading-none font-semibold text-text-strong">
             <bdi>{value}</bdi>
           </p>

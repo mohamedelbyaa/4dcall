@@ -6,7 +6,6 @@ import { CardLink } from "@/components/shared/card-link";
 import { TimeChart } from "@/components/shared/charts";
 import { PageHeader } from "@/components/shared/page-header";
 import { SectionCard } from "@/components/shared/section-card";
-import { SoonButton } from "@/components/shared/soon-button";
 import { StatCard } from "@/components/shared/stat-card";
 import { Button } from "@/components/ui/button";
 import {
@@ -27,7 +26,6 @@ const action = "h-10 rounded-xl px-4";
 export function SupervisorHome({ data }: { data: LoadedLive }) {
   const t = useTranslations("Home.supervisor");
   const live = useTranslations("Live");
-  const common = useTranslations("Common");
   const { now, agents, queues } = useLive(data);
   const totals = queueTotals(queues, data.answered);
   const team = presence(agents);
@@ -44,9 +42,9 @@ export function SupervisorHome({ data }: { data: LoadedLive }) {
             <Button asChild variant="outline" className={action}>
               <Link href="/live">{t("wallboard")}</Link>
             </Button>
-            <SoonButton className={action} soonLabel={common("soon")}>
-              {t("analytics")}
-            </SoonButton>
+            <Button asChild className={action}>
+              <Link href="/analytics">{t("analytics")}</Link>
+            </Button>
           </>
         }
       />

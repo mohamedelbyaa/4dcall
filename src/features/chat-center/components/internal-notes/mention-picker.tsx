@@ -2,15 +2,9 @@
 
 import { useTranslations } from "next-intl";
 import { cn } from "@/lib/utils";
-import type { PresenceStatus, Teammate } from "../../lib/types";
+import type { Teammate } from "../../lib/types";
 import { TeamAvatar } from "../contact-sidebar/team-avatar";
-
-const dot: Record<PresenceStatus, string> = {
-  available: "bg-status-available",
-  "on-call": "bg-negative-line",
-  break: "bg-status-busy",
-  offline: "bg-status-offline",
-};
+import { presenceDot } from "../assign/presence";
 
 /** "Mention a teammate" list (Figma "Mention picker", 672:21465). Keyboard is handled by the input. */
 export function MentionPicker({
@@ -62,7 +56,7 @@ export function MentionPicker({
               <span className="flex min-w-0 flex-col gap-px">
                 <span className="truncate text-[13px] font-medium text-text-strong">{m.name}</span>
                 <span className="flex items-center gap-[5px] text-[11px] text-text-muted">
-                  <span className={cn("size-[7px] shrink-0 rounded-full", dot[m.status])} />
+                  <span className={cn("size-[7px] shrink-0 rounded-full", presenceDot[m.status])} />
                   <span className="truncate">
                     {t(`presence.${m.status}`)} · {m.team}
                   </span>

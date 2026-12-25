@@ -14,7 +14,8 @@ import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { ContactFormDialog } from "./contact-form-dialog";
 
 export type ContactDialog =
-  | { kind: "add" }
+  /** `phone` = already typed somewhere else. */
+  | { kind: "add"; phone?: string }
   | { kind: "edit" | "delete"; contact: ContactRecord }
   /** contact: null = type a number. */
   | { kind: "block"; contact: ContactRecord | null }
@@ -45,6 +46,7 @@ export function ContactDialogs({
       return (
         <ContactFormDialog
           contact={null}
+          phone={dialog.phone}
           onClose={onClose}
           onSaved={(c) =>
             done(t.rich("saved.added", { name: c.name, bdi }), (id) => (

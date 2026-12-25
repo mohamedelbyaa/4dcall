@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useSoftphone } from "../../lib/store";
 import { useCallSimulator } from "../../hooks/use-call-simulator";
 import type { View } from "../../lib/types";
@@ -28,8 +29,9 @@ const SHOW_DEMO =
  * Softphone (MOD-03 · 5.1, D-026): floating call button bottom-end on every screen,
  * with the card for the current state opening above it (Figma "Softphone v2" 665:3294,
  * "E · Open · card above the button" 2380:8480).
+ * `demo` = other modules' mock events for the demo menu.
  */
-export function Softphone() {
+export function Softphone({ demo }: { demo?: ReactNode }) {
   useCallSimulator();
   const s = useSoftphone();
   const party = "call" in s.view ? s.view.call.party : null;
@@ -42,7 +44,7 @@ export function Softphone() {
       {s.missedToast && !s.open && <MissedToast queue={s.missedToast.queue} />}
       {s.open && <ViewCard view={s.view} />}
       <div className="flex items-center gap-3">
-        {SHOW_DEMO && <DemoMenu />}
+        {SHOW_DEMO && <DemoMenu>{demo}</DemoMenu>}
         <CallButton
           status={s.status}
           missed={s.missedCount}

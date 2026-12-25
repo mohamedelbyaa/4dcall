@@ -7,6 +7,6 @@ export { RoundButton } from "./components/contact-sidebar/contact-header";
 export { LinkedConversation } from "./components/linked-conversation";
 export { StandaloneConversation } from "./components/customer-conversation";
 export { useCurrentConversation, type TicketSlots } from "./lib/current-conversation";
-export { getConversation } from "./services/conversations";
+export { getConversation, getConversations } from "./services/conversations";
 export { getTeammates } from "./services/teammates";
 export type * from "./lib/types";

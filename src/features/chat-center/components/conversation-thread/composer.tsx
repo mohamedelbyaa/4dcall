@@ -39,16 +39,20 @@ const modeStyle: Record<ComposerMode, { field: string; send: string }> = {
 export function Composer({
   conversationId,
   replyChannel,
+  canReply = true,
   onReplySent,
 }: {
   conversationId: string;
   /** Channel a customer reply goes out on. null = no text channel, so Reply can't send. */
   replyChannel: Channel | null;
+  /** False once the conversation belongs to someone else: notes and internal chats only. */
+  canReply?: boolean;
   onReplySent?: () => void;
 }) {
   const t = useTranslations("Chat");
   const ti = useTranslations("Chat.internal");
-  const mode = useInternal((s) => s.composerMode);
+  const picked = useInternal((s) => s.composerMode);
+  const mode = picked === "reply" && !canReply ? "note" : picked;
   const setMode = useInternal((s) => s.setComposerMode);
   const replyTo = useInternal((s) =>
     s.replyTo?.conversationId === conversationId ? s.replyTo : null,
@@ -108,17 +112,19 @@ export function Composer({
       <div className="flex min-h-[42px] items-center gap-1 ps-[54px] pe-4 pt-2 pb-1.5">
         <Tabs value={mode} onValueChange={(v) => setMode(v as ComposerMode)}>
           <TabsList variant="line" className="h-[33px] gap-1 p-0" aria-label={ti("composerTabs")}>
-            {(["reply", "note", "chat"] as const).map((m) => (
-              <TabsTrigger
-                key={m}
-                value={m}
-                className="h-[33px] flex-none gap-1.5 rounded-lg px-3 text-[13px] font-normal text-text-muted after:hidden data-[state=active]:bg-surface-muted data-[state=active]:text-text-strong dark:data-[state=active]:bg-surface-muted"
-              >
-                {m === "note" && <Note1 className="size-[18px]" />}
-                {m === "chat" && <MessageText className="size-[18px]" />}
-                {ti(`tab.${m}`)}
-              </TabsTrigger>
-            ))}
+            {(canReply ? (["reply", "note", "chat"] as const) : (["note", "chat"] as const)).map(
+              (m) => (
+                <TabsTrigger
+                  key={m}
+                  value={m}
+                  className="h-[33px] flex-none gap-1.5 rounded-lg px-3 text-[13px] font-normal text-text-muted after:hidden data-[state=active]:bg-surface-muted data-[state=active]:text-text-strong dark:data-[state=active]:bg-surface-muted"
+                >
+                  {m === "note" && <Note1 className="size-[18px]" />}
+                  {m === "chat" && <MessageText className="size-[18px]" />}
+                  {ti(`tab.${m}`)}
+                </TabsTrigger>
+              ),
+            )}
           </TabsList>
         </Tabs>
         {mode !== "reply" && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { parseAsString, useQueryState } from "nuqs";
 import { useState } from "react";
 import { Add, ExportIcon, Import } from "@/components/icons";
 import { PageHeader } from "@/components/shared/page-header";
@@ -24,6 +25,8 @@ export function ContactsPage({ data }: { data: ContactsData }) {
   const list = useContactList(data);
   const { query, contacts, blocks, foundContacts } = list;
   const [dialog, setDialog] = useState<ContactDialog | null>(null);
+  // ?new=+9665… comes from the search: open the form with that number.
+  const [newPhone, setNewPhone] = useQueryState("new", parseAsString);
   const [transfer, setTransfer] = useState<"import" | "export" | null>(null);
   const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
   // A contact deleted from its row menu can't stay selected.
@@ -101,7 +104,13 @@ export function ContactsPage({ data }: { data: ContactsData }) {
         )}
       </div>
 
-      <ContactDialogs dialog={dialog} onClose={() => setDialog(null)} />
+      <ContactDialogs
+        dialog={dialog ?? (newPhone === null ? null : { kind: "add", phone: newPhone })}
+        onClose={() => {
+          setDialog(null);
+          if (newPhone !== null) void setNewPhone(null);
+        }}
+      />
       {transfer === "export" && (
         <ExportDialog
           contacts={contacts}

@@ -56,3 +56,34 @@ describe("internal chats per customer", () => {
     expect(about("c-khalid")).toEqual([]);
   });
 });
+
+describe("assignment", () => {
+  const omar = { kind: "person", id: "omar-k" } as const;
+
+  it("hands a conversation over with its note, and undoes both", () => {
+    const { transfer } = useInternal.getState();
+    const before = useInternal.getState();
+    const undo = transfer("c-noura", omar, "Wants a refund");
+    const after = useInternal.getState();
+    expect(after.assignments["c-noura"]).toEqual({ to: omar, transferred: true, following: true });
+    expect(after.threads["c-noura"].at(-1)).toMatchObject({ kind: "transfer" });
+
+    undo();
+    expect(useInternal.getState().assignments["c-noura"]?.to ?? null).toEqual(
+      before.assignments["c-noura"]?.to ?? null,
+    );
+    expect(useInternal.getState().threads["c-noura"].some((m) => m.kind === "transfer")).toBe(
+      false,
+    );
+  });
+
+  it("keeps who has it when following stops", () => {
+    const { transfer, follow } = useInternal.getState();
+    transfer("c-noura", omar, "");
+    follow("c-noura", false);
+    expect(useInternal.getState().assignments["c-noura"]).toMatchObject({
+      to: omar,
+      following: false,
+    });
+  });
+});

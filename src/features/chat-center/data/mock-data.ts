@@ -1,4 +1,6 @@
 import type {
+  Assignment,
+  AssignTeam,
   Contact,
   ContactActivity,
   ContactNote,
@@ -239,6 +241,27 @@ export const teammates: Teammate[] = [
 ];
 
 export const currentUserId = "sara";
+
+export const assignTeams: AssignTeam[] = [
+  { id: "customer-care", name: "Customer Care", waiting: 4 },
+  { id: "billing", name: "Billing", waiting: 1 },
+  { id: "vip", name: "VIP", waiting: 0 },
+];
+
+/** Open conversations per teammate. */
+export const openConversations: Record<string, number> = {
+  sara: 4,
+  "omar-k": 3,
+  "omar-a": 5,
+  mona: 2,
+  huda: 0,
+};
+
+export const assignments: Record<string, Assignment> = {
+  "c-ali": { to: { kind: "person", id: "sara" } },
+  "c-noura": { to: { kind: "person", id: "sara" } },
+  "c-ahmad": { to: { kind: "person", id: "omar-a" } },
+};
 
 export const teammateById = (id: string) => teammates.find((m) => m.id === id);
 

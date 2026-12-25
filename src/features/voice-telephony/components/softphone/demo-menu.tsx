@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import type { ReactNode } from "react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,7 +23,7 @@ const STATUSES: AgentStatus[] = ["available", "busy", "away", "break", "offline"
  * next outbound call does, set the agent status. Development only; removed when the
  * real provider is connected (D-007).
  */
-export function DemoMenu() {
+export function DemoMenu({ children }: { children?: ReactNode }) {
   const t = useTranslations("Softphone.demo");
   const ts = useTranslations("Softphone.status");
   const dispatch = useSoftphone((s) => s.dispatch);
@@ -63,6 +64,7 @@ export function DemoMenu() {
         <DropdownMenuItem onSelect={() => dispatch({ type: "openAudio" })}>
           {t("audio")}
         </DropdownMenuItem>
+        {children}
         <DropdownMenuSeparator />
         <DropdownMenuLabel>{t("nextOutbound")}</DropdownMenuLabel>
         <DropdownMenuRadioGroup

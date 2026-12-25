@@ -111,10 +111,31 @@ export type Message =
       /** Epoch ms until the author can still edit it. */
       editableUntil?: number;
     }
+  /** The conversation was handed to someone else, with a note for them (Figma T3). */
+  | { id: string; kind: "transfer"; fromId: string; to: Assignee; note: string; time: string }
   /** Message pinned from an internal chat into the thread (IC3). */
   | { id: string; kind: "pinned-note"; authorId: string; text: string }
   /** Card that opens an internal chat (IC1). */
   | { id: string; kind: "internal-chat"; chatId: string };
+
+/** Who has a conversation: a teammate, or a whole team. */
+export type Assignee = { kind: "person" | "team"; id: string };
+
+export interface Assignment {
+  to: Assignee | null;
+  /** This user handed it over: they can still read it and add notes. */
+  transferred?: boolean;
+  /** Still gets its updates. */
+  following?: boolean;
+}
+
+/** A team that conversations can be given to. */
+export interface AssignTeam {
+  id: string;
+  name: string;
+  /** Conversations nobody took yet. */
+  waiting: number;
+}
 
 export interface NoteReply {
   id: string;

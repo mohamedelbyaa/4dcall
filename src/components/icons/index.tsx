@@ -169,3 +169,15 @@ export function CloudUpload({ className = "" }: { className?: string }) {
 }
 export const Flash = icon(Iconsax.Flash, "Flash");
 export const MessageProgramming = icon(Iconsax.MessageProgramming, "MessageProgramming");
+
+// Personal area: status menu, profile, notifications, help (2.x, 3.x)
+export const LogoutCurve = icon(Iconsax.LogoutCurve, "LogoutCurve");
+export const Mobile = icon(Iconsax.Mobile, "Mobile");
+export const Monitor = icon(Iconsax.Monitor, "Monitor");
+export const Like1 = icon(Iconsax.Like1, "Like1");
+export const Dislike = icon(Iconsax.Dislike, "Dislike");
+export const Book1 = icon(Iconsax.Book1, "Book1");
+export const UserTag = icon(Iconsax.UserTag, "UserTag");
+export const Timer1 = icon(Iconsax.Timer1, "Timer1");
+export const Lamp = icon(Iconsax.Lamp, "Lamp");
+export const ReceiptText = icon(Iconsax.ReceiptText, "ReceiptText");

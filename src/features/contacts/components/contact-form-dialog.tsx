@@ -25,10 +25,12 @@ const errorKeys = [
 /** Add or edit a contact: one dialog, the same fields. `contact: null` = a new one. */
 export function ContactFormDialog({
   contact,
+  phone,
   onSaved,
   onClose,
 }: {
   contact: ContactRecord | null;
+  phone?: string;
   onSaved: (contact: ContactRecord) => void;
   onClose: () => void;
 }) {
@@ -43,7 +45,10 @@ export function ContactFormDialog({
     ContactFormValues,
     unknown,
     ContactInput
-  >({ resolver: zodResolver(contactSchema(reachable)), defaultValues: formValues(contact) });
+  >({
+    resolver: zodResolver(contactSchema(reachable)),
+    defaultValues: { ...formValues(contact), ...(phone && { phone }) },
+  });
   const busy = formState.isSubmitting;
 
   const save = async (input: ContactInput) => {

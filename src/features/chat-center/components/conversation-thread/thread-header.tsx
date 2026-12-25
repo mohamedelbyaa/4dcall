@@ -9,6 +9,7 @@ import { InitialsAvatar } from "@/components/ui/initials-avatar";
 import { formatPhone } from "@/lib/phone";
 import { useConversationChats, useInternal } from "../../lib/internal-store";
 import type { TicketSlots } from "../../lib/current-conversation";
+import { AssignButton } from "../assign/assign-button";
 import type { Conversation } from "../../lib/types";
 
 /** Customer name, channel, phone and ticket, plus Assign. The ticket parts come from the Tickets module. */
@@ -58,12 +59,7 @@ export function ThreadHeader({
           {t("internal.button")}
           <CountBadge count={unread} label={t("internal.unread", { count: unread })} />
         </Button>
-        <Button
-          variant="outline"
-          className="h-[33px] rounded-xl border-line-strong bg-surface px-3 text-[13px] font-normal dark:border-line-strong dark:bg-[#2a2d37]"
-        >
-          {t("thread.assign")}
-        </Button>
+        <AssignButton conversation={c} />
         {tickets?.create}
       </div>
       <button

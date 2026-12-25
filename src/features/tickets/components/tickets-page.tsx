@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { parseAsBoolean, useQueryState } from "nuqs";
 import { useState } from "react";
 import { Add, Kanban, RowVertical, Ticket as TicketIcon } from "@/components/icons";
 import type { Column } from "@/components/shared/data-table";
@@ -59,6 +60,8 @@ function Tickets({
   const list = useTicketList(data.tickets, data.viewer, now);
   const { query, found, setFilters } = list;
   const [creating, setCreating] = useState<TicketStatus | null>(null);
+  // ?new=true comes from the search and its shortcut.
+  const [asked, setAsked] = useQueryState("new", parseAsBoolean.withDefault(false));
 
   const nameOf = (id: string) => data.agents.find((a) => a.id === id)?.name ?? "";
   const text = "text-mini text-text-default";
@@ -233,12 +236,15 @@ function Tickets({
           }}
         />
       )}
-      {creating && (
+      {(creating || asked) && (
         <CreateTicketDialog
           context={data}
           requesters={requesters}
-          initialStatus={creating}
-          onClose={() => setCreating(null)}
+          initialStatus={creating ?? undefined}
+          onClose={() => {
+            setCreating(null);
+            if (asked) void setAsked(null);
+          }}
         />
       )}
     </div>

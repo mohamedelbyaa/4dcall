@@ -1,5 +1,20 @@
 // Public entry of the Onboarding, Home & Personal module (MOD-12). Pages import from "@/features/onboarding-home".
 export { AdminHome, AdminHomeSkeleton } from "./components/admin-home";
+export { AccountMenu } from "./components/account-menu/account-menu";
+export { ContactSupport } from "./components/help/contact-support";
+export { HelpArticle } from "./components/help/help-article";
+export { HelpCenter } from "./components/help/help-center";
+export { SupportRequests } from "./components/help/support-requests";
+export { NotificationBell } from "./components/notifications/notification-panel";
+export { NotificationDemo } from "./components/notifications/notification-toast";
+export { NotificationsPage } from "./components/notifications/notifications-page";
+export { ProfilePage } from "./components/profile/profile-page";
+export { SearchPalette } from "./components/search/search-palette";
+export { SearchTrigger } from "./components/search/search-trigger";
 export { Home } from "./components/home";
 export { getAdminHome, getHome } from "./services/get-home";
+export { getProfile } from "./services/get-profile";
+export { getSupportNumbers, getSupportRequests } from "./services/get-support";
+export { profileSections } from "./lib/profile";
+export { articles } from "./lib/help";
 export type * from "./lib/types";

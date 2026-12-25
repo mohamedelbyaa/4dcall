@@ -1,7 +1,8 @@
 // Public entry of the Voice & telephony module (MOD-03). Pages import from "@/features/voice-telephony".
 export { Softphone } from "./components/softphone";
 export { toE164 } from "./lib/party";
-export { useSoftphone } from "./lib/store";
+export { useSoftphone, useStatusLocked } from "./lib/store";
+export { breakReasons } from "./lib/types";
 export { useStartCall, type CallTarget } from "./hooks/use-start-call";
 export {
   FlowEditorSkeleton,

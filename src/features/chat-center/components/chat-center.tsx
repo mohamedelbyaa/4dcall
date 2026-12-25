@@ -3,6 +3,7 @@
 import { Messages2 } from "@/components/icons";
 import { EmptyState } from "@/components/shared/empty-state";
 import { useTranslations } from "next-intl";
+import { parseAsString, useQueryState } from "nuqs";
 import { useMemo, useState } from "react";
 import { conversations } from "../data/mock-data";
 import { emptyFilters, filterConversations } from "../lib/filter";
@@ -19,7 +20,11 @@ export function ChatCenter({ tickets }: { tickets?: TicketSlots }) {
   const links = useInternal((s) => s.links);
   const all = useMemo(() => conversations.map((c) => withLinks(c, links[c.id])), [links]);
   const [filters, setFilters] = useState(emptyFilters);
-  const [selectedId, setSelectedId] = useState<string | null>(all[0]?.id ?? null);
+  // In the URL, so search, notifications and a teammate's link can open one conversation.
+  const [selectedId, setSelectedId] = useQueryState(
+    "conversation",
+    parseAsString.withDefault(all[0]?.id ?? ""),
+  );
   const openPanel = useInternal((s) => s.openPanel);
   useReplyToast((conversationId, chatId) => {
     setSelectedId(conversationId);

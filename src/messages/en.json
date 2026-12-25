@@ -205,6 +205,35 @@
       "done": "{channel} linked to <bdi>{name}</bdi>",
       "moved": "{count, plural, one {# conversation} other {# conversations}} moved into this conversation",
       "undo": "Undo"
+    },
+    "assign": {
+      "title": "Assign conversation",
+      "search": "Search people or teams",
+      "empty": "No person or team with that name.",
+      "me": "Assign to me",
+      "teams": "Teams",
+      "people": "People",
+      "waiting": "{count} waiting",
+      "open": "{count} open",
+      "current": "Assigned now",
+      "unassign": "Unassign",
+      "you": "You",
+      "assignedTo": "Assigned to {name}. Change",
+      "done": "Assigned to {name}",
+      "unassigned": "The conversation is unassigned",
+      "transferred": "Transferred to {name}",
+      "followingToast": "You're following this conversation",
+      "undo": "Undo",
+      "transferTitle": "Transfer conversation",
+      "transferTo": "Transfer to",
+      "change": "Change",
+      "note": "Handover note (optional)",
+      "notePlaceholder": "What should the next person know?",
+      "transfer": "Transfer",
+      "banner": "Assigned to {name} · you can read and add internal notes",
+      "following": "Following",
+      "follow": "Follow",
+      "event": "{from} transferred this to {to}"
     }
   },
   "Softphone": {
@@ -3921,6 +3950,459 @@
       "quietLabel": "Hold emails outside working hours",
       "quietHint": "{hours} ({timeZone}) · from Hours and holidays",
       "quietNote": "Breaches and required alerts still show in app. The wallboard shows SLA and queue alerts automatically."
+    }
+  },
+  "Notifications": {
+    "title": "Notifications",
+    "subtitle": "Mentions, assignments and alerts for you",
+    "bellUnread": "Notifications, {count, plural, one {# unread} other {# unread}}",
+    "markAll": "Mark all as read",
+    "settings": "Notification settings",
+    "show": "Which notifications to show",
+    "tabs": {
+      "all": "All",
+      "mentions": "Mentions",
+      "assigned": "Assigned",
+      "alerts": "Alerts"
+    },
+    "viewAll": "View all notifications",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier",
+    "empty": "You're all caught up",
+    "emptyBody": "New mentions, assignments and alerts will show here.",
+    "unread": "Unread",
+    "loadError": "Couldn't load notifications",
+    "count": "{count, plural, one {# notification} other {# notifications}}",
+    "countUnread": "{count} unread",
+    "filters": "Filters",
+    "unreadOnly": "Unread only",
+    "type": "Type",
+    "types": {
+      "mentions": "Mentions",
+      "assigned": "Assigned to me",
+      "calls": "Calls and voicemail",
+      "tickets": "Tickets",
+      "status": "Status changes",
+      "reports": "Reports"
+    },
+    "selectAll": "Select all",
+    "selectOne": "Select this notification",
+    "markRead": "Mark as read",
+    "markUnread": "Mark as unread",
+    "noResultsBody": "Pick another type, or clear the filters.",
+    "open": "Open",
+    "dismiss": "Dismiss",
+    "demo": {
+      "mention": "New mention",
+      "assigned": "New assignment",
+      "statusChanged": "Supervisor changes status"
+    },
+    "text": {
+      "mention": "<bdi>{name}</bdi> mentioned you",
+      "assigned": "Conversation assigned to you",
+      "firstReplyDue": "First reply due in {count, plural, one {# minute} other {# minutes}}",
+      "atRisk": "SLA at risk",
+      "missedCall": "Missed call",
+      "missedVoicemail": "Missed call · voicemail <bdi>{time}</bdi>",
+      "transcript": "Transcript ready",
+      "ticketWaiting": "<bdi>{ticket}</bdi> is waiting on customer",
+      "updatedBy": "Updated by <bdi>{name}</bdi>",
+      "statusChanged": "Your status was changed to {status}",
+      "bySupervisor": "By <bdi>{name}</bdi>",
+      "reason": "Reason: {reason}",
+      "resolutionOverdue": "<bdi>{ticket}</bdi> resolution overdue",
+      "breached": "SLA breached",
+      "weeklyStats": "Your weekly stats are ready",
+      "weeklyLine": "Handled <bdi>{handled}</bdi> · average handle time <bdi>{time}</bdi>"
+    }
+  },
+  "AccountMenu": {
+    "button": "{name}, {status}. Status and account",
+    "status": "Status",
+    "automatic": "Set automatically",
+    "current": "Current status",
+    "microphoneBlocked": "Allow the microphone in the browser first",
+    "breakReason": "Break reason",
+    "reasons": {
+      "lunch": "Lunch",
+      "prayer": "Prayer",
+      "meeting": "Meeting",
+      "training": "Training",
+      "other": "Other"
+    },
+    "profile": "My profile",
+    "notificationSettings": "Notification settings",
+    "help": "Help and support",
+    "language": "Language",
+    "signOut": "Sign out"
+  },
+  "Profile": {
+    "title": "My profile",
+    "tabsLabel": "Profile pages",
+    "loadError": "Couldn't load your profile",
+    "tabs": {
+      "personal": "Profile",
+      "notifications": "Notifications",
+      "security": "Security",
+      "preferences": "Preferences"
+    },
+    "personal": {
+      "title": "Personal details",
+      "subtitle": "Your name and how teammates see you.",
+      "upload": "Upload photo",
+      "remove": "Remove",
+      "photoHint": "PNG or JPG, up to 2 MB",
+      "photoErrors": {
+        "type": "Pick a PNG or JPG picture.",
+        "size": "The picture is larger than 2 MB. Pick a smaller one."
+      },
+      "managed": "Managed by your admin",
+      "jobTitlePlaceholder": "e.g. Senior agent",
+      "save": "Save changes",
+      "saved": "Profile saved",
+      "fields": {
+        "fullName": "Full name",
+        "displayName": "Display name",
+        "email": "Work email",
+        "extension": "Extension",
+        "mobile": "Mobile (optional)",
+        "jobTitle": "Job title (optional)"
+      },
+      "errors": {
+        "required": "Enter a name",
+        "tooShort": "The number is too short",
+        "invalid": "Check the number"
+      }
+    },
+    "preferences": {
+      "title": "Preferences",
+      "subtitle": "Applies to you only. Organization defaults are set by your admin.",
+      "language": "Language",
+      "timeZone": "Time zone",
+      "dateFormat": "Date format",
+      "startPage": "Start page after sign in",
+      "timeFormat": "Time format",
+      "hours12": "12-hour",
+      "hours24": "24-hour",
+      "save": "Save preferences",
+      "saved": "Preferences saved"
+    },
+    "security": {
+      "password": "Change password",
+      "passwordHint": "You'll stay signed in on this device.",
+      "current": "Current password",
+      "next": "New password",
+      "confirm": "Confirm new password",
+      "currentRequired": "Enter your current password",
+      "weak": "The password doesn't meet the rules below",
+      "mismatch": "The two passwords are different",
+      "rules": {
+        "length": "At least 10 characters",
+        "number": "One number",
+        "uppercase": "One uppercase letter",
+        "history": "Not one of your last 3 passwords"
+      },
+      "met": "met",
+      "update": "Update password",
+      "updated": "Password updated",
+      "sessions": "Active sessions",
+      "sessionsHint": "Devices signed in to your account.",
+      "device": "{browser} on {os}",
+      "thisDevice": "This device",
+      "activeNow": "Active now",
+      "signOut": "Sign out",
+      "signOutOf": "Sign out of {device}",
+      "signedOut": "Signed out of that device",
+      "signOutOthers": "Sign out of other sessions",
+      "signedOutAll": "Signed out of the other sessions"
+    },
+    "notifications": {
+      "title": "Notification settings",
+      "subtitle": "Choose where each notification reaches you. Your admin decides which ones exist.",
+      "event": "Notification",
+      "channels": {
+        "inApp": "In-app",
+        "email": "Email",
+        "desktop": "Desktop"
+      },
+      "emailOff": "Email turned off by your admin",
+      "inAppRequired": "In-app is required by your admin",
+      "required": "Required",
+      "none": "Not available",
+      "switch": "{event}: {channel}",
+      "events": {
+        "mentions": {
+          "label": "Mentions",
+          "hint": "Someone mentions you in a note"
+        },
+        "assigned": {
+          "label": "Assigned to me",
+          "hint": "A conversation or ticket is assigned to you"
+        },
+        "slaRisk": {
+          "label": "SLA at risk",
+          "hint": "A first reply or resolution is close to its target"
+        },
+        "slaBreached": {
+          "label": "SLA breached",
+          "hint": "A target was missed"
+        },
+        "missedCalls": {
+          "label": "Missed calls and voicemail",
+          "hint": "A call to you or your queue was missed"
+        },
+        "ticketUpdates": {
+          "label": "Ticket updates",
+          "hint": "A ticket you follow changes status"
+        },
+        "statusChanged": {
+          "label": "Status changed by supervisor",
+          "hint": "Your status was changed for you"
+        },
+        "weeklyStats": {
+          "label": "Weekly stats",
+          "hint": "Your weekly summary is ready"
+        },
+        "security": {
+          "label": "Security alerts",
+          "hint": "Account locked, password changed, new sign-in"
+        }
+      },
+      "sound": "Sound for new notifications",
+      "soundHint": "Calls always ring, even when this is off",
+      "reset": "Reset to defaults",
+      "save": "Save",
+      "saved": "Notification settings saved"
+    }
+  },
+  "Search": {
+    "title": "Search and commands",
+    "placeholder": "Search contacts, conversations, tickets… or type > for commands",
+    "recent": "Recent",
+    "quickActions": "Quick actions",
+    "goTo": "Go to",
+    "myStats": "My stats",
+    "commandsTitle": "Commands",
+    "noCommands": "No command with that name.",
+    "commands": {
+      "newTicket": "New ticket",
+      "newTicketHint": "Create a ticket for any contact",
+      "newConversation": "New conversation",
+      "newConversationHint": "Send a WhatsApp template",
+      "call": "Call a number",
+      "callHint": "Opens the dialpad",
+      "available": "Set status: Available",
+      "now": "Now: {status}",
+      "break": "Set status: Break",
+      "breakHint": "Pick a reason",
+      "stats": "Open my stats",
+      "language": "Switch to Arabic"
+    },
+    "contacts": "Contacts",
+    "conversations": "Conversations",
+    "tickets": "Tickets",
+    "linked": "Linked conversation",
+    "thisNumber": "This number",
+    "callNumber": "Call {phone}",
+    "callName": "Call {name}",
+    "finishNumber": "Finish typing the number, then press ↵",
+    "addContact": "Add as a new contact",
+    "assignedTo": "Assigned to {name}",
+    "noResults": "No results for \"{query}\"",
+    "noResultsBody": "Check the spelling, or search by phone number or ticket number.",
+    "try": "Try",
+    "includeClosed": "Search all tickets, including closed",
+    "searching": "Searching…",
+    "failed": "Search isn't working right now"
+  },
+  "Help": {
+    "title": "Help center",
+    "subtitle": "Guides, and direct contact with the 4DCall team",
+    "loadError": "Couldn't load help",
+    "myRequests": "My requests",
+    "contact": "Contact support",
+    "search": "Search articles, e.g. \"connect a WhatsApp number\"",
+    "searchButton": "Search",
+    "topicsTitle": "Browse by topic",
+    "allArticles": "All articles",
+    "articleCount": "{count, plural, one {# article} other {# articles}}",
+    "noArticlesYet": "No articles yet",
+    "commonTitle": "Common questions",
+    "articlesTitle": "Articles",
+    "noArticles": "Try another word, or ask the 4DCall team.",
+    "minutes": "{count} min read",
+    "articles": {
+      "first-number": "Connect your first phone number",
+      "template-rejected": "Why a WhatsApp template gets rejected",
+      "business-hours-flow": "Build a call flow with business hours",
+      "conversation-to-ticket": "Turn part of a conversation into a ticket",
+      "sla-rule": "Set an SLA rule and alert",
+      "balance-usage": "Understand your balance and usage",
+      "port-number": "Port your existing number",
+      "forward-calls": "Forward calls from another carrier",
+      "agents-available": "Set agents to Available"
+    },
+    "topics": {
+      "start": {
+        "title": "Getting started",
+        "body": "Organization, first number and first call flow",
+        "short": "Getting started"
+      },
+      "voice": {
+        "title": "Voice and numbers",
+        "body": "Buy, port or forward numbers, call flows, queues",
+        "short": "Voice"
+      },
+      "channels": {
+        "title": "WhatsApp and channels",
+        "body": "Connect WhatsApp, templates, the 24 h window",
+        "short": "WhatsApp"
+      },
+      "tickets": {
+        "title": "Tickets and SLA",
+        "body": "Tickets from chats, SLA rules and alerts",
+        "short": "Tickets"
+      },
+      "team": {
+        "title": "Team and roles",
+        "body": "Invite users, teams, roles and permissions",
+        "short": "Team"
+      },
+      "billing": {
+        "title": "Billing and plan",
+        "body": "Plans, seats, balance, invoices and VAT",
+        "short": "Billing"
+      }
+    },
+    "updated": "Updated {date}",
+    "back": "Back to help center",
+    "onThisPage": "On this page",
+    "admins": "Admins",
+    "helpful": "Was this article helpful?",
+    "thanks": "Thanks for the feedback.",
+    "yes": "Yes",
+    "no": "No",
+    "related": "Related articles",
+    "stuck": "Still stuck?",
+    "stuckBody": "Send us the details and we'll check your number setup.",
+    "firstNumber": {
+      "intro": "A number is how customers reach you. You can buy a new Saudi number, bring the one you already use, or forward calls from it. This takes about 5 minutes; porting takes 3–7 working days.",
+      "beforeTitle": "Before you start",
+      "before": {
+        "role": "You need the Owner or Admin role.",
+        "papers": "For porting: your CR copy and a signed authorisation letter.",
+        "team": "Have at least one team with an agent set to Available."
+      },
+      "steps": {
+        "choose": {
+          "title": "Choose how to get a number",
+          "body": "Go to Channels › Phone numbers and select Add number. Pick Buy, Port, Bring your carrier or Forward."
+        },
+        "assign": {
+          "title": "Assign a call flow",
+          "body": "Open the number and pick a call flow. If you have none, select Create from template: \"Business hours + queue\" fits most teams."
+        },
+        "test": {
+          "title": "Test a call",
+          "body": "Call the number from your mobile. The call should ring in the queue and show in the Chat center as a new conversation."
+        }
+      },
+      "tip": "Tip: if calls don't ring, check that the number has a published call flow and that at least one agent is Available."
+    },
+    "contactTitle": "Contact 4DCall support",
+    "contactSubtitle": "First reply within 4 h · Sun–Thu, 9:00–18:00 AST",
+    "categories": {
+      "voice": "Voice and numbers",
+      "whatsapp": "WhatsApp and channels",
+      "tickets": "Tickets and SLA",
+      "billing": "Billing and plan",
+      "reports": "Reports",
+      "team": "Team and roles"
+    },
+    "priorities": {
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    },
+    "statuses": {
+      "open": "Open",
+      "waiting": "Waiting on you",
+      "resolved": "Resolved",
+      "closed": "Closed"
+    },
+    "form": {
+      "title": "New support request",
+      "subtitle": "For problems with 4DCall itself. Customer tickets live in Tickets.",
+      "subject": "Subject",
+      "category": "Category",
+      "priority": "Priority",
+      "pick": "Choose a category",
+      "priorities": {
+        "high": "High, customers affected",
+        "normal": "Normal",
+        "low": "Low"
+      },
+      "affected": "Affected number",
+      "noNumber": "Not about a number",
+      "text": "What happened?",
+      "textPlaceholder": "What you did, what you expected, and what happened instead",
+      "required": "Required",
+      "failed": "Couldn't send the request. Check your connection and try again.",
+      "repliesTo": "Replies go to <bdi>{email}</bdi>",
+      "submit": "Submit request",
+      "sending": "Sending…",
+      "sent": "Request {id} was sent",
+      "sentBody": "We'll answer here and by email."
+    },
+    "files": {
+      "title": "Attachments",
+      "drop": "Drop screenshots or a call recording, or <b>browse</b>",
+      "hint": "PNG, JPG, MP3, WAV · up to 25 MB each",
+      "attach": "Attach file",
+      "remove": "Remove",
+      "removeOne": "Remove {name}",
+      "errors": {
+        "type": "{name} is not a PNG, JPG, MP3 or WAV file.",
+        "size": "{name} is larger than 25 MB."
+      }
+    },
+    "requestsTitle": "My support requests",
+    "requestsSubtitle": "Requests your organization sent to the 4DCall team",
+    "newRequest": "New request",
+    "requestTabs": {
+      "all": "All",
+      "open": "Open",
+      "waiting": "Waiting on you",
+      "resolved": "Resolved"
+    },
+    "requestsList": "Requests",
+    "requestsListHint": "Select a request to read the answers and reply",
+    "requestsSearch": "Search by reference or subject…",
+    "allCategories": "All categories",
+    "anyPriority": "Any priority",
+    "requestsEmpty": "No support requests yet",
+    "requestsEmptyBody": "Requests you send to the 4DCall team will show here.",
+    "columns": {
+      "id": "Ref",
+      "subject": "Subject",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "updated": "Updated"
+    },
+    "sheet": {
+      "opened": "Opened",
+      "today": "Today {time}",
+      "team": "4DCall support",
+      "assigned": "Assigned to {name} · 4DCall support",
+      "waiting": "{name} is waiting for your answer. We close the request after 5 days without a reply.",
+      "over": "This request is over. Open a new one if the problem comes back.",
+      "reply": "Write a reply…",
+      "send": "Send reply",
+      "replied": "Reply sent",
+      "resolve": "Mark as resolved",
+      "resolved": "Request marked as resolved"
     }
   }
 }

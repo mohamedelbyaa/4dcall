@@ -7,6 +7,10 @@
 /** Agent states (D-009). "acw" is set by the system after a call. */
 export type AgentStatus = "available" | "busy" | "away" | "break" | "offline" | "acw";
 
+/** Why someone is on a break. The agent picks it from the avatar menu (Figma P1). */
+export const breakReasons = ["lunch", "prayer", "meeting", "training", "other"] as const;
+export type BreakReason = (typeof breakReasons)[number];
+
 export type CallDirection = "inbound" | "outbound";
 
 /** The other side of a call. `phone` is E.164 (+9665…). */

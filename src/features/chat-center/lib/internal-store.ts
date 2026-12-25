@@ -3,10 +3,23 @@
 import { format } from "date-fns";
 import { create } from "zustand";
 import { useShallow } from "zustand/react/shallow";
-import { conversations, currentUserId, internalChats, teammates } from "../data/mock-data";
+import {
+  assignments,
+  conversations,
+  currentUserId,
+  internalChats,
+  teammates,
+} from "../data/mock-data";
 import { mergeAccount, removeAccount, type AccountLink } from "./linked-accounts";
 import { mentionedTeammates, splitMentions } from "./mentions";
-import type { Channel, InternalChat, InternalChatMessage, Message } from "./types";
+import type {
+  Assignee,
+  Assignment,
+  Channel,
+  InternalChat,
+  InternalChatMessage,
+  Message,
+} from "./types";
 
 /** Composer tabs (Flow 05, EO1): same composer, three destinations. */
 export type ComposerMode = "reply" | "note" | "chat";
@@ -27,6 +40,8 @@ interface InternalState {
   threads: Record<string, Message[]>;
   /** Customer accounts linked in this session, per conversation. */
   links: Record<string, AccountLink[]>;
+  /** Who has each conversation. Missing = nobody yet. */
+  assignments: Record<string, Assignment>;
   chats: InternalChat[];
   panel: InternalPanel;
   composerMode: ComposerMode;
@@ -49,6 +64,10 @@ interface InternalState {
   /** Adds a linked account and moves its messages into the thread. */
   addLink: (conversationId: string, link: AccountLink) => void;
   removeLink: (conversationId: string, accountId: string) => void;
+  assign: (conversationId: string, to: Assignee | null) => void;
+  /** Hands the conversation over and keeps following it. Returns what undoes it. */
+  transfer: (conversationId: string, to: Assignee, note: string) => () => void;
+  follow: (conversationId: string, following: boolean) => void;
   addNote: (conversationId: string, text: string) => void;
   editNote: (conversationId: string, noteId: string, text: string) => void;
   startChat: (conversationId: string, text: string) => void;
@@ -109,6 +128,7 @@ export const useInternal = create<InternalState>((set, get) => {
   return {
     threads: {},
     links: {},
+    assignments,
     chats: internalChats,
     panel: null,
     composerMode: "reply",
@@ -165,6 +185,44 @@ export const useInternal = create<InternalState>((set, get) => {
         threads: {
           ...s.threads,
           [conversationId]: removeAccount(thread(conversationId), accountId),
+        },
+      })),
+
+    assign: (conversationId, to) =>
+      set((s) => ({ assignments: { ...s.assignments, [conversationId]: { to } } })),
+
+    transfer: (conversationId, to, note) => {
+      const before = get().assignments[conversationId] ?? { to: null };
+      const event: Message = {
+        id: uid("transfer"),
+        kind: "transfer",
+        fromId: currentUserId,
+        to,
+        note,
+        time: now(),
+      };
+      set((s) => ({
+        assignments: {
+          ...s.assignments,
+          [conversationId]: { to, transferred: true, following: true },
+        },
+        threads: { ...s.threads, [conversationId]: [...thread(conversationId), event] },
+      }));
+      return () =>
+        set((s) => ({
+          assignments: { ...s.assignments, [conversationId]: before },
+          threads: {
+            ...s.threads,
+            [conversationId]: thread(conversationId).filter((m) => m.id !== event.id),
+          },
+        }));
+    },
+
+    follow: (conversationId, following) =>
+      set((s) => ({
+        assignments: {
+          ...s.assignments,
+          [conversationId]: { ...(s.assignments[conversationId] ?? { to: null }), following },
         },
       })),
 
@@ -300,4 +358,10 @@ export function useThread(conversationId: string, fallback: Message[]): Message[
 /** Internal chats about one customer. */
 export function useConversationChats(conversationId: string): InternalChat[] {
   return useInternal(useShallow((s) => s.chats.filter((c) => c.conversationId === conversationId)));
+}
+
+const nobody: Assignment = { to: null };
+
+export function useAssignment(conversationId: string): Assignment {
+  return useInternal((s) => s.assignments[conversationId] ?? nobody);
 }

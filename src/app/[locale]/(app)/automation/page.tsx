@@ -13,7 +13,7 @@ export default async function AutomationRoute({ params }: PageProps<"/[locale]/a
   return (
     <>
       <AppHeader section={t("title")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* The filters read the URL, so a prerendered page shows the skeleton first. */}
         <Suspense fallback={<ListPageSkeleton />}>
           <FlowsPage data={data} tabs={<AutomationTabs active="callFlows" />} />

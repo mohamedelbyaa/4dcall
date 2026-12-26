@@ -9,6 +9,7 @@ import { DialogError } from "@/components/shared/dialog-parts";
 import { FactRow } from "@/components/shared/fact-row";
 import { NoAccess } from "@/components/shared/no-access";
 import { PageHeader } from "@/components/shared/page-header";
+import { pageTab, pageTabRow } from "@/components/shared/page-tabs";
 import { SectionCard } from "@/components/shared/section-card";
 import { Button } from "@/components/ui/button";
 import { isEmail, seatsUsed } from "@/features/organization";
@@ -132,7 +133,7 @@ function AddAgent({ data }: { data: Exclude<AgentsData, { access: "none" }> }) {
           </>
         }
       />
-      <ol aria-label={t("stepsLabel")} className="flex flex-wrap gap-1">
+      <ol aria-label={t("stepsLabel")} className={pageTabRow}>
         {shown.map((s, i) => {
           const current = s === step;
           return (
@@ -143,10 +144,9 @@ function AddAgent({ data }: { data: Exclude<AgentsData, { access: "none" }> }) {
                 aria-current={current ? "step" : undefined}
                 onClick={() => open(s)}
                 className={cn(
-                  "flex h-10 items-center gap-1.5 rounded-xl px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:text-text-subtle",
-                  current
-                    ? "bg-surface text-text-strong"
-                    : "text-text-muted hover:text-text-strong",
+                  pageTab(current),
+                  "disabled:cursor-not-allowed disabled:text-text-subtle",
+                  !current && "enabled:hover:text-text-strong",
                 )}
               >
                 {t("step", { number: i + 1, name: t(`steps.${s}`) })}

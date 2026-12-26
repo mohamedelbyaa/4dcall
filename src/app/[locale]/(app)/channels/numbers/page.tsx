@@ -16,7 +16,7 @@ export default async function NumbersRoute({ params }: PageProps<"/[locale]/chan
   return (
     <>
       <AppHeader section={t("crumb")} parent={{ label: nav("channels"), href: "/channels" }} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* The filters read the URL, so a prerendered page shows the skeleton first. */}
         <Suspense fallback={<ListPageSkeleton />}>
           <NumbersPage data={data} />

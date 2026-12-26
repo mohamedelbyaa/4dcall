@@ -16,7 +16,7 @@ export default async function HomePage({ params, searchParams }: PageProps<"/[lo
   return (
     <>
       <AppHeader section={nav("home")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <Home data={data} orgName={shell("orgName")} />
       </main>
     </>

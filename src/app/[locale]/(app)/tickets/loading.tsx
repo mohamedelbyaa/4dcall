@@ -7,7 +7,7 @@ export default function TicketsLoading() {
   return (
     <>
       <AppHeader section={nav("tickets")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <TicketsSkeleton />
       </main>
     </>

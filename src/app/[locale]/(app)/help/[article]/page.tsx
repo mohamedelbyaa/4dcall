@@ -19,7 +19,7 @@ export default async function HelpArticleRoute({ params }: PageProps<"/[locale]/
         parent={{ label: t("title"), href: "/help" }}
         section={t(`articles.${article.id}`)}
       />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <HelpArticle />
       </main>
     </>

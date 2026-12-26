@@ -7,7 +7,7 @@ export default function HomeLoading() {
   return (
     <>
       <AppHeader section={nav("home")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <AdminHomeSkeleton />
       </main>
     </>

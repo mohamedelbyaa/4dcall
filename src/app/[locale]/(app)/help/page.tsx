@@ -16,7 +16,7 @@ export default async function HelpRoute({ params, searchParams }: PageProps<"/[l
   return (
     <>
       <AppHeader section={t("title")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* The search and topic are in the URL. */}
         <Suspense>
           <HelpCenter>

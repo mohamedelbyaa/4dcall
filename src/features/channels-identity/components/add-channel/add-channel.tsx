@@ -26,7 +26,7 @@ export function AddChannel({ data }: { data: ChannelHubData }) {
   const available = withConnections(data.channels, connected).filter((c) => !isLive(c));
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title={t("add.title")}
         subtitle={t("add.subtitle")}

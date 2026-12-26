@@ -15,7 +15,7 @@ export default async function AddAgentRoute({ params }: PageProps<"/[locale]/age
   return (
     <>
       <AppHeader section={t("title")} parent={{ label: nav("agents"), href: "/agents" }} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <AddAgentPage data={data} />
       </main>
     </>

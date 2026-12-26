@@ -21,7 +21,7 @@ export default async function AnalyticsTabRoute({
   return (
     <>
       <AppHeader parent={{ label: nav("analytics"), href: "/analytics" }} section={t(tab)} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <AnalyticsPage data={data} tab={tab} />
       </main>
     </>

@@ -11,7 +11,7 @@ export default async function BillingRoute({ params }: PageProps<"/[locale]/bill
   return (
     <>
       <AppHeader section={nav("billing")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <BillingPage data={data} />
       </main>
     </>

@@ -14,7 +14,7 @@ export default async function ContactSupportRoute({ params }: PageProps<"/[local
   return (
     <>
       <AppHeader parent={{ label: t("title"), href: "/help" }} section={t("contact")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <ContactSupport
           by={profile.personal.displayName}
           email={profile.personal.email}

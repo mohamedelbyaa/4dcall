@@ -18,7 +18,7 @@ export default async function InvoicesRoute({ params }: PageProps<"/[locale]/bil
         section={t("documents.title")}
         parent={{ label: nav("billing"), href: "/billing" }}
       />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <InvoicesPage data={data} />
       </main>
     </>

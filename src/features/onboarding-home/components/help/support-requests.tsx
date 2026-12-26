@@ -6,6 +6,7 @@ import { MessageQuestion } from "@/components/icons";
 import type { Column } from "@/components/shared/data-table";
 import { ListCard } from "@/components/shared/list-card";
 import { PageHeader } from "@/components/shared/page-header";
+import { pageTab, pageTabRow } from "@/components/shared/page-tabs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useListLabels } from "@/hooks/use-list-labels";
@@ -134,7 +135,7 @@ export function SupportRequests({ data, by }: { data: SupportData; by: string })
           </>
         }
       />
-      <div role="group" aria-label={t("columns.status")} className="flex flex-wrap gap-1">
+      <div role="group" aria-label={t("columns.status")} className={pageTabRow}>
         {requestTabs.map((tab) => (
           <button
             key={tab}
@@ -142,10 +143,8 @@ export function SupportRequests({ data, by }: { data: SupportData; by: string })
             aria-pressed={query.tab === tab}
             onClick={() => void setQuery({ tab, page: null })}
             className={cn(
-              "h-10 rounded-xl px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
-              query.tab === tab
-                ? "bg-surface text-text-strong"
-                : "text-text-muted hover:text-text-strong",
+              pageTab(query.tab === tab),
+              query.tab !== tab && "hover:text-text-strong",
             )}
           >
             {t(`requestTabs.${tab}`)}{" "}

@@ -11,7 +11,7 @@ export default async function SettingsRoute({ params }: PageProps<"/[locale]/set
   return (
     <>
       <AppHeader section={nav("settings")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <SettingsPage data={data} section="overview" />
       </main>
     </>

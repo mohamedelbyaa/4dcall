@@ -12,7 +12,7 @@ export default async function ContactsRoute({ params }: PageProps<"/[locale]/con
   return (
     <>
       <AppHeader section={nav("contacts")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* The filters read the URL, so a prerendered page shows the skeleton first. */}
         <Suspense fallback={<ContactsSkeleton />}>
           <ContactsPage data={data} />

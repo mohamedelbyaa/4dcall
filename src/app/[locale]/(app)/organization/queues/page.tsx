@@ -20,7 +20,7 @@ export default async function QueuesRoute({ params }: PageProps<"/[locale]/organ
         section={t("crumb")}
         parent={{ label: nav("organization"), href: "/organization/queues" }}
       />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* The filters read the URL, so a prerendered page shows the skeleton first. */}
         <Suspense fallback={<ListPageSkeleton />}>
           <QueuesPage data={data} tabs={<OrganizationTabs active="queues" />} />

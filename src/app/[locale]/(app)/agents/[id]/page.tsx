@@ -12,7 +12,7 @@ export default async function AgentRoute({ params }: PageProps<"/[locale]/agents
   return (
     <>
       <AgentPageHeader data={data} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* The open tab is in the URL. */}
         <Suspense fallback={<QueueDetailSkeleton />}>
           <AgentProfile data={data} />

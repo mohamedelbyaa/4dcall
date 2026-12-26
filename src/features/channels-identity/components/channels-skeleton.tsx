@@ -3,10 +3,10 @@ import { Skeleton } from "@/components/ui/skeleton";
 /** Loading state of both channel pages: the final layout in grey blocks. `hub` = 11.1, else 11.4. */
 export function ChannelsSkeleton({ hub = false }: { hub?: boolean }) {
   return (
-    <div className="flex flex-col gap-7" aria-busy="true">
-      <div className="flex items-center justify-between gap-4">
+    <div className="flex flex-col gap-5" aria-busy="true">
+      <div className="mb-3 flex items-center justify-between gap-4">
         <div className="flex flex-col gap-2">
-          <Skeleton className="h-10 w-56" />
+          <Skeleton className="h-14 w-56" />
           <Skeleton className="h-3 w-80" />
         </div>
         <div className="flex gap-2">

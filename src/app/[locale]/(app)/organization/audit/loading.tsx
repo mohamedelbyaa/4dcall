@@ -11,7 +11,7 @@ export default function AuditLoading() {
         section={t("crumb")}
         parent={{ label: nav("organization"), href: "/organization" }}
       />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <ListPageSkeleton />
       </main>
     </>

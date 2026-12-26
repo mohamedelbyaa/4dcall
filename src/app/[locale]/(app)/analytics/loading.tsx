@@ -7,7 +7,7 @@ export default function AnalyticsLoading() {
   return (
     <>
       <AppHeader section={nav("analytics")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <ListPageSkeleton />
       </main>
     </>

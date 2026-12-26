@@ -26,7 +26,7 @@ export default async function SettingsSectionRoute({
         parent={{ label: nav("settings"), href: "/settings" }}
         section={t(`sections.${section}.title`)}
       />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <SettingsPage key={section} data={data} section={section} />
       </main>
     </>

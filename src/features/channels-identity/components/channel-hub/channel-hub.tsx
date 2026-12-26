@@ -34,7 +34,7 @@ export function ChannelHub({ data }: { data: ChannelHubData }) {
   );
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title={t("hub.title")}
         subtitle={t("hub.subtitle")}

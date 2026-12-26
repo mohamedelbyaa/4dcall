@@ -20,6 +20,7 @@
   --surface-raised: var(--surface); /* bubbles, composer, inputs inside a panel */
   --line: #e2e8f0;
   --field: #f5f5f5; /* Figma unofficial/border 1 = brand-neutrals/100: composer pill, + button, @ chip */
+  --tab-active: #e5e5e5; /* open page in a tab row, Demo file 2241:187046 */
   --line-strong: #d4d4d4;
 
   --text-strong: #0f172a;
@@ -115,6 +116,7 @@
   --surface-raised: #151617;
   --line: #2e2d32;
   --field: #1b1d21; /* Figma unofficial/border 1 (dark) */
+  --tab-active: #1b1d21; /* Demo file 2636:52504 */
   --line-strong: #43484e;
 
   --text-strong: #d4d4d4; /* brand-neutrals/300 */
@@ -188,6 +190,7 @@
   --color-surface-raised: var(--surface-raised);
   --color-line: var(--line);
   --color-field: var(--field);
+  --color-tab-active: var(--tab-active);
   --color-line-strong: var(--line-strong);
   --color-accent-text: var(--accent-text);
   --color-avatar-text: var(--avatar-text);
@@ -230,6 +233,7 @@
   --spacing-header: var(--header-height);
 
   /* Type scale: Foundations page (Urbanist headings, Poppins body). */
+  --text-h1: 3rem; /* 48, page titles */
   --text-h2: 2.5rem; /* 40 */
   --text-h3: 2.25rem; /* 36 */
   --text-h4: 2rem; /* 32 */

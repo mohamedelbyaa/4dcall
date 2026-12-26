@@ -17,7 +17,7 @@ export default async function ProfileSectionRoute({
   return (
     <>
       <AppHeader parent={{ label: t("title"), href: "/profile" }} section={t(`tabs.${section}`)} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <ProfilePage data={data} section={section} />
       </main>
     </>

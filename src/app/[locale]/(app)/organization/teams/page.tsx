@@ -20,7 +20,7 @@ export default async function TeamsRoute({ params }: PageProps<"/[locale]/organi
         section={t("crumb")}
         parent={{ label: nav("organization"), href: "/organization" }}
       />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* Filters read the URL, so a prerendered page shows the skeleton first. */}
         <Suspense fallback={<ListPageSkeleton />}>
           <TeamsPage data={data} tabs={<OrganizationTabs active="teams" />} />

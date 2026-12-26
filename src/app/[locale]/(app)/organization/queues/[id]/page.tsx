@@ -12,7 +12,7 @@ export default async function QueueRoute({
   return (
     <>
       <QueuePageHeader data={data} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <QueueDetail data={data} />
       </main>
     </>

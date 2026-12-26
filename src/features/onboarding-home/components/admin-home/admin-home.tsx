@@ -31,7 +31,7 @@ export function AdminHome({
   const setupOpen = data.setup.some((s) => !s.done);
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-5">
       <PageHeader
         title={orgName}
         subtitle={t("subtitle", { timeZone: data.timeZone })}

@@ -5,7 +5,7 @@ export default function AgentLoading() {
   return (
     <>
       <AgentPageHeader />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <QueueDetailSkeleton />
       </main>
     </>

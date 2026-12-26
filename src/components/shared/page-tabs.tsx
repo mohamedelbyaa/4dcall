@@ -12,6 +12,17 @@ export interface PageTab {
   icon?: AppIcon;
 }
 
+/** Row of PageTabs, and of rows that look like it (steps, a filter under the title): 40 under the title, 32 above the content. */
+export const pageTabRow = "mt-2 mb-3 flex flex-wrap";
+
+/** One tab of that row (Figma 2636:52547). */
+export function pageTab(current: boolean) {
+  return cn(
+    "flex h-12 items-center gap-1.5 rounded-2xl px-4 text-body-sm font-light outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+    current ? "bg-tab-active text-text-strong dark:text-white" : "text-text-muted",
+  );
+}
+
 /** Links between the pages of one area (Figma 627:52463), or the same as one bar with icons. */
 export function PageTabs({
   label,
@@ -27,14 +38,17 @@ export function PageTabs({
   variant?: "plain" | "bar";
 }) {
   const bar = variant === "bar";
-  const tab = cn("flex h-10 items-center rounded-xl px-4 text-sm", bar && "gap-2 max-sm:px-3");
+  const tab = (current: boolean) =>
+    bar
+      ? "flex h-10 items-center gap-2 rounded-xl px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50 max-sm:px-3"
+      : pageTab(current);
   return (
     <nav aria-label={label}>
       <ul
         className={cn(
-          "flex flex-wrap gap-1",
+          pageTabRow,
           bar &&
-            "rounded-2xl border border-line bg-surface p-1 shadow-[0_2px_8px_rgb(15_23_42/0.06)] max-sm:flex-col sm:w-fit",
+            "gap-1 rounded-2xl border border-line bg-surface p-1 shadow-[0_2px_8px_rgb(15_23_42/0.06)] max-sm:flex-col sm:w-fit",
         )}
       >
         {tabs.map(({ key, label: name, href, icon: Icon }) => {
@@ -52,26 +66,27 @@ export function PageTabs({
                   href={href}
                   aria-current={current ? "page" : undefined}
                   className={cn(
-                    tab,
-                    "outline-none focus-visible:ring-2 focus-visible:ring-ring/50",
+                    tab(current),
                     !current && "text-text-muted hover:text-text-strong",
                     current &&
-                      (bar
-                        ? "bg-(--strong-bg) bg-(image:--strong-image) font-medium text-(--strong-fg)"
-                        : "bg-surface text-text-strong"),
+                      bar &&
+                      "bg-(--strong-bg) bg-(image:--strong-image) font-medium text-(--strong-fg)",
                   )}
                 >
                   {content}
                 </Link>
               ) : bar ? (
-                <span className={cn(tab, "cursor-not-allowed text-text-muted")}>
+                <span className={cn(tab(false), "cursor-not-allowed text-text-muted")}>
                   {content}
                   <Badge variant="neutral" className="max-sm:ms-auto">
                     {soonLabel}
                   </Badge>
                 </span>
               ) : (
-                <span title={soonLabel} className={cn(tab, "cursor-not-allowed text-text-subtle")}>
+                <span
+                  title={soonLabel}
+                  className={cn(tab(false), "cursor-not-allowed text-text-subtle")}
+                >
                   {content} <span className="sr-only">({soonLabel})</span>
                 </span>
               )}

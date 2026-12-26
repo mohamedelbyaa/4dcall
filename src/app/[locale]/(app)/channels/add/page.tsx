@@ -15,7 +15,7 @@ export default async function AddChannelPage({ params }: PageProps<"/[locale]/ch
   return (
     <>
       <AppHeader section={t("add.title")} parent={{ label: nav("channels"), href: "/channels" }} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <AddChannel data={data} />
       </main>
     </>

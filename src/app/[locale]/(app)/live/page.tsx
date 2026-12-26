@@ -17,7 +17,7 @@ export default async function LiveRoute({ params }: PageProps<"/[locale]/live">)
   return (
     <>
       <AppHeader parent={{ label: nav("live"), href: "/live" }} section={t("wallboard.title")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         {/* Filters read the URL, so a prerendered page shows the skeleton first. */}
         <Suspense fallback={<ListPageSkeleton />}>
           <Wallboard data={data} />

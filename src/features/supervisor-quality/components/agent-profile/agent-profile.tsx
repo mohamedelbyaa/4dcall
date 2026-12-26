@@ -72,10 +72,10 @@ function Profile({ data }: { data: Loaded }) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div className="flex flex-wrap items-center gap-4 rounded-[32px] bg-surface p-5">
+      <div className="mb-3 flex flex-wrap items-center gap-4 rounded-[32px] bg-surface p-5">
         <InitialsAvatar size="lg" initials={initialsOf(person.name)} className="text-accent-text" />
         <div className="flex min-w-0 flex-1 basis-72 flex-col gap-1.5">
-          <h1 className="text-h4 leading-tight font-normal">
+          <h1 className="text-h2 leading-tight font-normal sm:text-h1">
             <bdi>{person.name}</bdi>
           </h1>
           <p className="text-mini text-text-muted">

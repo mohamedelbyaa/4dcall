@@ -18,7 +18,7 @@ export default async function SupportRequestsRoute({
   return (
     <>
       <AppHeader parent={{ label: t("title"), href: "/help" }} section={t("myRequests")} />
-      <main className="px-6 pt-5 pb-24">
+      <main className="px-6 pt-10 pb-24">
         <SupportRequests data={data} by={profile.personal.displayName} />
       </main>
     </>

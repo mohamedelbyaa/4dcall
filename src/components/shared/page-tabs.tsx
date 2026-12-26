@@ -30,18 +30,21 @@ export function PageTabs({
   active,
   soonLabel,
   variant = "plain",
+  dense = false,
 }: {
   label: string;
   tabs: PageTab[];
   active: string;
   soonLabel: string;
   variant?: "plain" | "bar";
+  /** For a long row, as in analytics (Figma 628:47007): less space inside each tab, so it stays on one line. */
+  dense?: boolean;
 }) {
   const bar = variant === "bar";
   const tab = (current: boolean) =>
     bar
       ? "flex h-10 items-center gap-2 rounded-xl px-4 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50 max-sm:px-3"
-      : pageTab(current);
+      : cn(pageTab(current), dense && "px-2 min-[1360px]:px-3");
   return (
     <nav aria-label={label}>
       <ul

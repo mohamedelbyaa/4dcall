@@ -117,6 +117,7 @@ function Analytics({ data, tab }: { data: AnalyticsPageData; tab: ReportTab }) {
         }
       />
       <PageTabs
+        dense
         label={t("tabsLabel")}
         active={tab}
         soonLabel={common("soon")}

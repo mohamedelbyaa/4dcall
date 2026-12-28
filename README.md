@@ -54,6 +54,8 @@ Runs on Cloudflare Workers through OpenNext (`wrangler.jsonc`, `open-next.config
 
 The Worker's name in Cloudflare must match `name` in `wrangler.jsonc` (`4dcall`). `cacheComponents` and `partialPrefetching` must stay off until OpenNext supports them.
 
+The public link asks for a shared password and is never indexed (`worker.ts`, `src/lib/demo-gate.ts`). The browser asks for a username too: type anything. The password is the Worker secret `DEMO_PASSWORD` (Cloudflare dashboard → Worker `4dcall` → Settings → Variables and Secrets, type Secret). Without it the link answers 503. Previews skip it because Cloudflare Access already protects them. To test locally, put `DEMO_PASSWORD=...` in `.dev.vars` (git-ignored).
+
 ## Folders
 ```
 src/

@@ -1,14 +1,21 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "4dcall",
-  "main": ".open-next/worker.js",
+  "main": "worker.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
+    // Every file goes through the password gate in worker.ts too.
+    "run_worker_first": true,
+    // OpenNext requires this with run_worker_first.
+    "html_handling": "none",
   },
-  "previews": {},
+  "previews": {
+    // Previews already sit behind Cloudflare Access.
+    "vars": { "DEMO_GATE": "off" },
+  },
   "observability": {
     "enabled": true,
   },
